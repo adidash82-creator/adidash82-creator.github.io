@@ -75,6 +75,17 @@ h2{font:400 clamp(26px,3.4vw,36px)/1.1 'Secular One',sans-serif;margin:0}
 .tag.lv{background:var(--lc);color:#1b2a5e}
 .go{position:absolute;left:14px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 4px 0 #d89c12;color:#1b2a5e;font-weight:800}
 .empty{text-align:center;padding:40px;font-size:1.2em;display:none}
+.card.pick{cursor:pointer}
+.card.pick::after{content:"";position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:10px;border:3px solid var(--edge);background:var(--card)}
+.card.pick.sel{outline:4px solid var(--grass);outline-offset:2px}
+.card.pick.sel::after{content:"✓";background:var(--grass);border-color:var(--grass);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.card.pick .go{display:none}
+.pickbar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:4px solid var(--edge);padding:12px max(5vw,16px);display:none;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -6px 20px #0002}
+body.picking .pickbar{display:flex}
+body.picking main{padding-bottom:140px}
+.pickbar b{font-size:1.1em}
+.pickbar input{flex:1 1 220px;font:500 14px Rubik,sans-serif;min-height:44px;padding:8px 12px;border-radius:14px;border:3px solid var(--edge);background:var(--bg2);color:var(--ink);direction:ltr}
+body.mine .bar,body.mine #stats,body.mine .whead p{display:none}
 footer{text-align:center;padding:24px 16px 40px;color:var(--soft);font-size:.9em}
 
 @media(max-width:600px){.bar{position:static}}
@@ -124,6 +135,7 @@ footer{text-align:center;padding:24px 16px 40px;color:var(--soft);font-size:.9em
   </div>
   <input type="search" id="q" placeholder="חיפוש משחק…" aria-label="חיפוש משחק">
   <div class="tools">
+   <button class="chip" id="pickBtn" aria-pressed="false" style="--c:var(--grass)">🔗 קישור לתלמיד</button>
    <button class="chip" id="bigBtn" aria-pressed="false" title="הגדלת טקסט">א+</button>
   </div>
  </div>
@@ -133,6 +145,13 @@ footer{text-align:center;padding:24px 16px 40px;color:var(--soft);font-size:.9em
  <div id="worlds"></div>
  <p class="empty" id="empty">לא נמצא משחק כזה. נסו לבחור נושא או כיתה אחרים.</p>
 </main>
+<div class="pickbar" role="region" aria-label="יצירת קישור">
+ <b id="pickN">בחרו משחקים</b>
+ <button class="chip" id="pickCopy" style="--c:var(--grass)" aria-pressed="true">העתקת הקישור</button>
+ <button class="chip" id="pickClear">ניקוי</button>
+ <button class="chip" id="pickDone">סיום</button>
+ <input id="pickUrl" readonly aria-label="הקישור לתלמיד" placeholder="הקישור יופיע כאן">
+</div>
 <footer>נבנה עבור השיעורים של עדי פרץ</footer>
 
 <script>
@@ -209,6 +228,10 @@ const ICON={
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let grade='';
+const code=s=>s.slice(0,4);
+const MINE=(new URLSearchParams(location.search).get('l')||'').split('.').filter(Boolean);
+const mineSet=new Set(MINE);
+let picking=false;const picked=new Set();
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 $('fGrade').insertAdjacentHTML('beforeend',
@@ -220,7 +243,7 @@ $('stats').innerHTML=`<span class="pill"><b>${G.length}</b> פעילויות</sp
 
 function card(g,i){
  const [w,t,slug,sk,lv,kind,d]=g;
- return `<a class="card" href="${U}${slug}/" style="--c:${SK[sk]};--lc:${LV[lv]};--ry:${i%2?3:-3}deg" aria-label="${esc(t)} – ${esc(kind)}, ${esc(sk)}, ${esc(lv)}">
+ return `<a class="card" data-code="${code(slug)}" href="${U}${slug}/" style="--c:${SK[sk]};--lc:${LV[lv]};--ry:${i%2?3:-3}deg" aria-label="${esc(t)} – ${esc(kind)}, ${esc(sk)}, ${esc(lv)}">
   <span class="go" aria-hidden="true">◀</span>
   <span class="ico" aria-hidden="true"><svg viewBox="0 0 38 38">${ICON[sk]}</svg></span>
   <h3>${esc(t)}</h3><p>${esc(d)}</p>
@@ -231,13 +254,30 @@ function render(){
  let total=0;
  $('worlds').innerHTML=WORLDS.map(w=>{
   if(grade&&grade!==w.id)return'';
-  const list=G.filter(g=>g[0]===w.id&&(!lv||g[4]===lv)&&(!sk||g[3]===sk)&&(!q||(g[1]+g[6]+g[3]).includes(q)));
+  const list=G.filter(g=>g[0]===w.id&&(!MINE.length||mineSet.has(code(g[2])))&&(!lv||g[4]===lv)&&(!sk||g[3]===sk)&&(!q||(g[1]+g[6]+g[3]).includes(q)));
   total+=list.length;
   if(!list.length)return'';
   return `<section class="world" id="${w.id}" aria-labelledby="h-${w.id}"><div class="whead"><span class="badge" style="--c:${w.c}" aria-hidden="true">${esc(w.short)}</span><div><h2 id="h-${w.id}">${esc(w.name)}</h2><p>${esc(w.sub)} · ${list.length} פעילויות</p></div></div><div class="grid">${list.map(card).join('')}</div></section>`;
  }).join('');
  $('empty').style.display=total?'none':'block';
+ if(typeof picked!=='undefined')pickUI();
 }
+function pickUI(){
+ document.querySelectorAll('.card').forEach(a=>{const c=a.dataset.code;a.classList.toggle('pick',picking);a.classList.toggle('sel',picking&&picked.has(c));a.setAttribute('aria-pressed',picking?picked.has(c):null)});
+ $('pickN').textContent=picked.size?`נבחרו ${picked.size} משחקים`:'לחצו על המשחקים שהתלמיד יקבל';
+ const base=location.origin+location.pathname;
+ $('pickUrl').value=picked.size?base+'?l='+[...picked].join('.'):'';
+}
+$('worlds').addEventListener('click',e=>{
+ if(!picking)return;const a=e.target.closest('.card');if(!a)return;e.preventDefault();
+ const c=a.dataset.code;picked.has(c)?picked.delete(c):picked.add(c);pickUI();
+});
+$('pickBtn').addEventListener('click',()=>{picking=!picking;document.body.classList.toggle('picking',picking);$('pickBtn').setAttribute('aria-pressed',picking);pickUI()});
+$('pickDone').addEventListener('click',()=>$('pickBtn').click());
+$('pickClear').addEventListener('click',()=>{picked.clear();pickUI()});
+$('pickCopy').addEventListener('click',async()=>{const v=$('pickUrl').value;if(!v){$('pickN').textContent='קודם בחרו לפחות משחק אחד';return}
+ try{await navigator.clipboard.writeText(v);$('pickN').textContent='✓ הקישור הועתק! אפשר להדביק בוואטסאפ'}catch(e){$('pickUrl').select();$('pickN').textContent='סמנו את הקישור והעתיקו'}});
+if(MINE.length){document.body.classList.add('mine');document.querySelector('h1').textContent='הַמִּשְׂחָקִים שֶׁלִּי';document.querySelector('.lead').textContent='המשחקים שהמורה בחרה בשבילך. לוחצים על קובייה כדי לשחק!';}
 $('fGrade').addEventListener('click',e=>{
  const b=e.target.closest('[data-g]');if(!b)return;
  grade=b.dataset.g;

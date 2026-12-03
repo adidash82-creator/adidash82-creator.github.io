@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ארון משחקי הלשון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Fredoka:wght@500;700&family=Heebo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bright children's board-game box, friendly and clear
+   IDEA: a games cupboard — each game is a box lid you open onto a felt table
+   PICTURE: the live game table itself (cards in hand, flipped memory grid)
+   COLOUR and TYPE: sunflower yellow box, navy ink, red/green/blue/orange suits; Fredoka + Alef + Heebo
+   LAYOUT: top bar with game switcher, then the active table full width */
+:root{color-scheme:light;--y:#ffd23f;--n:#1b2a4a;--r:#e2452b;--g:#249a55;--b:#2f6fd6;--o:#f07f1c;--p:#7a3fc4;--t:#0f8a87;--felt:#1f6b52;--bg:#fff8dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--n);font:16px/1.5 Heebo,Arial,sans-serif;overflow-x:clip}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:14px;border:0;padding:8px 16px;font-family:Fredoka,Heebo;font-weight:500}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.top{background:var(--n);color:#fff;padding:12px max(4vw,14px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.top h1{margin:0;font:700 28px/1 Fredoka,Heebo;color:var(--y)}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav button{background:#2c3e66;color:#fff}.nav button[aria-current=true]{background:var(--y);color:var(--n)}
+main{max-width:1180px;margin:auto;padding:18px max(3vw,12px) 50px}
+.lid{background:var(--y);border:5px solid var(--n);border-radius:26px;padding:clamp(16px,3vw,30px);display:grid;gap:14px;
+background-image:radial-gradient(circle,#ffe27a 4px,transparent 5px);background-size:30px 30px}
+.lid h2{margin:0;font:700 clamp(32px,5vw,50px)/1 Fredoka,Heebo}
+.lid h2 span{color:var(--r)}
+.pill{display:inline-block;background:var(--n);color:#fff;border-radius:99px;padding:4px 14px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opt{background:#fff;color:var(--n);border:3px solid var(--n)}
+.opt[aria-pressed=true]{background:var(--n);color:var(--y)}
+.go{background:var(--r);color:#fff;font-size:19px;padding:10px 26px;box-shadow:0 5px 0 #9c2a17}
+.ghost{background:#fff;color:var(--n);border:2px solid var(--n)}
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.tile{background:#fff;border:4px solid var(--n);border-radius:22px;padding:18px;text-align:start;display:grid;gap:8px;box-shadow:0 7px 0 var(--n);color:var(--n)}
+.tile h3{margin:0;font:700 26px/1.1 Fredoka,Heebo}.tile p{margin:0}
+.tile .mini{display:flex;gap:6px;height:70px;align-items:end}
+.tile .mini i{width:46px;height:64px;border-radius:8px;border:3px solid var(--n)}
+.tile:hover{transform:translateY(-2px)}
+a.tile{text-decoration:none}
+/* table */
+.table{background:var(--felt);border-radius:24px;padding:clamp(12px,2.5vw,22px);color:#fff;display:grid;gap:14px;
+background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:8px 8px}
+.opps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opp{background:rgba(0,0,0,.22);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.opp.turn{outline:3px solid var(--y)}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 20px Fredoka;color:var(--n);background:var(--y);flex:none}
+.opp b{font-family:Fredoka}.opp small{display:block;opacity:.85}
+.backs{display:flex;margin-top:3px}.backs i{width:14px;height:20px;border-radius:3px;background:var(--n);border:1.5px solid #fff;margin-inline-start:-6px}
+.mid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:stretch}
+.pile{width:96px;height:134px;border-radius:12px;background:var(--n);border:3px solid #fff;display:grid;place-items:center;text-align:center;font:700 15px Fredoka;color:var(--y);box-shadow:4px 4px 0 rgba(0,0,0,.25),8px 8px 0 rgba(0,0,0,.15)}
+.log{background:rgba(255,255,255,.95);color:var(--n);border-radius:14px;padding:10px 14px;max-height:134px;overflow:auto;font-size:15px}
+.log p{margin:0 0 4px}.log p:first-child{font-weight:700;font-size:16px}
+.hand{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px}
+.panel{background:#fff;color:var(--n);border-radius:16px;padding:12px 14px;display:grid;gap:10px}
+.panel h3{margin:0;font:700 19px Fredoka,Heebo}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:#eef1f6;color:var(--n);border:2px solid transparent;min-height:40px;padding:4px 12px;border-radius:99px}
+.chip[aria-pressed=true]{border-color:var(--n);background:var(--y)}
+.done{display:flex;gap:6px;flex-wrap:wrap}
+.done span{border-radius:8px;padding:2px 10px;color:#fff;font:500 14px Fredoka,Heebo}
+/* quartet card */
+.qc{flex:none;width:132px;height:184px;border-radius:12px;background:var(--l);border:3px solid var(--c);display:flex;flex-direction:column;overflow:hidden;color:var(--d);text-align:center;padding:0;font-family:Fredoka,Heebo}
+.qc.big{width:200px;height:280px}
+.qc .hd{background:var(--c);color:#fff;font:700 12px/1.15 Fredoka,Heebo;padding:5px 6px;display:flex;gap:5px;align-items:center;text-align:start}
+.qc .hd i{font-style:normal;background:#fff;color:var(--d);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;flex:none}
+.qc .mn{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 7px;font:500 13px/1.25 Fredoka,Heebo}
+.qc .w{font:700 25px Fredoka,Heebo}.qc .w b{color:var(--r)}
+.qc .s{font:700 40px/1 Heebo}.qc .m{font:700 21px Fredoka}
+.qc ul{list-style:none;margin:0 5px 5px;padding:3px 4px;background:#fff;border-radius:6px;font:500 10.5px/1.3 Fredoka,Heebo;display:grid;grid-template-columns:1fr 1fr;color:#667;text-align:start}
+.qc li.me{color:var(--d);font-weight:700}.qc li.me::before{content:"● "}
+.qc.big .hd{font-size:15px}.qc.big .mn{font-size:16px}.qc.big .w{font-size:34px}.qc.big .s{font-size:60px}.qc.big .m{font-size:28px}.qc.big ul{font-size:13px}
+.qc.sm{width:92px;height:128px}.qc.sm .hd{font-size:9px}.qc.sm .mn{font-size:10px}.qc.sm .w{font-size:17px}.qc.sm .s{font-size:28px}.qc.sm .m{font-size:14px}.qc.sm ul{display:none}
+button.qc{min-height:0;border-radius:12px}
+button.qc[aria-pressed=true]{transform:translateY(-8px);box-shadow:0 0 0 4px var(--y)}
+.modal{position:fixed;inset:0;background:rgba(10,15,30,.6);display:grid;place-items:center;padding:16px;z-index:5}
+.modal .box{background:#fff;color:var(--n);border-radius:22px;padding:20px;max-width:460px;width:100%;display:grid;gap:12px;justify-items:center;text-align:center;border:5px solid var(--n)}
+.modal h3{margin:0;font:700 26px Fredoka,Heebo}
+.modal input{width:100%;font-size:16px;padding:12px;border:2px solid #ccd;border-radius:12px}
+/* memory */
+.mbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.score{display:flex;gap:8px;flex-wrap:wrap}
+.score span{background:rgba(0,0,0,.25);border-radius:99px;padding:6px 14px;font:500 15px Fredoka,Heebo}
+.score span.turn{background:var(--y);color:var(--n)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.grid.s12{grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px;margin:auto;width:100%}
+@media(max-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mid{grid-template-columns:minmax(0,1fr)}.pile{width:100%;height:56px}}
+.mcard{aspect-ratio:1;perspective:700px;background:none;padding:0;min-height:0;border-radius:14px}
+.mcard .fl{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mcard.up .fl{transform:rotateY(180deg)}
+.mcard .f,.mcard .bk{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center}
+.mcard .bk{background:var(--bc);border:3px solid #fff;color:#fff;font:700 clamp(22px,4vw,38px) Fredoka;background-image:radial-gradient(circle,rgba(255,255,255,.15) 3px,transparent 4px);background-size:16px 16px}
+.mcard .bk b{width:56%;aspect-ratio:1;border-radius:50%;background:var(--y);color:var(--n);display:grid;place-items:center}
+.mcard .f{transform:rotateY(180deg);background:var(--l);border:4px solid var(--c);color:var(--c)}
+.mcard.gone .f{opacity:.55}
+.nk{position:relative;font:700 clamp(34px,6vw,62px)/1.15 Alef}.nk .ov{position:absolute;inset-inline-start:0;top:0;color:#c3c9d3}
+.nn{font:700 clamp(15px,2.4vw,24px)/1.15 Alef}.ne{font:400 clamp(11px,1.5vw,14px) Alef;color:var(--n)}
+.gl{font:700 clamp(10px,1.3vw,12px) Alef;background:var(--c);color:#fff;border-radius:8px;padding:0 7px;margin-bottom:3px}
+.ps{font:700 clamp(32px,6vw,58px)/1 Heebo}
+.pn{font:700 clamp(13px,2vw,19px) Fredoka,Heebo}.pd{font:400 clamp(10px,1.35vw,13px)/1.3 Heebo;color:var(--n)}
+.info{background:#fff;color:var(--n);border-radius:14px;padding:10px 14px;min-height:48px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.mcard .fl{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><h1>ארון משחקי הלשון</h1><nav class="nav" id="nav"></nav></header>
+<main id="app"></main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const COL={root:{c:"#249a55",d:"#15603a",l:"#e2f5e9"},pun:{c:"#2f6fd6",d:"#1a438c",l:"#e3ecfc"},news:{c:"#f07f1c",d:"#a24f06",l:"#fff0dd"}};
+const TASK={root:"אמרו או כתבו משפט אחד עם 2 מילים מהרביעייה.",pun:"כתבו משפט משלכם שמשתמש בסימן הזה.",news:"המציאו \"מדוע?\" וכתבו את כל הידיעה במשפט אחד."};
+const Q=[
+ {k:"root",t:"שורש כ-ת-ב",it:["כתב","מכתב","כתובת","כתבה"],mn:["[כ][ת][ב]","מ[כ][ת][ב]","[כ][ת]ו[ב]ת","[כ][ת][ב]ה"],sb:["פועל","שם עצם","שם עצם","שם עצם"]},
+ {k:"root",t:"שורש ל-מ-ד",it:["תלמיד","מלמדת","לימודים","למדנו"],mn:["ת[ל][מ]י[ד]","מ[ל][מ][ד]ת","[ל]י[מ]ו[ד]ים","[ל][מ][ד]נו"],sb:["שם עצם","פועל","שם עצם","פועל"]},
+ {k:"root",t:"שורש ס-פ-ר",it:["ספר","סיפור","ספרייה","מספר"],mn:["[ס][פ][ר]","[ס]י[פ]ו[ר]","[ס][פ][ר]ייה","מ[ס][פ][ר]"],sb:["שם עצם","שם עצם","שם עצם","שם עצם"]},
+ {k:"root",t:"שורש ש-מ-ר",it:["שומר","משמרת","שמירה","שמרנו"],mn:["[ש]ו[מ][ר]","מ[ש][מ][ר]ת","[ש][מ]י[ר]ה","[ש][מ][ר]נו"],sb:["שם עצם / פועל","שם עצם","שם עצם","פועל"]},
+ {k:"pun",t:"פסיק",sym:",",it:["הסימן","מתי משתמשים?","דוגמה","השלימו!"],mn:[",","מפריד בין פריטים ברשימה ובין חלקים של משפט.","קניתי תפוחים, בננות, ענבים ואגסים.","בתיק שלי יש מחברת __ עיפרון __ מחק וסרגל."]},
+ {k:"pun",t:"סימן שאלה",sym:"?",it:["הסימן","מתי משתמשים?","דוגמה","השלימו!"],mn:["?","בא בסוף משפט ששואל שאלה.","מתי מתחיל הטיול השנתי?","איפה שמת את המפתחות __"]},
+ {k:"pun",t:"סימן קריאה",sym:"!",it:["הסימן","מתי משתמשים?","דוגמה","השלימו!"],mn:["!","בא בסוף משפט של התרגשות, הפתעה או בקשה חזקה.","איזה גול מדהים!","זהירות, הכביש רטוב __"]},
+ {k:"pun",t:"מירכאות",sym:"\" \"",it:["הסימן","מתי משתמשים?","דוגמה","השלימו!"],mn:["\" \"","מסמנות מילים שמישהו אמר בדיוק, כמו שהן.","אמא אמרה: \"אל תשכחו מטרייה.\"","המורה שאלה: __ מי הביא את הספר? __"]},
+ {k:"news",t:"חדשות: לוויתן בנמל",it:["מי?","מה?","מתי?","איפה?"],mn:["לוויתן צעיר","נכנס בטעות לנמל ושחה בין הסירות","ביום ראשון בבוקר","בנמל יפו"]},
+ {k:"news",t:"חדשות: רובוט ממחזר",it:["מי?","מה?","מתי?","איפה?"],mn:["תלמידי כיתה ה'2","בנו רובוט שממיין אשפה למחזור","בשבוע המדע","בבית הספר בבאר שבע"]},
+ {k:"news",t:"חדשות: הבלון והמכתב",it:["מי?","מה?","מתי?","איפה?"],mn:["ילדה בת 9","שחררה בלון עם מכתב, והוא נמצא 100 ק\"מ משם","לפני חודש","בחוף נהריה"]},
+ {k:"news",t:"חדשות: איש שלג ענק",it:["מי?","מה?","מתי?","איפה?"],mn:["משפחה מטיילת","בנתה איש שלג בגובה שני מטרים","בחופשת חנוכה","על הר החרמון"]}
+];
+const NIK=[["קָמָץ","בָ","דָּג","a"],["פַּתָּח","בַ","גַּן","a"],["צֵירֵה","בֵ","עֵץ","e"],["צֵירֵה מָלֵא","בֵי","בֵּיצָה","e"],["סֶגּוֹל","בֶ","כֶּלֶב","e"],["חִירִיק","בִ","אִמָּא","i"],["חִירִיק מָלֵא","בִי","פִּיל","i"],["חוֹלָם חָסֵר","בֹ","לֹא","o"],["חוֹלָם מָלֵא","בוֹ","דּוֹב","o"],["שׁוּרוּק","בוּ","סוּס","u"],["קֻבּוּץ","בֻ","סֻכָּה","u"],["שְׁוָא","בְ","שְׁלוֹם","sh"]];
+const EASY=[0,1,2,5,8,9];
+const GRP={a:["#e2452b","#fde6e1","צְלִיל אָ"],e:["#2f6fd6","#e3ecfc","צְלִיל אֶ"],i:["#249a55","#e2f5e9","צְלִיל אִ"],o:["#8a4fd1","#efe6fb","צְלִיל אוֹ"],u:["#f07f1c","#fff0dd","צְלִיל אוּ"],sh:["#5c6b7a","#e9edf1","שְׁוָא"]};
+const PUN=[[".","נקודה","מסיימת משפט רגיל שמוסר מידע."],[",","פסיק","מפריד בין פריטים ברשימה או בין חלקים של משפט."],["?","סימן שאלה","בא בסוף משפט ששואל שאלה."],["!","סימן קריאה","מביע רגש חזק: התרגשות, הפתעה, כעס או ציווי."],[":","נקודתיים","באות לפני רשימה, לפני הסבר או לפני דברים שמישהו אמר."],["\" \"","מירכאות","מסמנות ציטוט מדויק או שם של ספר, שיר או סרט."],["( )","סוגריים","מקיפים מידע נוסף או הסבר, שאפשר לקרוא גם בלעדיו."],["...","שלוש נקודות","מסמנות משפט שלא נגמר, חלק שהושמט, או מתח."],["־","מקף","מחבר שתי מילים לצירוף אחד, כמו בשם תל־אביב."],["–","קו מפריד","קו ארוך עם רווחים, שמפריד הערה או מעבר חד בתוך משפט."],[";","נקודה ופסיק","מפרידה בין שני משפטים קשורים. חזקה מפסיק, חלשה מנקודה."],["׳","גרש","מסמן קיצור (פרופ׳), אות שהיא מספר (כיתה ה׳) או צליל זר (ג׳ירפה)."]];
+
+let view="hub";
+const GAMES=[["hub","כל המשחקים"],["quart","רביעיות הלשון"],["nik","זיכרון הניקוד"],["pun","זיכרון הפיסוק"]];
+function nav(){$("nav").innerHTML=GAMES.map(([k,n])=>`<button data-nav="${k}" aria-current="${view===k}">${n}</button>`).join("")}
+function go(v){view=v;nav();({hub,quart:qSetup,nik:()=>mSetup("nik"),pun:()=>mSetup("pun")})[v]();scrollTo(0,0)}
+
+function hub(){$("app").innerHTML=`<section class="lid"><span class="pill" style="justify-self:start">משחקי לשון דיגיטליים</span>
+<h2>ארון <span>המשחקים</span></h2><p style="margin:0;font-size:18px">בחרו משחק ושחקו על המחשב או הטאבלט. אפשר לשחק לבד או בזוג.</p>
+<div class="hubgrid">
+<button class="tile" data-nav="quart"><div class="mini"><i style="background:#249a55"></i><i style="background:#2f6fd6"></i><i style="background:#f07f1c"></i></div><h3>רביעיות הלשון</h3><p>שורשים, סימני פיסוק וחמשת המ"מים. משחקים מול המחשב.</p><span class="pill" style="justify-self:start">כיתות ד'–ו'</span></button>
+<button class="tile" data-nav="nik"><div class="mini"><i style="background:#e2452b"></i><i style="background:#fff"></i><i style="background:#2f6fd6"></i></div><h3>זִכָּרוֹן הַנִּקּוּד</h3><p>מוצאים את סימן הניקוד ואת השם שלו.</p><span class="pill" style="justify-self:start">כיתות א'–ד'</span></button>
+<button class="tile" data-nav="pun"><div class="mini"><i style="background:#7a3fc4"></i><i style="background:#0f8a87"></i><i style="background:#7a3fc4"></i></div><h3>זיכרון הפיסוק</h3><p>מוצאים את סימן הפיסוק ואת התפקיד שלו.</p><span class="pill" style="justify-self:start">כיתות ה'–ו'</span></button>
+</div></section>`}
+
+/* ---------- QUARTETS ---------- */
+let G=null,setup={n:3,name:""};
+const BOTS=["רובי","טלי","בוטי"];
+function qcard(c,big,btn,sel,sm){const q=Q[c.q],col=COL[q.k];let mn;
+ if(q.k==="root")mn=`<span class="w">${q.mn[c.i].replace(/\[(.)\]/g,"<b>$1</b>")}</span><small>${q.sb[c.i]}</small>`;
+ else if(q.k==="pun")mn=c.i===0?`<span class="s">${q.mn[0]}</span><small>${q.t}</small>`:`<span>${q.mn[c.i]}</span><small style="opacity:.7">${q.it[c.i]}</small>`;
+ else mn=`<span class="m">${q.it[c.i]}</span><span>${q.mn[c.i]}</span>`;
+ const tag=btn?"button":"div";
+ return `<${tag} class="qc ${big?"big":""} ${sm?"sm":""}" style="--c:${col.c};--d:${col.d};--l:${col.l}" ${btn?`data-pick="${c.q}" aria-pressed="${!!sel}"`:""}><div class="hd"><i>${c.q+1}</i>${q.t}</div><div class="mn">${mn}</div><ul>${q.it.map((x,i)=>`<li class="${i===c.i?"me":""}">${x}</li>`).join("")}</ul></${tag}>`}
+function qSetup(){G=null;$("app").innerHTML=`<section class="lid"><span class="pill" style="justify-self:start">כיתות ד'–ו'</span><h2>רביעיות <span>הלשון</span></h2>
+<p style="margin:0">אוספים רביעיות של שורשים, סימני פיסוק וידיעות חדשותיות. בכל תור מבקשים קלף מאחד השחקנים. מי שמשלים רביעייה ועושה את המשימה שלה מקבל נקודת בונוס!</p>
+<label>השם שלך <input id="qn" value="${setup.name}" style="padding:10px;border-radius:12px;border:3px solid var(--n);font-size:16px;max-width:240px" placeholder="למשל: מיקה"></label>
+<div><b>כמה שחקני מחשב?</b><div class="row" style="margin-top:6px">${[1,2,3].map(n=>`<button class="opt" data-bots="${n+1}" aria-pressed="${setup.n===n+1}">${n}</button>`).join("")}</div></div>
+<button class="go" id="qstart" style="justify-self:start">חלקו קלפים</button></section>`}
+function qStart(){
+ setup.name=($("qn").value.trim()||"אני");
+ const deck=sh(Q.flatMap((_,q)=>[0,1,2,3].map(i=>({q,i}))));
+ const P=[{name:setup.name,h:[],done:[],pts:0,mem:new Set()}];
+ for(let i=1;i<setup.n;i++)P.push({name:BOTS[i-1],h:[],done:[],pts:0,bot:true});
+ const per=setup.n===2?7:5;P.forEach(p=>p.h=deck.splice(0,per));
+ G={P,deck,turn:0,log:["המשחק התחיל! זה התור שלך."],sel:null,want:null,from:null,busy:false,task:null};
+ P.forEach((p,i)=>checkQ(i,true));qRender()}
+function say(t){G.log.unshift(t);G.log=G.log.slice(0,30)}
+function checkQ(pi,silent){const p=G.P[pi];for(let q=0;q<12;q++){const n=p.h.filter(c=>c.q===q).length;if(n===4){p.h=p.h.filter(c=>c.q!==q);p.done.push(q);p.pts++;
+ if(!silent)say(`${p.name} השלים/ה את רביעיית "${Q[q].t}"!`);if(!p.bot&&!silent)G.task=q;else if(p.bot&&Math.random()<.5){p.pts++}}}}
+function sortH(h){return h.sort((a,b)=>a.q-b.q||a.i-b.i)}
+function qRender(){if(!G)return qSetup();const me=G.P[0];sortH(me.h);
+ const over=G.P.reduce((s,p)=>s+p.done.length,0)===12;
+ const selQ=G.sel;
+ let ask="";
+ if(over){const w=G.P.slice().sort((a,b)=>b.pts-a.pts);ask=`<div class="panel"><h3>המשחק נגמר! ${w[0].pts===w[1]?.pts?"יש תיקו!":`המנצח/ת: ${w[0].name}`}</h3><p style="margin:0">${G.P.map(p=>`${p.name}: ${p.pts} נקודות`).join(" · ")}</p><button class="go" id="qagain" style="justify-self:start">משחק חדש</button></div>`}
+ else if(G.turn!==0)ask=`<div class="panel"><h3>${G.P[G.turn].name} חושב/ת…</h3></div>`;
+ else if(!me.h.length)ask=`<div class="panel"><h3>נגמרו לך הקלפים</h3><button class="go" id="qdraw" style="justify-self:start">${G.deck.length?"קחו קלף מהקופה":"דלגו על התור"}</button></div>`;
+ else ask=`<div class="panel"><h3>${selQ===null?"1. לחצו על קלף ביד כדי לבחור רביעייה":`רביעיית "${Q[selQ].t}"`}</h3>
+ ${selQ===null?"":`<div><b>2. איזה קלף חסר לך?</b><div class="chips" style="margin-top:6px">${Q[selQ].it.map((x,i)=>`<button class="chip" data-want="${i}" aria-pressed="${G.want===i}" ${me.h.some(c=>c.q===selQ&&c.i===i)?"disabled":""}>${x}</button>`).join("")}</div></div>
+ <div><b>3. ממי לבקש?</b><div class="chips" style="margin-top:6px">${G.P.slice(1).map((p,k)=>`<button class="chip" data-from="${k+1}" aria-pressed="${G.from===k+1}" ${p.h.length?"":"disabled"}>${p.name}</button>`).join("")}</div></div>
+ <button class="go" id="qask" style="justify-self:start" ${G.want===null||G.from===null?"disabled":""}>${G.want!==null&&G.from!==null?`"${G.P[G.from].name}, יש לך את ${Q[selQ].it[G.want]}?"`:"בקשו קלף"}</button>`}</div>`;
+ $("app").innerHTML=`<section class="table">
+ <div class="opps">${G.P.slice(1).map((p,k)=>`<div class="opp ${G.turn===k+1?"turn":""}"><div class="av">${p.name[0]}</div><div><b>${p.name}</b><small>${p.h.length} קלפים · ${p.pts} נקודות</small><div class="backs">${p.h.slice(0,10).map(()=>"<i></i>").join("")}</div></div></div>`).join("")}</div>
+ <div class="mid"><div class="pile">קופה<br>${G.deck.length}</div><div class="log" aria-live="polite">${G.log.map(l=>`<p>${l}</p>`).join("")}</div></div>
+ <div class="opp ${G.turn===0?"turn":""}" style="background:rgba(0,0,0,.15)"><div class="av" style="background:#fff">${me.name[0]}</div><div><b>${me.name}</b><small>${me.pts} נקודות</small><div class="done">${me.done.map(q=>`<span style="background:${COL[Q[q].k].c}">${Q[q].t}</span>`).join("")}</div></div></div>
+ <div class="hand">${me.h.map(c=>qcard(c,false,G.turn===0&&!over,c.q===selQ)).join("")||'<p style="opacity:.8">אין קלפים ביד</p>'}</div>
+ ${ask}</section>${G.task!==null?taskModal():""}`;
+ if(G.turn!==0&&!over&&!G.busy){G.busy=true;setTimeout(botTurn,1300)}}
+function taskModal(){const q=Q[G.task],col=COL[q.k];return `<div class="modal"><div class="box"><span class="pill" style="background:${col.c}">השלמת רביעייה!</span><h3>${q.t}</h3>
+ <div class="row" style="justify-content:center">${[0,1,2,3].map(i=>qcard({q:G.task,i},0,0,0,1)).join("")}</div>
+ <p style="margin:0"><b>משימת בונוס:</b> ${TASK[q.k]}</p><input id="tk" placeholder="כתבו כאן…"><div id="tkf"></div>
+ <div class="row"><button class="go" id="tkok">קבלו נקודת בונוס</button><button class="ghost" id="tkskip">דלגו</button></div></div></div>`}
+function nextTurn(){let t=G.turn;for(let k=0;k<G.P.length;k++){t=(t+1)%G.P.length;if(G.P[t].h.length||G.deck.length)break}G.turn=t;G.sel=null;G.want=null;G.from=null;
+ if(t===0)say("התור שלך!");qRender()}
+function draw(pi){const c=G.deck.pop();if(c){G.P[pi].h.push(c);checkQ(pi)}return c}
+function ask(pi,from,q,i){const A=G.P[pi],B=G.P[from],k=B.h.findIndex(c=>c.q===q&&c.i===i);
+ const line=`${A.name} שואל/ת את ${B.name}: "יש לך מרביעיית ${Q[q].t} את ${Q[q].it[i]}?"`;
+ G.P.forEach(p=>{if(p.bot){p.know=p.know||{};p.know[q]=pi}});
+ if(k>=0){A.h.push(B.h.splice(k,1)[0]);say(line+" – כן! ממשיכים.");checkQ(pi);if(!A.h.length&&!G.deck.length)return nextTurn();return pi===0?qRender():(G.busy=false,qRender())}
+ say(line+` – "אין לי!" ${A.name} לוקח/ת קלף מהקופה.`);draw(pi);nextTurn()}
+function botTurn(){G.busy=false;if(!G||G.turn===0||G.task!==null)return;const pi=G.turn,b=G.P[pi];
+ if(!b.h.length){if(G.deck.length){say(`${b.name} לוקח/ת קלף מהקופה.`);draw(pi)}return nextTurn()}
+ const qs=[...new Set(b.h.map(c=>c.q))];const q=qs[Math.random()*qs.length|0];
+ const miss=[0,1,2,3].filter(i=>!b.h.some(c=>c.q===q&&c.i===i));const i=miss[Math.random()*miss.length|0];
+ const others=G.P.map((p,k)=>k).filter(k=>k!==pi&&G.P[k].h.length);
+ let from=b.know&&b.know[q]!==undefined&&b.know[q]!==pi&&G.P[b.know[q]].h.some(c=>c.q===q)?b.know[q]:others[Math.random()*others.length|0];
+ if(from===undefined)return nextTurn();
+ ask(pi,from,q,i)}
+
+/* ---------- MEMORY ---------- */
+let M=null,mset={nik:{lvl:"easy",pl:1,n:["",""]},pun:{pl:1,n:["",""]}};
+function mSetup(kind){M=null;const s=mset[kind],nik=kind==="nik";
+ $("app").innerHTML=`<section class="lid"><span class="pill" style="justify-self:start">${nik?"כיתות א'–ד'":"כיתות ה'–ו'"}</span><h2>${nik?"זִכָּרוֹן <span>הַנִּקּוּד</span>":"זיכרון <span>הפיסוק</span>"}</h2>
+ <p style="margin:0;font-family:${nik?"Alef":"Heebo"};font-size:18px">${nik?"הוֹפְכִים שְׁנֵי קְלָפִים וּמְחַפְּשִׂים זוּג: סִימַן הַנִּקּוּד וְהַשֵּׁם שֶׁלּוֹ.":"הופכים שני קלפים ומחפשים זוג: סימן הפיסוק והתפקיד שלו."}</p>
+ ${nik?`<div><b>רמה</b><div class="row" style="margin-top:6px"><button class="opt" data-lvl="easy" aria-pressed="${s.lvl==="easy"}">קלה – 6 זוגות</button><button class="opt" data-lvl="full" aria-pressed="${s.lvl==="full"}">מלאה – 12 זוגות</button></div></div>`:""}
+ <div><b>כמה משחקים?</b><div class="row" style="margin-top:6px"><button class="opt" data-pl="1" aria-pressed="${s.pl===1}">שחקן/ית אחד/ת</button><button class="opt" data-pl="2" aria-pressed="${s.pl===2}">שניים</button></div></div>
+ <div class="row"><input id="m0" value="${s.n[0]}" placeholder="שם" style="padding:10px;border-radius:12px;border:3px solid var(--n);font-size:16px;max-width:200px">${s.pl===2?`<input id="m1" value="${s.n[1]}" placeholder="שם השותף/ה" style="padding:10px;border-radius:12px;border:3px solid var(--n);font-size:16px;max-width:200px">`:""}</div>
+ <button class="go" id="mstart" data-kind="${kind}" style="justify-self:start">התחילו לשחק</button></section>`}
+function mStart(kind){const s=mset[kind];s.n=[($("m0").value.trim()||"שחקן/ית 1"),($("m1")?.value.trim()||"שחקן/ית 2")];
+ const idx=kind==="nik"?(s.lvl==="easy"?EASY:NIK.map((_,i)=>i)):PUN.map((_,i)=>i);
+ const cards=sh(idx.flatMap(p=>[{p,side:0},{p,side:1}]));
+ M={kind,cards,open:[],got:new Set(),pl:s.pl,names:s.n,sc:[0,0],turn:0,moves:0,t0:Date.now(),info:kind==="nik"?"הֲפֹכוּ שְׁנֵי קְלָפִים.":"הפכו שני קלפים.",lock:false};mRender()}
+function face(c){if(M.kind==="nik"){const [n,s,w,g]=NIK[c.p],[col,l,gl]=GRP[g];
+  return {col,l,html:c.side===0?`<div class="nk"><span>${s}</span><span class="ov">${s[0]}</span></div>`:`<span class="gl">${gl}</span><div class="nn">${n}</div><div class="ne">כְּמוֹ: <b>${w}</b></div>`}}
+ const [s,n,d]=PUN[c.p];return c.side===0?{col:"#7a3fc4",l:"#efe6fb",html:`<div class="ps">${s}</div>`}:{col:"#0f8a87",l:"#ffffff",html:`<div class="pn">${n}</div><div class="pd">${d}</div>`}}
+function mRender(){const nik=M.kind==="nik",bc=nik?"#e2452b":"#7a3fc4",done=M.got.size*2===M.cards.length;
+ const sec=Math.round((Date.now()-M.t0)/1000);
+ $("app").innerHTML=`<section class="table"><div class="mbar"><div class="score">${M.pl===2?M.names.map((n,i)=>`<span class="${M.turn===i&&!done?"turn":""}">${n}: ${M.sc[i]}</span>`).join(""):`<span>${M.names[0]}</span><span>זוגות: ${M.got.size}/${M.cards.length/2}</span>`}<span>מהלכים: ${M.moves}</span></div><button class="ghost" id="mre" data-kind="${M.kind}">ערבבו מחדש</button></div>
+ <div class="info" aria-live="polite" style="font-family:${nik?"Alef":"Heebo"}">${done?endMsg(sec):M.info}</div>
+ <div class="grid ${M.cards.length<=12?"s12":""}">${M.cards.map((c,k)=>{const f=face(c),up=M.open.includes(k)||M.got.has(c.p);return `<button class="mcard ${up?"up":""} ${M.got.has(c.p)?"gone":""}" data-m="${k}" aria-label="${up?"קלף פתוח":"קלף הפוך"}" style="--c:${f.col};--l:${f.l};--bc:${bc}"><div class="fl"><div class="bk"><b>?</b></div><div class="f">${f.html}</div></div></button>`}).join("")}</div></section>`}
+function endMsg(sec){const w=M.pl===2?(M.sc[0]===M.sc[1]?"תיקו! שניכם בלשי סימנים":`${M.sc[0]>M.sc[1]?M.names[0]:M.names[1]} ניצח/ה!`):`כל הכבוד! מצאת את כל הזוגות ב־${M.moves} מהלכים ו־${sec} שניות.`;
+ return `${w} <button class="go" style="margin-inline-start:10px" id="mre2" data-kind="${M.kind}">שוב!</button>`}
+function mFlip(k){if(M.lock||M.open.includes(k)||M.got.has(M.cards[k].p))return;M.open.push(k);
+ if(M.open.length===2){M.moves++;const [a,b]=M.open.map(i=>M.cards[i]);
+  if(a.p===b.p){M.got.add(a.p);M.sc[M.turn]++;M.open=[];
+   if(M.kind==="nik"){const [n,s,w,g]=NIK[a.p];M.info=`זוּג! ${n} – ${GRP[g][2]}, כְּמוֹ בַּמִּלָּה ${w}. ${M.pl===2?"עוֹד תּוֹר!":""}`}
+   else{const [s,n,d]=PUN[a.p];M.info=`זוג! ${s}  ${n}: ${d} ${M.pl===2?"עוד תור!":"נסו לומר משפט עם הסימן."}`}}
+  else{M.info=M.kind==="nik"?"לֹא זוּג. נַסּוּ לִזְכֹּר אֵיפֹה הֵם!":"לא זוג. נסו לזכור איפה הם!";M.lock=true;
+   setTimeout(()=>{M.open=[];M.lock=false;if(M.pl===2){M.turn=1-M.turn;M.info=`התור של ${M.names[M.turn]}`}mRender()},1300)}}
+ mRender()}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.nav)return go(d.nav);
+ if(d.bots){setup.n=+d.bots;setup.name=$("qn").value;return qSetup()}
+ if(b.id==="qstart")return qStart();
+ if(b.id==="qagain")return qSetup();
+ if(d.pick!==undefined&&G&&G.turn===0){G.sel=+d.pick;G.want=null;return qRender()}
+ if(d.want!==undefined){G.want=+d.want;return qRender()}
+ if(d.from!==undefined){G.from=+d.from;return qRender()}
+ if(b.id==="qask"){const q=G.sel,i=G.want,f=G.from;G.sel=null;G.want=null;G.from=null;return ask(0,f,q,i)}
+ if(b.id==="qdraw"){if(G.deck.length){draw(0);say("לקחת קלף מהקופה.")}return nextTurn()}
+ if(b.id==="tkok"){const v=$("tk").value.trim().split(/\s+/).filter(Boolean).length;if(v<4){$("tkf").innerHTML="<b style='color:#e2452b'>כתבו משפט שלם, לפחות 4 מילים.</b>";return}
+  G.P[0].pts++;say(`נקודת בונוס על המשימה! "${$("tk").value.trim().replace(/[<>&]/g,"")}"`);G.task=null;return qRender()}
+ if(b.id==="tkskip"){G.task=null;return qRender()}
+ if(d.lvl){mset.nik.lvl=d.lvl;return mSetup("nik")}
+ if(d.pl){const k=view;mset[k].pl=+d.pl;mset[k].n[0]=$("m0").value;return mSetup(k)}
+ if(b.id==="mstart")return mStart(d.kind);
+ if(b.id==="mre"||b.id==="mre2")return mStart(d.kind);
+ if(d.m!==undefined&&M)return mFlip(+d.m);
+});
+nav();hub();
+}
+</script>
+<a href="../../" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin+'/')===0&&r.indexOf('/games/')<0){location.href=r;return false}" aria-label="חזרה לעולם המשחקים" style="position:fixed;bottom:16px;left:16px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#ffc93c;color:#1b2a5e;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 4px 0 #d89c12,0 6px 14px #0003">🏠</a>
+</body>
+</html>

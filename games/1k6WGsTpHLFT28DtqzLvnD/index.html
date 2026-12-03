@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלשי המילים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful detective game for 10-11 year olds, warm but focused
+   IDEA: a detective's case board — kraft folders, evidence pinned on a night-blue board
+   PICTURE: the working game itself: case folders + code lock with 5 letter slots
+   COLOUR and TYPE: night library blue, kraft folder, highlighter yellow; Secular One + Heebo
+   LAYOUT: top bar with code lock, folder tabs, then case view: evidence text beside task */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9eef3,#0b1622);--board:light-dark(#163a56,#10293d);--ink:light-dark(#14212c,#e8eef4);
+--paper:light-dark(#ffffff,#16222e);--kraft:light-dark(#d8b878,#8a6f3e);--kraftInk:#2a1f0c;
+--hl:#ffe14d;--ok:#1f8a5b;--bad:#c2412d;--muted:light-dark(#5b6b78,#9fb0bf);--line:light-dark(#d5dde5,#2a3a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Heebo,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button,input,textarea{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:10px 18px;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.top{background:var(--board);color:#fff;padding:18px max(4vw,16px) 0}
+.topin{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(30px,5vw,46px);color:var(--hl)}
+.top p{margin:2px 0 0;opacity:.85}
+.lock{display:flex;gap:6px;align-items:center;direction:rtl}
+.slot{width:44px;height:52px;border-radius:10px;background:#0a1d2c;border:2px dashed #4f7392;display:grid;place-items:center;font:28px "Secular One";color:var(--hl)}
+.slot.on{border:2px solid var(--hl);animation:pop .5s}
+.score{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--hl)}
+.tabs{max-width:1180px;margin:16px auto 0;display:flex;gap:6px;overflow-x:auto}
+.tab{flex:none;background:#2c5677;color:#fff;border-radius:12px 12px 0 0;padding:10px 16px;min-height:48px}
+.tab[aria-current=true]{background:var(--kraft);color:var(--kraftInk)}
+.tab.done::after{content:" ✓";color:var(--hl)}
+.tab:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1180px;margin:auto;padding:0 max(4vw,16px) 48px}
+.folder{background:var(--kraft);color:var(--kraftInk);border-radius:0 0 18px 18px;padding:clamp(14px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+@media(max-width:820px){.folder{grid-template-columns:minmax(0,1fr)}}
+.doc{background:var(--paper);color:var(--ink);border-radius:6px;padding:22px;box-shadow:0 6px 0 rgba(0,0,0,.12);position:relative}
+.doc h2{font-size:28px;margin-bottom:8px}.doc h3{font-size:21px;margin:14px 0 4px}
+.doc .kicker{font-weight:800;color:var(--muted);font-size:14px}
+.pin{position:absolute;top:-9px;inset-inline-start:24px;width:18px;height:18px;border-radius:50%;background:#c2412d;box-shadow:0 3px 0 #7d2416}
+.note{background:#fff7b8;color:#2a2410;transform:rotate(-1deg);font-family:"Secular One";letter-spacing:.2px}
+.note .hand{font-family:Heebo;font-style:italic;border-top:1px dashed #9a8a40;margin-top:10px;padding-top:8px}
+.box{border:2px solid var(--ink);border-radius:8px;padding:10px 14px;margin-top:14px;font-weight:600}
+.wit{border-inline-start:5px solid var(--kraft);padding-inline-start:12px;margin:14px 0}
+.wit b{display:block}
+mark{background:var(--hl);color:#14212c;border-radius:3px;padding:0 2px}
+.task{background:var(--paper);color:var(--ink);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.turn{align-self:flex-start;background:var(--board);color:#fff;border-radius:99px;padding:4px 14px;font-weight:600;font-size:15px}
+.q{font-weight:800;font-size:19px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:light-dark(#eef3f7,#203142);color:var(--ink);border:2px solid transparent;font-weight:400}
+.opt:hover{border-color:var(--kraft)}
+.opt.ok{background:#d7f2e3;border-color:var(--ok);color:#0f3a26}
+.opt.no{background:#fbe1dc;border-color:var(--bad);color:#5a1a10;text-decoration:line-through}
+.fb{border-radius:10px;padding:10px 14px;font-weight:600}
+.fb.ok{background:#d7f2e3;color:#0f3a26}.fb.no{background:#fbe1dc;color:#5a1a10}
+.go{background:var(--board);color:#fff;align-self:flex-start}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.hint{background:#fff7b8;color:#2a2410;border-radius:10px;padding:10px 14px}
+.seq{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.seq li{display:flex;gap:8px;align-items:center;background:light-dark(#eef3f7,#203142);border-radius:10px;padding:6px 10px}
+.seq li span{flex:1}
+.seq button{min-height:40px;padding:4px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+textarea,input[type=text]{width:100%;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:12px;background:var(--paper);color:var(--ink)}
+textarea{min-height:210px;resize:vertical;line-height:1.7}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.checks li{padding-inline-start:30px;position:relative}
+.checks li::before{content:"";position:absolute;inset-inline-start:0;top:4px;width:20px;height:20px;border-radius:6px;border:2px solid var(--muted)}
+.checks li.y::before{background:var(--ok);border-color:var(--ok)}
+.checks li.y{color:var(--ok);font-weight:600}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:4px 12px;border-radius:99px;background:light-dark(#eef3f7,#203142);color:var(--ink);font-weight:400;font-size:15px}
+.sus{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.sus button{background:light-dark(#eef3f7,#203142);color:var(--ink);border:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px}
+.sus button[aria-pressed=true]{border-color:var(--board)}
+.face{width:64px;height:64px}
+.start{max-width:760px;margin:28px auto;background:var(--paper);border-radius:18px;padding:clamp(18px,4vw,34px);display:grid;gap:16px}
+.start h2{font-size:clamp(26px,4vw,36px)}
+.modes{display:flex;gap:10px;flex-wrap:wrap}
+.modes button{background:light-dark(#eef3f7,#203142);color:var(--ink);border:3px solid transparent}
+.modes button[aria-pressed=true]{border-color:var(--board);background:var(--hl);color:#14212c}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tile{width:60px;height:66px;font:32px "Secular One";background:var(--hl);color:#14212c;box-shadow:0 5px 0 #b59a12}
+.tile[disabled]{opacity:.25}
+.answer{display:flex;gap:8px;justify-content:center;min-height:70px}
+.end{text-align:center;display:grid;gap:14px;justify-items:center}
+.small{font-size:14px;color:var(--muted)}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.slot.on{animation:none}}
+@media(max-width:600px){.slot{width:36px;height:44px;font-size:22px}.doc,.task{padding:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div><h1>בלשי המילים</h1><p>תעלומת קפסולת הזמן · משחק קריאה וכתיבה לכיתה ה'</p></div>
+  <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+    <div class="score" title="זכוכיות מגדלת"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg><span id="pts">0</span></div>
+    <div class="lock" id="lock" aria-label="אותיות הקוד"></div>
+  </div>
+</div><nav class="tabs" id="tabs"></nav></header>
+<main id="app"></main>
+
+<script>
+{
+const S={mode:1,names:["",""],case:0,done:[false,false,false,false,false],pts:0,turn:0,qi:0,tries:0,letters:[]};
+const CODE=["ח","ק","י","ר","ה"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const who=()=>S.mode===2?esc(S.names[S.turn%2]||("בלש/ית "+(S.turn%2+1))):esc(S.names[0]||"הבלש/ית");
+
+const TEXT=[
+`<span class="pin"></span><div class="kicker">תיק 1 · כתבה מעיתון בית הספר "קול הכיתות"</div>
+<h2>קפסולת הזמן נעלמה מהספרייה!</h2>
+<p>ביום שלישי אחר הצהריים התגלתה בבית הספר "נופים" תעלומה מסקרנת: <b>קפסולת הזמן</b>, שהטמינו בוגרי המחזור הראשון לפני 25 שנה, נעלמה מארון הזכוכית שבספרייה.</p>
+<p>הקפסולה היא גליל מתכת כחול בגודל של בקבוק גדול. היא הייתה אמורה להיפתח ביום חמישי, בטקס חגיגי לכבוד יום ההולדת ה־25 של בית הספר. בתוכה, כך מספרים, יש מכתבים, תמונות וחפץ מסתורי אחד שאיש אינו יודע מהו.</p>
+<p>לדברי הספרנית, ורד אלמוג, הקפסולה נראתה במקומה בשעה 13:45. נועה, תלמידת כיתה ו' שמתנדבת בספרייה, נעלה את הדלת הראשית בשעה 14:00. כשוורד חזרה בשעה 16:00, ארון הזכוכית היה פתוח וריק. חלון הספרייה היה סגור, והמנעול של הדלת הראשית לא נפגע.</p>
+<p>לספרייה יש דלת נוספת, פנימית, שמובילה לחדר העיתון של בית הספר. את הדלת הזאת אפשר לפתוח רק במפתח של צוות העיתון.</p>
+<p>"אני בטוחה שהקפסולה תימצא," אמרה ורד. "אבל צריך לחקור בזהירות, ולא להאשים אף אחד בלי ראיות."</p>
+<div class="box">הודעה מהמזכירות: בגלל הגשם הכבד, כל החוגים והאימונים של יום שלישי אחר הצהריים בוטלו.</div>`,
+`<span class="pin"></span><div class="kicker">תיק 2 · עדויות שנאספו ביום רביעי בבוקר</div>
+<h2>שלוש עדויות</h2>
+<div class="wit"><b>נועה, כיתה ו', מתנדבת בספרייה</b>"נעלתי את הדלת הראשית בדיוק כשהצלצול צלצל, בשתיים. כשהלכתי במסדרון שמתי לב שבחדר העיתון האור דולק. זה היה מוזר, כי בדרך כלל אין שם אף אחד אחרי הצהריים. אחר כך הלכתי הביתה עם אמא שלי."</div>
+<div class="wit"><b>מר שמעוני, אב הבית</b>"רוב אחר הצהריים תיקנתי את המקרן באולם. בסביבות שלוש עליתי לספרייה לבדוק אם הגג דולף בגלל הגשם. הדלת הראשית הייתה נעולה, אז הצצתי דרך החלון הקטן שבדלת. על הרצפה ראיתי עקבות בוץ קטנות, של נעלי ספורט, שהובילו מהדלת הפנימית אל ארון הזכוכית, וחזרה."</div>
+<div class="wit"><b>אלון, כיתה ו', עורך עיתון בית הספר</b>"אין לי שום קשר לזה. בכלל לא הייתי בבית הספר אחרי הצהריים. הייתי באימון כדורגל עד ארבע, ונרטבתי לגמרי מהגשם. אגב, אני היחיד בצוות שמחזיק מפתח לחדר העיתון, אבל איבדתי אותו לפני שבוע."</div>`,
+`<span class="pin"></span><div class="kicker">תיק 3 · פתק שנמצא בפח של חדר העיתון</div>
+<div class="doc note" style="margin-top:8px"><p><b>טיוטה – לא לפרסם עדיין!</b></p>
+<p>כותרת: בלעדי! הצצה ראשונה אל קפסולת הזמן</p>
+<p>פתיח: "קול הכיתות" משיג סקופ היסטורי. עוד לפני הטקס, הקוראים שלנו יקבלו תמונות של הקפסולה מקרוב.</p>
+<p>תזכורת לעצמי: לצלם מכל הצדדים. לא לפתוח בשום אופן! להחזיר לארון לפני שוורד חוזרת.</p>
+<p class="hand">15:50 – אוי לא. המפתח נתקע בדלת הפנימית ולא מסתובב. ורד תחזור בעוד עשר דקות. בינתיים הקפסולה במגירה התחתונה, שמורה ובטוחה. מחר בבוקר אחזיר ואספר הכול. – א.</p></div>`,
+`<span class="pin"></span><div class="kicker">תיק 4 · משימת כתיבה</div>
+<h2>יומן הקפסולה</h2>
+<p>הקפסולה ראתה הכול, אבל היא לא יכולה לדבר. <b>אתם תהיו הקול שלה.</b></p>
+<p>כתבו קטע יומן <mark>בגוף ראשון</mark>, כאילו הקפסולה כותבת: מה קרה לה ביום שלישי בין 14:00 ל־16:00? מה היא ראתה, שמעה והרגישה?</p>
+<h3>פתיחות שאפשר להשתמש בהן</h3>
+<p>יקר יומני, היום קרה לי דבר שלא יאמן…<br>בשעה שתיים שמעתי את המפתח של נועה…<br>פתאום נפתחה דלת שאף פעם לא נפתחת…</p>
+<h3>רמזים שכדאי לשלב</h3>
+<p>הגשם · האור בחדר העיתון · עקבות הבוץ · המצלמה · המגירה התחתונה · המפתח שנתקע</p>`,
+`<span class="pin"></span><div class="kicker">תיק 5 · חדר החקירות</div>
+<h2>הגיע הזמן לפתור</h2>
+<p>קראו שוב את התיקים. בלש טוב לא מנחש, הוא <b>מוכיח</b>.</p>
+<h3>מבנה של דוח בלשי</h3>
+<p><b>טענה:</b> מי לקח את הקפסולה?<br><b>ראיה 1 + ראיה 2:</b> מה כתוב בתיקים שמוכיח זאת?<br><b>הסבר:</b> איך הראיות מתחברות? השתמשו במילים: לכן, מכאן ש…, משום ש…</p>
+<div class="box">זכרו מה ורד אמרה: לא מאשימים אף אחד בלי ראיות.</div>`
+];
+
+const QS=[
+ [{q:"מתי נראתה הקפסולה בפעם האחרונה במקומה?",o:["בשעה 14:00","בשעה 13:45","בשעה 16:00","ביום חמישי בבוקר"],a:1,h:"חפשו בפסקה שבה מדברת הספרנית ורד."},
+  {q:"למה כנראה מי שלקח את הקפסולה לא נכנס דרך הדלת הראשית או דרך החלון?",o:["כי נועה עמדה ליד הדלת כל הזמן","כי ירד גשם כבד","כי החלון היה סגור והמנעול של הדלת הראשית לא נפגע","כי הספרנית ישבה בספרייה"],a:2,h:"מה נכתב על החלון ועל המנעול?"},
+  {q:"מה מיוחד בדלת הפנימית של הספרייה?",o:["היא מובילה לאולם, וכל אחד יכול לפתוח אותה","היא מובילה לחדר העיתון, ורק למפתח של צוות העיתון יש גישה אליה","היא תמיד פתוחה","יש בה חלון קטן"],a:1,h:"קראו את הפסקה שלפני הציטוט של ורד."}],
+ [{q:"איזו עדות סותרת מידע שמופיע בתיק 1?",o:["העדות של נועה","העדות של מר שמעוני","העדות של אלון","אף עדות לא סותרת"],a:2,h:"חזרו להודעה מהמזכירות בתחתית תיק 1."},
+  {q:"מה אפשר להסיק מעקבות הבוץ שראה מר שמעוני?",o:["מישהו נכנס מהדלת הפנימית, הגיע לארון וחזר לאותו כיוון","מישהו נכנס דרך החלון","הגג דלף על הרצפה","נועה שכחה לנגב את הנעליים"],a:0,h:"מאיפה ולאן הובילו העקבות?"},
+  {q:"למה ההערה של נועה על האור בחדר העיתון חשובה לחקירה?",o:["כי זה מראה שנועה פחדה מהחושך","כי זה מראה שמישהו היה בחדר העיתון אחרי הצהריים, כשבדרך כלל אין שם איש","כי זה מוכיח שמר שמעוני תיקן את האור","זה לא חשוב בכלל"],a:1,h:"נועה אמרה שזה היה מוזר. למה?"}],
+ [{q:'מה פירוש המילה "סקופ" בפתק?',o:["כף גדולה של גלידה","ידיעה חדשה ובלעדית, שאף אחד עוד לא פרסם","מצלמה מקצועית","כתבה ישנה מהארכיון"],a:1,h:"המילה מופיעה ליד המילה בלעדי."},
+  {q:'בפתק כתוב: "בינתיים הקפסולה במגירה התחתונה". מה פירוש "בינתיים"?',o:["לתמיד","בזמן שעובר עד שמשהו אחר יקרה","לפני הרבה שנים","מהר מאוד"],a:1,h:"מה הכותב מתכנן לעשות מחר בבוקר?"}]
+];
+const SEQ=["נועה נועלת את הדלת הראשית","מישהו נכנס דרך הדלת הפנימית","מר שמעוני רואה עקבות בוץ","נכתבת ההערה בכתב יד על הפתק","ורד מגלה שהארון ריק"];
+const CONN=["ואז","אחר כך","אחרי ש","פתאום","לאחר מכן","בינתיים","כאשר","כש","לפני ש","בסוף","קודם","לבסוף","מיד"];
+const FIRST=["אני","ראיתי","שמעתי","הרגשתי","חשבתי","הייתי","פחדתי","קיוויתי","לי ","אותי"];
+const FEEL=["פחד","פחדתי","נבהלתי","הופתעתי","שמחתי","התרגשתי","דאגתי","מבולבל","בלבול","סקרנ","עצוב","בודד","לחוץ","הוקל","רעדתי","מפחיד","מתרגש"];
+const SUS=[["נועה","#e07a5f"],["מר שמעוני","#3d8bb0"],["אלון","#4c9a5a"],["ורד הספרנית","#9a6bbf"]];
+
+function face(c){return `<svg class="face" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${c}"/><circle cx="32" cy="28" r="13" fill="#f6d7b8"/><path d="M14 56c3-10 10-14 18-14s15 4 18 14" fill="#f6d7b8"/><circle cx="27" cy="27" r="1.8" fill="#222"/><circle cx="37" cy="27" r="1.8" fill="#222"/><path d="M28 33q4 3 8 0" stroke="#222" stroke-width="1.6" fill="none"/></svg>`}
+
+function top(){
+ $("pts").textContent=S.pts;
+ $("lock").innerHTML=CODE.map((c,i)=>`<div class="slot ${S.done[i]?"on":""}">${S.done[i]?c:""}</div>`).join("");
+ const names=["כתבה","עדויות","הפתק","כתיבה","פתרון"];
+ $("tabs").innerHTML=S.started?names.map((n,i)=>`<button class="tab ${S.done[i]?"done":""}" data-c="${i}" aria-current="${S.case===i&&!S.final}" ${i>0&&!S.done[i-1]&&!S.done[i]?"disabled":""}>תיק ${i+1}: ${n}</button>`).join("")+(S.done.every(Boolean)?`<button class="tab" data-c="f" aria-current="${!!S.final}">הכספת</button>`:""):"";
+}
+function render(){top();
+ if(!S.started)return startView();
+ if(S.final)return finalView();
+ const c=S.case;
+ let task="";
+ if(c<3)task=qView(c);else if(c===3)task=writeView();else task=solveView();
+ $("app").innerHTML=`<section class="folder"><article class="doc">${TEXT[c]}</article><section class="task" id="task">${task}</section></section>`;
+ if(c===3)checkWrite();
+}
+function startView(){
+ $("app").innerHTML=`<section class="start"><h2>ברוכים הבאים לסוכנות הבלשים</h2>
+ <p>קפסולת הזמן של בית הספר נעלמה יומיים לפני הטקס! לפניכם חמישה תיקי חקירה. כל תיק שתפתרו ייתן לכם אות אחת של הקוד הסודי. עם חמש האותיות תפתחו את הכספת ותגלו את האמת.</p>
+ <div><b>כמה בלשים משחקים?</b><div class="modes" style="margin-top:8px"><button data-m="1" aria-pressed="${S.mode===1}">בלש/ית אחד/ת</button><button data-m="2" aria-pressed="${S.mode===2}">צוות של שניים</button></div></div>
+ <div class="names"><label>שם הבלש/ית<input type="text" id="n0" value="${esc(S.names[0])}" placeholder="למשל: מיקה"></label>${S.mode===2?`<label>שם השותף/ה<input type="text" id="n1" value="${esc(S.names[1])}" placeholder="למשל: יונתן"></label>`:""}</div>
+ ${S.mode===2?`<p class="small">במצב צוות התור עובר בכל שאלה. במשימות הכתיבה אחד מכתיב ואחד כותב, ובאמצע מתחלפים.</p>`:""}
+ <p class="small">זמן משוער: 35–45 דקות. תשובה נכונה בניסיון הראשון = 2 זכוכיות מגדלת, בניסיון השני = 1.</p>
+ <button class="go" id="go">פתחו את התיק הראשון</button></section>`;
+}
+function qView(c){
+ const qs=QS[c];
+ if(S.done[c])S.qi=99;
+ if(S.qi>=qs.length+(c===2?1:0))return `<div class="fb ok">התיק פוענח! קיבלתם את האות <b style="font-size:26px">${CODE[c]}</b></div><button class="go" data-next>לתיק הבא</button>`;
+ if(c===2&&S.qi===qs.length)return seqView();
+ if(S.qi>=qs.length)return `<div class="fb ok">התיק פוענח! קיבלתם את האות <b style="font-size:26px">${CODE[c]}</b></div><button class="go" data-next>לתיק הבא</button>`;
+ const x=qs[S.qi];
+ return `<span class="turn">שאלה ${S.qi+1} מתוך ${qs.length+(c===2?1:0)} · תור: ${who()}</span><div class="q">${x.q}</div>
+ <div class="opts">${x.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join("")}</div><div id="fb"></div>
+ <button class="ghost" data-hint="${esc(x.h)}" style="align-self:flex-start">רמז</button>`;
+}
+function seqView(){
+ if(!S.seq){S.seq=[2,0,4,1,3]}
+ return `<span class="turn">שאלה 3 מתוך 3 · תור: ${who()}</span><div class="q">סדרו את האירועים לפי הסדר שבו קרו (הראשון למעלה)</div>
+ <ul class="seq">${S.seq.map((s,i)=>`<li><b>${i+1}</b><span>${SEQ[s]}</span><button data-up="${i}" aria-label="למעלה">▲</button><button data-dn="${i}" aria-label="למטה">▼</button></li>`).join("")}</ul>
+ <div id="fb"></div><button class="go" id="chkSeq">בדיקה</button><button class="ghost" data-hint="היעזרו בשעות: 14:00, בערך 15:00, 15:50, 16:00. מתי מישהו נכנס? לפני שמר שמעוני ראה את העקבות." style="align-self:flex-start">רמז</button>`;
+}
+function writeView(){
+ if(S.done[3])return `<div class="fb ok">היומן נכתב! קיבלתם את האות <b style="font-size:26px">${CODE[3]}</b></div><button class="go" data-next>לתיק האחרון</button>`;
+ const roles=S.mode===2?`<span class="turn">${esc(S.names[0]||"בלש/ית 1")} מכתיב/ה · ${esc(S.names[1]||"בלש/ית 2")} כותב/ת · באמצע מתחלפים</span>`:"";
+ return `${roles}<label class="q" for="diary">יומן הקפסולה</label>
+ <textarea id="diary" placeholder="יקר יומני, היום קרה לי דבר שלא יאמן...">${esc(S.diary||"")}</textarea>
+ <div class="bank">${["ואז","פתאום","אחר כך","בינתיים","לבסוף","נבהלתי","הופתעתי","דאגתי","התרגשתי"].map(w=>`<button class="chip" data-w="${w}">${w}</button>`).join("")}</div>
+ <ul class="checks" id="checks"></ul>
+ <label><input type="checkbox" id="clues" ${S.clues?"checked":""}> המבוגר/ת או השותף/ה בדקו: שילבנו לפחות 3 רמזים מהתיקים</label>
+ <div id="fb"></div><button class="go" id="doneW">סיימנו לכתוב</button>`;
+}
+function checkWrite(){
+ if(!$("diary"))return false;const t=$("diary").value;S.diary=t;
+ const words=t.trim().split(/\s+/).filter(Boolean).length;
+ const conn=CONN.filter(w=>t.includes(w)).length;
+ const r=[[words>=50,`לפחות 50 מילים (כתבתם ${words})`],[FIRST.some(w=>t.includes(w)),"כתוב בגוף ראשון (אני, ראיתי, שמעתי…)"],[conn>=3,`לפחות 3 מילות קישור וזמן (יש ${conn})`],[FEEL.some(w=>t.includes(w)),"יש לפחות רגש אחד של הקפסולה"]];
+ $("checks").innerHTML=r.map(([ok,l])=>`<li class="${ok?"y":""}">${l}</li>`).join("");
+ return r.every(x=>x[0]);
+}
+function solveView(){
+ if(S.done[4])return `<div class="fb ok">החקירה נפתרה! קיבלתם את האות <b style="font-size:26px">${CODE[4]}</b></div><button class="go" data-final>אל הכספת</button>`;
+ const R=S.rep||{};
+ return `<span class="turn">דוח בלשי · ${S.mode===2?"כותבים יחד":who()}</span><div class="q">טענה: מי לקח את הקפסולה?</div>
+ <div class="sus">${SUS.map((s,i)=>`<button data-s="${i}" aria-pressed="${S.sus===i}">${face(s[1])}${s[0]}</button>`).join("")}</div>
+ <label>ראיה 1 (מה כתוב באחד התיקים?)<input type="text" id="e1" value="${esc(R.e1||"")}"></label>
+ <label>ראיה 2<input type="text" id="e2" value="${esc(R.e2||"")}"></label>
+ <label>הסבר (לכן / מכאן ש… / משום ש…)<input type="text" id="e3" value="${esc(R.e3||"")}"></label>
+ <div id="fb"></div><button class="go" id="solve">הגישו את הדוח</button>`;
+}
+function finalView(){
+ if(!S.pool)S.pool=["י","ה","ח","ר","ק"].map((c,i)=>({c,i,u:false}));
+ S.ans=S.ans||[];
+ if(S.open)return endView();
+ $("app").innerHTML=`<section class="start" style="text-align:center"><h2>הכספת של חדר העיתון</h2><p>סדרו את חמש האותיות למילה אחת. רמז: זה מה שעשיתם כל המשחק.</p>
+ <div class="answer">${S.ans.map(a=>`<span class="tile" style="display:grid;place-items:center">${a.c}</span>`).join("")||'<span class="small" style="align-self:center">לחצו על האותיות לפי הסדר</span>'}</div>
+ <div class="tiles">${S.pool.map((p,k)=>`<button class="tile" data-t="${k}" ${p.u?"disabled":""}>${p.c}</button>`).join("")}</div>
+ <div id="fb"></div><div style="display:flex;gap:10px;justify-content:center"><button class="ghost" id="clr">נקו</button></div></section>`;
+}
+function endView(){
+ const n=S.mode===2?`${esc(S.names[0]||"בלש/ית")} ו${esc(S.names[1]||"השותף/ה")}`:esc(S.names[0]||"בלש/ית");
+ $("app").innerHTML=`<section class="start end"><svg width="120" height="120" viewBox="0 0 120 120"><rect x="38" y="14" width="44" height="92" rx="12" fill="#2c6fb0"/><rect x="38" y="14" width="44" height="18" rx="9" fill="#1d4f80"/><rect x="38" y="88" width="44" height="18" rx="9" fill="#1d4f80"/><path d="M48 40v40" stroke="#8cc3f0" stroke-width="4" stroke-linecap="round"/></svg>
+ <h2>הכספת נפתחה!</h2>
+ <p>בתוך המגירה התחתונה של חדר העיתון חיכתה קפסולת הזמן, שלמה וסגורה. ביום רביעי בבוקר אלון הגיע לספרייה, החזיר את הקפסולה והתנצל. הוא רצה להשיג סקופ, אבל הבין שלקחת משהו בלי רשות, ואחר כך גם לשקר, זה לא מה שעושה עיתונאי טוב.</p>
+ <p>ורד סלחה לו, ונתנה לו משימה: לכתוב את הכתבה האמיתית על הטקס.</p>
+ <p>ביום חמישי נפתחה הקפסולה. החפץ המסתורי היה זכוכית מגדלת ישנה, ועליה פתק: <mark>"לבלשים של העתיד: תמיד תבדקו את העובדות."</mark></p>
+ <h3 style="font-size:26px">כל הכבוד, ${n}! צברתם ${S.pts} זכוכיות מגדלת</h3>
+ <p class="small">משימת בונוס לדף: כתבו את הכתבה של אלון על הטקס – כותרת, פתיח ו־3 פסקאות.</p>
+ <button class="ghost" id="again">משחק חדש</button></section>`;
+}
+function win(c){S.done[c]=true;S.qi=0;S.tries=0;render()}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button,input[type=checkbox]");if(!b)return;
+ const d=b.dataset;
+ if(d.m){S.mode=+d.m;S.names[0]=($("n0")||{}).value||S.names[0];render();return}
+ if(b.id==="go"){S.names[0]=$("n0").value.trim();if($("n1"))S.names[1]=$("n1").value.trim();S.started=true;S.case=0;render();return}
+ if(d.c!==undefined){if(d.c==="f"){S.final=true}else{S.final=false;S.case=+d.c;S.qi=0;S.tries=0}render();return}
+ if(d.hint){const f=$("fb");f.innerHTML=`<div class="hint">${d.hint}</div>`;return}
+ if(d.o!==undefined){const x=QS[S.case][S.qi],i=+d.o,f=$("fb");
+  if(i===x.a){b.classList.add("ok");S.pts+=S.tries===0?2:1;S.tries=0;S.turn++;f.innerHTML=`<div class="fb ok">נכון! ממשיכים…</div>`;
+   document.querySelectorAll(".opt").forEach(o=>o.disabled=true);
+   setTimeout(()=>{S.qi++;if(S.case<2&&S.qi>=QS[S.case].length)win(S.case);else render()},900)}
+  else{b.classList.add("no");b.disabled=true;S.tries++;f.innerHTML=`<div class="fb no">לא בדיוק. חזרו לטקסט ונסו שוב. ${S.tries>1?"<br>רמז: "+x.h:""}</div>`}
+  top();return}
+ if(d.up!==undefined||d.dn!==undefined){const i=+(d.up??d.dn),j=d.up!==undefined?i-1:i+1;if(j<0||j>=S.seq.length)return;[S.seq[i],S.seq[j]]=[S.seq[j],S.seq[i]];render();return}
+ if(b.id==="chkSeq"){if(S.seq.every((s,i)=>s===i)){S.pts+=S.tries===0?2:1;S.turn++;S.seq=null;win(2)}else{S.tries++;const right=S.seq.filter((s,i)=>s===i).length;$("fb").innerHTML=`<div class="fb no">${right} מתוך 5 במקום הנכון. נסו שוב!</div>`;top()}return}
+ if(d.next!==undefined){S.case++;S.qi=0;S.tries=0;render();return}
+ if(d.w){const t=$("diary");t.value+=(t.value&&!t.value.endsWith(" ")?" ":"")+d.w+" ";t.focus();checkWrite();return}
+ if(b.id==="clues"){S.clues=b.checked;return}
+ if(b.id==="doneW"){if(checkWrite()&&S.clues){S.pts+=3;win(3)}else $("fb").innerHTML=`<div class="fb no">עוד קצת! השלימו את כל הסעיפים ברשימה${S.clues?"":", ובקשו ממבוגר או מהשותף לבדוק את הרמזים"}.</div>`;return}
+ if(d.s!==undefined){S.rep={e1:$("e1").value,e2:$("e2").value,e3:$("e3").value};S.sus=+d.s;render();return}
+ if(b.id==="solve"){const R={e1:$("e1").value,e2:$("e2").value,e3:$("e3").value};S.rep=R;const f=$("fb");
+  const wc=s=>s.trim().split(/\s+/).filter(Boolean).length;
+  if(S.sus===undefined){f.innerHTML=`<div class="fb no">בחרו קודם חשוד.</div>`;return}
+  if(S.sus!==2){const m=["לנועה אין מפתח לדלת הפנימית, ויש לה עדה: אמא שלה.","מר שמעוני ראה את העקבות דרך החלון, הדלת הייתה נעולה בפניו.","","ורד היא שגילתה שהקפסולה חסרה, והיא ביקשה לחקור."][S.sus];S.tries++;f.innerHTML=`<div class="fb no">הראיות לא מתאימות: ${m} חפשו מי מחזיק מפתח לדלת הפנימית ומי אמר משהו שלא נכון.</div>`;return}
+  if(wc(R.e1)<4||wc(R.e2)<4){f.innerHTML=`<div class="fb no">בחרתם נכון! עכשיו הוכיחו: כתבו כל ראיה במשפט של 4 מילים לפחות.</div>`;return}
+  if(!/לכן|מכאן|משום|כי |בגלל/.test(R.e3+" ")){f.innerHTML=`<div class="fb no">כמעט! במשפט ההסבר השתמשו ב"לכן", "מכאן ש…" או "משום ש…".</div>`;return}
+  S.pts+=S.tries===0?4:2;win(4);return}
+ if(d.final!==undefined){S.final=true;render();return}
+ if(d.t!==undefined){const p=S.pool[+d.t];p.u=true;S.ans.push(p);
+  if(S.ans.length===5){const w=S.ans.map(a=>a.c).join("");if(w==="חקירה"){S.open=true;render();return}finalView();$("fb").innerHTML=`<div class="fb no">"${w}"? זו לא המילה. נקו ונסו שוב.</div>`;return}
+  finalView();return}
+ if(b.id==="clr"){S.pool.forEach(p=>p.u=false);S.ans=[];finalView();return}
+ if(b.id==="again"){location.reload();return}
+});
+document.addEventListener("input",e=>{if(e.target.id==="diary")checkWrite()});
+render();
+}
+</script>
+<a href="../../" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin+'/')===0&&r.indexOf('/games/')<0){location.href=r;return false}" aria-label="חזרה לעולם המשחקים" style="position:fixed;bottom:16px;left:16px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#ffc93c;color:#1b2a5e;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 4px 0 #d89c12,0 6px 14px #0003">🏠</a>
+</body>
+</html>

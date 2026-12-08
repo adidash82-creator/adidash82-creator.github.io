@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מעבדת הקומיקס</title>
+<meta name="claude:search" content="משחק כתיבה חווייתי בעברית לילדים בכיתות ב–ד: מגלגלים קוביות סיפור עם תנועה, משדרגים מילים, מחברים משפטים במילות קישור, מציירים וכותבים קומיקס של התחלה-אמצע-סוף וכותבים הוראות שהמורה מבצעת. עיצוב קומיקס צבעוני בסגנון טושים וצבעי עפרון, עם כוכבים ותעודה בסוף.">
+<style>
+/* VOICE: שובב, חם, מעודד – סדנת קומיקס של ילדה, לא דף עבודה
+   IDEA: חוברת קומיקס פתוחה; כל תחנה היא עמוד עם מסגרות שחורות עבות ונקודות רסטר
+   PICTURE: הקוביות המתגלגלות ולוח שלוש המסגרות שהילד/ה מצייר/ת בעצמה
+   COLOUR+TYPE: נייר לבן, דיו כחול כהה, ורוד/צהוב/תכלת/ליים של צבעי עפרון; Alef לניקוד, Secular One לכותרות המורה
+   LAYOUT: עמודה אחת, לשונית תחנות למעלה, תחנה אחת על המסך */
+@font-face{font-family:Alef;src:url(fonts/alef-hebrew-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Alef;src:url(fonts/alef-hebrew-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Heebo;src:url(fonts/heebo-hebrew-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Heebo;src:url(fonts/heebo-hebrew-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Secular;src:url(fonts/secular-one-hebrew-400-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#1b1f33);--paper:light-dark(#ffffff,#262b45);--ink:light-dark(#1f2a5c,#f3f1ff);--line:light-dark(#1f2a5c,#e9e6ff);--pink:#ff7eb6;--yel:#ffd84d;--sky:#6cc8ff;--lime:#a6e35a;--soft:light-dark(#5a6390,#bfc3e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Alef,Heebo,sans-serif;overflow-x:clip;background-image:radial-gradient(light-dark(#1f2a5c14,#ffffff10) 1.2px,transparent 1.3px);background-size:14px 14px}
+h1,h2,h3{font-family:Alef,sans-serif;font-weight:700;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:48px;padding:8px 20px;border:3px solid var(--line);border-radius:14px;background:var(--yel);color:#1f2a5c;font-weight:700;box-shadow:4px 4px 0 var(--line);transition:transform .1s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px dashed var(--pink);outline-offset:3px}
+.btn.alt{background:var(--sky)}.btn.pk{background:var(--pink)}.btn.lm{background:var(--lime)}
+.panel{background:var(--paper);border:4px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,26px);box-shadow:7px 7px 0 var(--line);margin-bottom:22px}
+.say{position:relative;background:var(--paper);border:3px solid var(--line);border-radius:22px;padding:12px 18px;margin:0 0 18px;font-size:19px}
+.say::after{content:"";position:absolute;bottom:-16px;inset-inline-start:40px;border:8px solid transparent;border-top:10px solid var(--line)}
+.teach{font-family:Heebo,sans-serif;font-size:15px;color:var(--soft);border-inline-start:4px solid var(--sky);padding:4px 12px;margin:10px 0}
+.teach b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+textarea,input[type=text]{width:100%;font:20px/1.6 Alef,Heebo,sans-serif;color:var(--ink);background:light-dark(#fffef2,#1f2440);border:3px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:90px;resize:vertical;background-image:repeating-linear-gradient(transparent 0 31px,light-dark(#1f2a5c22,#ffffff22) 31px 32px);background-attachment:local}
+.chip{border:3px solid var(--line);border-radius:999px;padding:6px 16px;min-height:44px;background:var(--paper);font-weight:700;font-size:19px}
+.chip.on{background:var(--lime);color:#1f2a5c}
+.chip.bad{background:#ffd0d0;color:#1f2a5c;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:4px solid var(--line);padding:10px max(4vw,12px)}
+.top-in{max-width:980px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-size:clamp(22px,4vw,30px);font-weight:700}
+.logo span{background:var(--yel);color:#1f2a5c;padding:0 8px;border-radius:8px;border:3px solid var(--line)}
+.stars{font-weight:700;font-size:20px;background:var(--pink);color:#1f2a5c;border:3px solid var(--line);border-radius:999px;padding:4px 16px}
+.tabs{max-width:980px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:none;border:3px solid var(--line);border-radius:12px;background:var(--paper);padding:4px 12px;min-height:44px;font-weight:700;font-size:16px}
+.tab.cur{background:var(--sky);color:#1f2a5c}.tab.done{background:var(--lime);color:#1f2a5c}
+@media(max-width:600px){.top{position:static}}
+main{max-width:980px;margin:auto;padding:22px max(4vw,12px) 60px}
+</style>
+<header class="top">
+ <div class="top-in">
+  <div class="logo"><span>מַעְבֶּדֶת הַקּוֹמִיקְס</span> <span id="nmTop" style="background:none;border:0;padding:0"></span></div>
+  <div class="row"><div class="stars" id="stars" aria-live="polite">★ 0</div><button class="btn alt" id="tBtn" style="min-height:44px;padding:4px 14px;font-family:Heebo;font-size:15px">למורה</button></div>
+ </div>
+ <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main>
+
+<style>
+.guide{font-family:Heebo,sans-serif;font-size:16px}
+.guide h2{font-family:Secular,Heebo,sans-serif;font-weight:400}
+.guide table{width:100%;border-collapse:collapse;margin:10px 0}
+.guide td,.guide th{border-bottom:2px solid light-dark(#1f2a5c22,#ffffff22);padding:6px;text-align:start;vertical-align:top}
+.guide td:first-child{white-space:nowrap;font-weight:700}
+</style>
+<section class="panel guide hide" id="guide">
+ <h2>מדריך למורה – 45 דקות</h2>
+ <p>המטרה: התלמיד/ה כותב/ת סיפור קצר מאורגן (התחלה-אמצע-סוף), עם משפטים מחוברים, מילים עשירות, ובסוף גם כתיבה עניינית (הוראות). כל כתיבה קצרה ומגיעה אחרי תנועה או ציור, כדי להוריד את הלחץ מהדף הריק.</p>
+ <table class="stack">
+  <thead><tr><th>זמן</th><th>תחנה</th><th>מה עושים</th></tr></thead>
+  <tbody>
+  <tr><td>0–5</td><td>קוביות הסיפור</td><td>התלמיד/ה "מטעין/ה" כל קובייה בתרגיל תנועה ומגלגלת: גיבור, מקום, בעיה. מותר לגלגל מחדש פעם אחת.</td></tr>
+  <tr><td>5–13</td><td>מכונת המילים</td><td>משדרגים מילה משעממת למילה מעניינת, התלמיד/ה מבצע/ת את הפועל בגוף. אחר כך כותבת משפט תיאור אחד לגיבור שלה.</td></tr>
+  <tr><td>13–20</td><td>דבק המילים</td><td>חמישה משפטים לחיבור. המורה קוראת, התלמיד/ה עושה את תנועת הדבק ובוחרת. אפשר להיעזר בכרטיסי הדבק המודפסים.</td></tr>
+  <tr><td>20–35</td><td>לוח הקומיקס</td><td>קודם מציירים, אחר כך כותבים 1–2 משפטים לכל מסגרת. הכוכבים מופיעים לבד כשיש מילת קישור ומילה עשירה.</td></tr>
+  <tr><td>35–42</td><td>הוראות למורה</td><td>התלמיד/ה כותב/ת 4 צעדים, והמורה מבצעת אותם בדיוק כמו שכתוב – גם אם יוצא מצחיק. זה מלמד דיוק בכתיבה עניינית.</td></tr>
+  <tr><td>42–45</td><td>הקומיקס שלי</td><td>הקומיקס המוכן והתעודה. התלמיד/ה מקריא/ה את הסיפור בקול.</td></tr>
+  </tbody>
+ </table>
+ <p><b>טיפים:</b> לא מתקנים כתיב היום – רק סדר וחיבור. אם התלמיד/ה נתקע/ת – אומר/ת בקול והמורה כותבת את המילה הראשונה. משבחים מאמץ ספציפי ("השתמשת ב'פתאום' – זה יצר מתח!").</p>
+</section>
+
+<section id="view"></section>
+
+</main>
+
+<style>
+/* stations */
+.dice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
+@media(max-width:620px){.dice{grid-template-columns:1fr}}
+.die{text-align:center;border:4px solid var(--line);border-radius:18px;padding:14px 10px;background:var(--paper)}
+.cube{width:110px;height:110px;margin:8px auto;border:4px solid var(--line);border-radius:22px;display:grid;place-items:center;font-size:52px;box-shadow:5px 5px 0 var(--line)}
+.cube.roll{animation:roll .7s}
+@keyframes roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(.8)}100%{transform:rotate(360deg) scale(1)}}
+.res{font-size:22px;font-weight:700;min-height:2.2em}
+.move{font-size:16px;background:light-dark(#fff6c9,#3a3a22);border-radius:10px;padding:6px;margin:6px 0}
+.word{display:inline-block;background:var(--yel);color:#1f2a5c;border-radius:8px;padding:0 8px;border:2px dashed var(--line)}
+.word.up{background:var(--lime);border-style:solid}
+.sent{font-size:clamp(22px,4vw,28px);margin:12px 0}
+.glue{display:inline-block;min-width:4.5em;border-bottom:4px solid var(--pink);text-align:center;font-weight:700}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.gc{border:3px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--paper);font-size:16px}
+.gc b{font-size:21px;display:block}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.strip{grid-template-columns:1fr}}
+.frame{border:4px solid var(--line);border-radius:6px;background:var(--paper);padding:10px;display:flex;flex-direction:column;gap:8px}
+.frame h3{font-size:22px;margin:0;background:var(--sky);color:#1f2a5c;border-radius:8px;padding:2px 10px;align-self:flex-start}
+.frame:nth-child(2) h3{background:var(--pink)}.frame:nth-child(3) h3{background:var(--lime)}
+canvas.pad{width:100%;aspect-ratio:4/3;background:#fff;border:3px solid var(--line);border-radius:6px;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.dot{width:36px;height:36px;border-radius:50%;border:3px solid var(--line);padding:0}
+.dot.cur{outline:3px solid var(--pink);outline-offset:2px}
+.starter{font-size:16px;color:var(--soft)}
+.fstars{font-size:16px;font-weight:700}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.ow{background:var(--yel);color:#1f2a5c;border:3px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;white-space:nowrap}
+.big{font-size:clamp(26px,5vw,40px);text-align:center;padding:30px 10px;border:4px dashed var(--line);border-radius:18px;margin:12px 0}
+.final .strip .frame img{width:100%;border:3px solid var(--line);border-radius:4px;background:#fff}
+.final .cap{font-size:20px;white-space:pre-wrap}
+.cert{text-align:center;border:6px double var(--line);border-radius:22px;padding:24px;background:light-dark(#fff8d6,#2e2c1e)}
+.cert h2{font-size:clamp(30px,6vw,46px)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--lime);color:#1f2a5c;border:3px solid var(--line);border-radius:16px;padding:10px 20px;font-weight:700;font-size:20px;box-shadow:5px 5px 0 var(--line);z-index:9;transition:opacity .3s}
+</style>
+<div class="toast hide" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const strip=t=>(t||'').replace(/[֑-ׇ]/g,'');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let stars=0, cur=0;
+const done=new Set();
+const S={name:'',dice:[null,null,null],rerolls:1,up:{},desc:'',glue:{},cap:['','',''],bub:['','',''],img:['','',''],mission:0,steps:['','','',''],ok:false};
+
+function star(n,msg){stars+=n;$('#stars').textContent='★ '+stars;if(msg)toast(msg)}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hide'),1800)}
+
+const ST=['קֻבִּיּוֹת','מִלִּים','דֶּבֶק','קוֹמִיקְס','הוֹרָאוֹת','הַקּוֹמִיקְס שֶׁלִּי'];
+function tabs(){$('#tabs').innerHTML=ST.map((s,i)=>`<button class="tab ${i===cur?'cur':done.has(i)?'done':''}" data-t="${i}">${i+1}. ${s}</button>`).join('')}
+
+/* ---------- 1. dice ---------- */
+const DICE=[
+ {n:'הַגִּבּוֹר',mv:'קִפְצוּ 5 קְפִיצוֹת צְפַרְדֵּעַ',c:'var(--pink)',f:[['🐱','חֲתוּלָה מְעוֹפֶפֶת'],['🤖','רוֹבּוֹט קָטָן'],['🐉','דְּרָקוֹן בַּיְשָׁן'],['⚽','כַּדּוּרַגְלָנִית אַלּוּפָה'],['🧪','מַדְעָנִית צְעִירָה'],['🐶','כֶּלֶב בַּלָּשׁ']]},
+ {n:'הַמָּקוֹם',mv:'הִסְתּוֹבְבוּ 3 פְּעָמִים וְעִצְרוּ כְּמוֹ פֶּסֶל',c:'var(--sky)',f:[['🏟️','מִגְרַשׁ כַּדּוּרֶגֶל'],['🚀','חֲלָלִית'],['🌳','יַעַר קָסוּם'],['🐠','מִתַּחַת לַיָּם'],['🏫','בֵּית סֵפֶר'],['🎪','קִרְקָס']]},
+ {n:'הַבְּעָיָה',mv:'רוּצוּ בַּמָּקוֹם וְסִפְרוּ עַד 10',c:'var(--lime)',f:[['🔍','מַשֶּׁהוּ חָשׁוּב נֶעֱלַם'],['⛈️','מַגִּיעָה סוּפָה'],['🔑','מִישֶׁהוּ אִבֵּד מַפְתֵּחַ'],['🆘','חָבֵר נִתְקַע'],['💡','הַחַשְׁמַל נִפְסַק'],['🥚','נִמְצְאָה בֵּיצָה מִסְתּוֹרִית']]}
+];
+function vDice(){
+ return `<p class="say">שָׁלוֹם! הַיּוֹם כּוֹתְבִים וּמְצַיְּרִים קוֹמִיקְס. כְּדֵי לְגַלְגֵּל קֻבִּיָּה – קֹדֶם עוֹשִׂים אֶת הַתַּרְגִּיל!</p><div class="row" style="margin-bottom:8px"><label for="nm" style="font-weight:700">הַשֵּׁם שֶׁלִּי:</label><input type="text" id="nm" style="max-width:280px" value="${esc(S.name)}"></div>
+ <div class="dice">${DICE.map((d,i)=>{const r=S.dice[i];return `<div class="die"><h3>${d.n}</h3>
+  <div class="cube" id="cube${i}" style="background:${d.c}">${r!==null?d.f[r][0]:'?'}</div>
+  <div class="res" id="res${i}">${r!==null?d.f[r][1]:''}</div>
+  <div class="move">🏃 ${d.mv}</div>
+  <button class="btn" data-roll="${i}">${r!==null?'גַּלְגְּלוּ שׁוּב':'עָשִׂיתִי! גַּלְגְּלוּ'}</button></div>`}).join('')}</div>
+ <p class="teach"><b>למורה:</b> גלגול חוזר מותר פעם אחת בכל המשחק (נשאר: <span id="rr">${S.rerolls}</span>). שאלי: "מה הגיבור ירצה? מה יעזור לו לפתור את הבעיה?"</p>`}
+function roll(i){
+ if(S.dice[i]!==null){if(S.rerolls<1){toast('נִגְמְרוּ הַגִּלְגּוּלִים הַחוֹזְרִים');return}S.rerolls--}
+ const c=$('#cube'+i);c.classList.remove('roll');void c.offsetWidth;c.classList.add('roll');
+ let k=0;const iv=setInterval(()=>{c.textContent=DICE[i].f[k++%6][0]},80);
+ setTimeout(()=>{clearInterval(iv);const first=S.dice[i]===null;S.dice[i]=Math.floor(Math.random()*6);if(first)star(1,'+1 ★ קֻבִּיָּה טְעוּנָה!');render()},700);
+}
+
+/* ---------- 2. words ---------- */
+const UP=[
+ {s:['הַחֲתוּלָה','הָלְכָה','אֶל הָעֵץ.'],o:['זִנְּקָה','זָחֲלָה','דִּלְּגָה']},
+ {s:['הַיֶּלֶד','אָמַר:','"הִצִּילוּ!"'],o:['צָעַק:','לָחַשׁ:','קָרָא:']},
+ {s:['בַּיַּעַר עָמַד עֵץ','גָּדוֹל.',''],o:['עֲנָקִי.','עַתִּיק.','גָּבוֹהַּ כְּמוֹ בִּנְיָן.']},
+ {s:['הָעוּגָה הָיְתָה','טוֹבָה.',''],o:['טְעִימָה.','מְתוּקָה כְּמוֹ דְּבַשׁ.','נִפְלָאָה.']},
+ {s:['בַּלַּיְלָה הַשָּׁמַיִם הָיוּ','יָפִים.',''],o:['נוֹצְצִים.','מְלֵאֵי כּוֹכָבִים.','כְּחֻלִּים כֵּהִים.']}
+];
+const BANK=[['אֵיךְ הוּא נִרְאֶה?',['צִבְעוֹנִי','קָטָן','עֲנָקִי','שָׂעִיר','נוֹצֵץ','מַצְחִיק']],['אֵיךְ הוּא נִשְׁמָע?',['צוֹחֵק','שׁוֹאֵג','לוֹחֵשׁ','מְזַמְזֵם']],['אֵיךְ הוּא מַרְגִּישׁ?',['שָׂמֵחַ','אַמִּיץ','בַּיְשָׁן','סַקְרָן','מְבֻלְבָּל']]];
+const RICH=[...BANK.flatMap(b=>b[1]),...UP.flatMap(u=>u.o)].map(w=>strip(w).replace(/[.:]/g,'').split(' ')[0]).concat(['זינק','זחל','דילג','צעק','לחש','ענק','מפחיד','נוצץ','טעים','מקסים','מדהים','שקט','חזק','רטוב','קר','חם']);
+function vWords(){
+ const hero=S.dice[0]!==null?DICE[0].f[S.dice[0]][1]:'הַגִּבּוֹר שֶׁלָּכֶם';
+ return `<p class="say">מִלָּה מְשַׁעֲמֶמֶת נִכְנֶסֶת לַמְּכוֹנָה – וּמִלָּה מְעַנְיֶנֶת יוֹצֵאת! בַּחֲרוּ מִלָּה, וְאִם זֶה פֹּעַל – עֲשׂוּ אוֹתוֹ עִם הַגּוּף!</p>
+ ${UP.map((u,i)=>{const ch=S.up[i];return `<div class="panel" style="padding:14px"><div class="sent">${u.s[0]} <span class="word ${ch!==undefined?'up':''}">${ch!==undefined?u.o[ch]:u.s[1]}</span> ${u.s[2]}</div>
+ <div class="row">${u.o.map((o,j)=>`<button class="chip ${ch===j?'on':''}" data-up="${i}:${j}">${o.replace(/[.:]$/,'')}</button>`).join('')}</div></div>`}).join('')}
+ <div class="panel"><h2>עַכְשָׁו תָּאֲרוּ אֶת ${hero}</h2>
+ ${BANK.map(b=>`<p style="margin:8px 0 4px;font-weight:700">${b[0]}</p><div class="row">${b[1].map(w=>`<button class="chip" data-add="${w}">${w}</button>`).join('')}</div>`).join('')}
+ <p class="starter" style="margin-top:14px">פְּתִיחַ: "${hero} הוּא/הִיא..."</p>
+ <textarea id="desc" placeholder="כִּתְבוּ כָּאן מִשְׁפָּט תֵּאוּר אֶחָד אוֹ שְׁנַיִם">${esc(S.desc)}</textarea>
+ <p class="fstars" id="descSt"></p></div>
+ <p class="teach"><b>למורה:</b> אין תשובה שגויה בשדרוג – כל בחירה מקבלת כוכב. בתיאור, לחיצה על מילה מהמחסן מוסיפה אותה לטקסט. מטרה: 2 מילים עשירות לפחות.</p>`}
+function richCount(t){const w=strip(t).split(/[\s,.!?:"]+/);return w.filter(x=>x&&RICH.some(r=>x===r||x.endsWith(r)||(r.length>3&&x.startsWith(r)))).length}
+function descStars(){const n=richCount(S.desc);const e=$('#descSt');if(e)e.textContent=n?`★ מָצָאתִי ${n} מִלִּים עֲשִׁירוֹת!`:''}
+
+/* ---------- 3. glue ---------- */
+const GL=[['וְאָז','מָה קָרָה אַחַר כָּךְ','צַעַד גָּדוֹל קָדִימָה'],['אֲבָל','מַשֶּׁהוּ הָפוּךְ','עֲצִירָה וְסִבּוּב'],['כִּי','לָמָּה זֶה קָרָה','אֶצְבַּע עַל הָרֹאשׁ'],['לָכֵן','מָה יָצָא מִזֶּה','חֵץ עִם שְׁתֵּי יָדַיִם'],['פִּתְאוֹם','הַפְתָּעָה!','קְפִיצָה בְּמָקוֹם']];
+const GQ=[['יָרַד גֶּשֶׁם חָזָק,','לָקַחְתִּי מִטְרִיָּה.',3],['רָצִיתִי לְשַׂחֵק בַּחוּץ,','הָיָה חֹשֶׁךְ.',1],['הַכֶּלֶב נָבַח','הוּא שָׁמַע רַעַשׁ.',2],['הַכֹּל הָיָה שָׁקֵט.','נִשְׁמַע בּוּם גָּדוֹל!',4],['אָכַלְתִּי אֲרוּחַת בֹּקֶר,','הָלַכְתִּי לְבֵית הַסֵּפֶר.',0]];
+function vGlue(){
+ return `<p class="say">מִלּוֹת דֶּבֶק מְחַבְּרוֹת שְׁנֵי מִשְׁפָּטִים לְמִשְׁפָּט אֶחָד חָזָק. לְכָל דֶּבֶק יֵשׁ תְּנוּעָה – עֲשׂוּ אוֹתָהּ וְאָז בַּחֲרוּ!</p>
+ <div class="gcards">${GL.map(g=>`<div class="gc"><b>${g[0]}</b>${g[1]}<br>🏃 ${g[2]}</div>`).join('')}</div>
+ ${GQ.map((q,i)=>{const a=S.glue[i];return `<div class="panel" style="padding:14px"><div class="sent">${q[0]} <span class="glue">${a!==undefined?GL[a][0]:'?'}</span> ${q[1]}</div>
+ <div class="row">${GL.map((g,j)=>`<button class="chip ${a===j?'on':''}" data-gl="${i}:${j}">${g[0]}</button>`).join('')}</div></div>`}).join('')}
+ <p class="teach"><b>למורה:</b> קראי את המשפט בקול, התלמיד/ה עושה את התנועה של הדבק שהיא חושבת שמתאים ורק אז לוחצת. אחרי טעות – שאלי "מה הדבק הזה אומר?" ונסו שוב.</p>`}
+
+/* ---------- 4. comic ---------- */
+const FR=[['הַתְחָלָה','פַּעַם אַחַת, בְּ... הָיָה/הָיְתָה...'],['אֶמְצַע','יוֹם אֶחָד, פִּתְאוֹם... / אֲבָל... / לָכֵן...'],['סוֹף','בַּסּוֹף... / מֵאָז...']];
+const COL=['#1f2a5c','#ff4f9a','#ffc400','#2fa8f0','#6cc23a','#ff8a2a','#8a5cf6','#8b5a2b'];
+const CONN=['ואז','אבל','כי','לכן','פתאום','בסוף','אחרי','מאז','כאשר','כש'];
+function connCount(t){return strip(t).split(/[\s,.!?:"]+/).filter(w=>CONN.some(c=>w===c||w==='ו'+c)).length}
+function vComic(){
+ const el=S.dice.map((r,i)=>r!==null?DICE[i].f[r][1]:'—');
+ return `<p class="say">קֹדֶם מְצַיְּרִים, אַחַר כָּךְ כּוֹתְבִים 1–2 מִשְׁפָּטִים לְכָל מִסְגֶּרֶת. הַקֻּבִּיּוֹת שֶׁלָּכֶם: <b>${el.join(' · ')}</b></p>
+ <div class="tools" style="margin-bottom:10px">${COL.map((c,i)=>`<button class="dot ${i===0?'cur':''}" data-col="${c}" style="background:${c}" aria-label="צבע ${i+1}"></button>`).join('')}
+ <button class="chip" data-sz="4">דַּק</button><button class="chip" data-sz="10">עָבֶה</button><button class="chip" data-sz="er">מַחַק</button></div>
+ <div class="strip">${FR.map((f,i)=>`<div class="frame"><h3>${f[0]}</h3>
+  <canvas class="pad" id="pad${i}" width="480" height="360"></canvas>
+  <button class="chip" data-clr="${i}" style="align-self:flex-start;font-size:15px">נַקִּי צִיּוּר</button>
+  <input type="text" data-bub="${i}" placeholder="בּוּעַת דִּבּוּר (לֹא חוֹבָה)" value="${esc(S.bub[i])}">
+  <p class="starter" style="margin:0">${f[1]}</p>
+  <textarea data-cap="${i}" placeholder="מָה קוֹרֶה כָּאן?">${esc(S.cap[i])}</textarea>
+  <div class="fstars" id="fs${i}"></div></div>`).join('')}</div>
+ <p class="teach"><b>למורה:</b> כוכב לכל מסגרת עם מילת קישור, וכוכב על מילה עשירה. בדקו יחד: האם ההתחלה מציגה מי ואיפה? האם באמצע יש בעיה? האם בסוף היא נפתרת?</p>`}
+const given=new Set();
+function frameCheck(i){const t=S.cap[i];const c=connCount(t),r=richCount(t);const e=$('#fs'+i);if(!e)return;
+ const parts=[];if(c)parts.push('★ מִלַּת קִשּׁוּר');if(r)parts.push('★ מִלָּה עֲשִׁירָה');e.textContent=parts.join('  ');
+ if(c&&!given.has('c'+i)){given.add('c'+i);star(1,'+1 ★ דֶּבֶק!')}if(r&&!given.has('r'+i)){given.add('r'+i);star(1,'+1 ★ מִלָּה עֲשִׁירָה!')}}
+let pen={c:COL[0],w:6,er:false};
+function pads(){document.querySelectorAll('canvas.pad').forEach((cv,i)=>{const x=cv.getContext('2d');x.lineCap=x.lineJoin='round';
+ x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
+ if(S.img[i]){const im=new Image();im.onload=()=>x.drawImage(im,0,0);im.src=S.img[i]}
+ let dn=false,lx,ly;const pt=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*cv.width/b.width,(e.clientY-b.top)*cv.height/b.height]};
+ cv.onpointerdown=e=>{dn=true;cv.setPointerCapture(e.pointerId);[lx,ly]=pt(e);x.beginPath();x.arc(lx,ly,(pen.er?24:pen.w)/2,0,7);x.fillStyle=pen.er?'#fff':pen.c;x.fill()};
+ cv.onpointermove=e=>{if(!dn)return;const[nx,ny]=pt(e);x.strokeStyle=pen.er?'#fff':pen.c;x.lineWidth=pen.er?24:pen.w;x.beginPath();x.moveTo(lx,ly);x.lineTo(nx,ny);x.stroke();lx=nx;ly=ny};
+ cv.onpointerup=cv.onpointercancel=()=>{if(dn){dn=false;S.img[i]=cv.toDataURL('image/png');if(!given.has('d'+i)){given.add('d'+i);star(1,'+1 ★ צִיּוּר!')}}}})}
+
+/* ---------- 5. instructions ---------- */
+const MIS=[['אֵיךְ מְצַיְּרִים אֶת הַגִּבּוֹר שֶׁלִּי','הַמּוֹרָה תְּצַיֵּר בְּדִיּוּק מָה שֶׁכְּתַבְתֶּם!','צַיְּרִי עִגּוּל גָּדוֹל בְּאֶמְצַע הַדַּף.'],['אֵיךְ עוֹשִׂים תַּרְגִּיל סְפּוֹרְט','הַמּוֹרָה תַּעֲשֶׂה בְּדִיּוּק מָה שֶׁכְּתַבְתֶּם!','עִמְדִי יָשָׁר עִם רַגְלַיִם צְמוּדוֹת.']];
+const OW=['רִאשִׁית,','אַחַר כָּךְ,','לְאַחַר מִכֵּן,','לְבַסּוֹף,'];
+let showStep=-1;
+function vSteps(){
+ const m=MIS[S.mission];
+ if(showStep>=0){return `<p class="say">${m[1]}</p><div class="big"><span class="ow">${OW[showStep]}</span><br>${esc(S.steps[showStep])||'…'}</div>
+  <div class="nav"><button class="btn alt" data-ss="-1">חֲזָרָה לִכְתִיבָה</button>${showStep<3?`<button class="btn" data-ss="${showStep+1}">הַצַּעַד הַבָּא</button>`:`<span class="row"><button class="btn lm" data-ok="1">הִצְלִיחַ! 🎉</button><button class="btn pk" data-ss="-1">צָרִיךְ לְדַיֵּק</button></span>`}</div>`}
+ return `<p class="say">עַכְשָׁו אַתֶּם הַמּוֹרִים! כִּתְבוּ הוֹרָאוֹת בָּרוּרוֹת. הַמּוֹרָה תַּעֲשֶׂה רַק מָה שֶׁכָּתוּב – בְּלִי לְנַחֵשׁ!</p>
+ <div class="row" style="margin-bottom:14px">${MIS.map((x,i)=>`<button class="chip ${S.mission===i?'on':''}" data-mis="${i}">${x[0]}</button>`).join('')}</div>
+ <div class="panel"><h2>${m[0]}</h2><p class="starter">דֻּגְמָה: "${m[2]}"</p>
+ <div class="steps">${OW.map((o,i)=>`<div class="step"><span class="ow">${o}</span><input type="text" data-st="${i}" value="${esc(S.steps[i])}" placeholder="מָה עוֹשִׂים?"></div>`).join('')}</div></div>
+ <button class="btn pk" data-ss="0">הַמּוֹרָה מְבַצַּעַת! ▶</button>
+ <p class="teach"><b>למורה:</b> בצעי מילה במילה, גם כשיוצא מצחיק ("לא כתוב איפה לצייר!"). אחרי כל "צריך לדייק" התלמיד/ה מתקן/ת צעד אחד. כתיבה עניינית = מדויקת, לפי הסדר, בלי לדלג.</p>`}
+
+/* ---------- 6. final ---------- */
+function vFinal(){
+ const el=S.dice.map((r,i)=>r!==null?DICE[i].f[r][1]:'');
+ return `<div class="final"><p class="say">הַקּוֹמִיקְס שֶׁלָּכֶם מוּכָן! קִרְאוּ אוֹתוֹ בְּקוֹל – כְּמוֹ קַרְיָנִים אֲמִתִּיִּים.</p>
+ <div class="panel"><h2 style="text-align:center">${el[0]?esc(el[0])+' – ':''}${S.name?'הַסִּפּוּר שֶׁל '+esc(S.name):'הַסִּפּוּר שֶׁלִּי'}</h2><div class="strip">${FR.map((f,i)=>`<div class="frame"><h3>${f[0]}</h3>${S.img[i]?`<img src="${S.img[i]}" alt="ציור ${f[0]}">`:''}${S.bub[i]?`<div class="say" style="margin:4px 0 14px;font-size:17px">${esc(S.bub[i])}</div>`:''}<div class="cap">${esc(S.cap[i])}</div></div>`).join('')}</div></div>
+ <div class="cert"><h2>תְּעוּדַת הַצְטַיְּנוּת בְּקוֹמִיקְס</h2><p style="font-size:22px">${S.name?'מוּעֶנֶקֶת לְ'+esc(S.name)+'<br>':''}עַל כְּתִיבַת סִפּוּר עִם הַתְחָלָה, אֶמְצַע וָסוֹף,<br>חִבּוּר מִשְׁפָּטִים, שִׁדְרוּג מִלִּים וּכְתִיבַת הוֹרָאוֹת מְדֻיָּקוֹת!</p>
+ <p style="font-size:40px;margin:6px 0">★ ${stars}</p><p class="starter">חֲתִימַת הַמּוֹרָה: ____________</p></div>
+ <p class="teach"><b>למורה:</b> צלמי מסך של הקומיקס או העתיקי את הטקסט (כפתור למטה) לתיק העבודות.</p>
+ <button class="btn alt" id="copy">העתקת הטקסט של הסיפור</button></div>`}
+
+const V=[vDice,vWords,vGlue,vComic,vSteps,vFinal];
+function render(){tabs();$('#view').innerHTML=V[cur]()+`<div class="nav">${cur>0?`<button class="btn alt" data-go="${cur-1}">→ הַקּוֹדֶמֶת</button>`:'<span></span>'}${cur<5?`<button class="btn" data-go="${cur+1}">הַתַּחֲנָה הַבָּאָה ←</button>`:''}</div>`;
+ if(cur===3){pads();[0,1,2].forEach(i=>{const e=$('#fs'+i);if(e){const c=connCount(S.cap[i]),r=richCount(S.cap[i]);e.textContent=[c?'★ מִלַּת קִשּׁוּר':'',r?'★ מִלָּה עֲשִׁירָה':''].join('  ')}})}
+ if(cur===1)descStars()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t!==undefined){cur=+d.t;showStep=-1;render();scrollTo(0,0)}
+ else if(d.go!==undefined){done.add(cur);cur=+d.go;showStep=-1;render();scrollTo(0,0)}
+ else if(d.roll!==undefined)roll(+d.roll);
+ else if(d.up){const[i,j]=d.up.split(':').map(Number);const first=S.up[i]===undefined;S.up[i]=j;if(first)star(1,'+1 ★ עַכְשָׁו עֲשׂוּ אֶת זֶה בַּגּוּף!');render()}
+ else if(d.add){const ta=$('#desc');S.desc=(ta.value.trim()+' '+d.add).trim();ta.value=S.desc;ta.focus();descStars()}
+ else if(d.gl){const[i,j]=d.gl.split(':').map(Number);if(GQ[i][2]===j){const first=S.glue[i]===undefined;S.glue[i]=j;if(first)star(1,'+1 ★ הַדֶּבֶק תָּפַס!');render()}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');toast('לֹא מַדְבִּיק… מָה הַדֶּבֶק הַזֶּה אוֹמֵר?')}}
+ else if(d.col){pen.c=d.col;pen.er=false;document.querySelectorAll('.dot').forEach(x=>x.classList.toggle('cur',x===b))}
+ else if(d.sz){if(d.sz==='er')pen.er=true;else{pen.w=+d.sz;pen.er=false}}
+ else if(d.clr!==undefined){S.img[+d.clr]='';render()}
+ else if(d.mis!==undefined){S.mission=+d.mis;render()}
+ else if(d.ss!==undefined){showStep=+d.ss;render()}
+ else if(d.ok){if(!S.ok){S.ok=true;star(3,'+3 ★ הוֹרָאוֹת מְדֻיָּקוֹת!')}showStep=-1;done.add(4);cur=5;render();scrollTo(0,0)}
+ else if(b.id==='tBtn'){$('#guide').classList.toggle('hide')}
+ else if(b.id==='copy'){const t=FR.map((f,i)=>f[0]+': '+S.cap[i]).join('\n');try{navigator.clipboard.writeText(strip(t)).then(()=>toast('הוּעֲתַק!'),()=>toast('לא ניתן להעתיק כאן'))}catch(_){toast('לא ניתן להעתיק כאן')}}
+});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(t.id==='nm'){S.name=t.value.trim();document.getElementById('nmTop').textContent=S.name?'שֶׁל '+S.name:''}
+ if(t.id==='desc'){S.desc=t.value;descStars();if(richCount(S.desc)>=2&&!given.has('desc')){given.add('desc');star(2,'+2 ★ תֵּאוּר עָשִׁיר!')}}
+ else if(d.cap!==undefined){S.cap[+d.cap]=t.value;frameCheck(+d.cap)}
+ else if(d.bub!==undefined)S.bub[+d.bub]=t.value;
+ else if(d.st!==undefined)S.steps[+d.st]=t.value});
+render();
+}
+</script>
+<a href="../../" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin+'/')===0&&r.indexOf('/games/')<0){location.href=r;return false}" aria-label="חזרה לעולם המשחקים" style="position:fixed;bottom:16px;left:16px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#ffc93c;color:#1b2a5e;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 4px 0 #d89c12,0 6px 14px #0003">🏠</a>
+</body>
+</html>

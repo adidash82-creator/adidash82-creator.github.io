@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קלפי המפלצונים</title>
+<style>
+@font-face{font-family:V;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{--navy:#1D2B53;--sky:#4CC9F0;--pink:#F72585;--yel:#FFD60A;--lime:#8AC926;--org:#FB8B24;--bg:#FFF4E0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:V,Arial,sans-serif;background:var(--bg);color:var(--navy);
+ background-image:radial-gradient(#1d2b5314 1.6px,transparent 1.6px);background-size:18px 18px}
+.wrap{max-width:860px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{margin:0;font-size:25px;font-weight:400;-webkit-text-stroke:.5px var(--navy)}
+.stars{background:#fff;border:3px solid var(--navy);border-radius:40px;padding:3px 14px;font-size:22px;box-shadow:3px 3px 0 var(--navy)}
+.tabs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tab{font-family:V;font-size:17px;border:3px solid var(--navy);border-radius:14px;background:#fff;padding:6px 14px;cursor:pointer;color:var(--navy)}
+.tab[aria-pressed=true]{background:var(--yel)}
+.btn{font-family:V;font-size:22px;border:3px solid var(--navy);background:var(--yel);color:var(--navy);border-radius:16px;padding:10px 22px;cursor:pointer;box-shadow:4px 4px 0 var(--navy)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--navy)}
+.btn.pk{background:var(--pink);color:#fff}.btn.lm{background:var(--lime)}.btn.sk{background:var(--sky)}
+.btn.sm{font-size:16px;padding:5px 12px;box-shadow:2px 2px 0 var(--navy)}
+.panel{background:#fff;border:3px solid var(--navy);border-radius:22px;box-shadow:6px 6px 0 var(--navy);padding:16px;margin-top:14px}
+.game{display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:18px;align-items:start}
+.cardbox{perspective:1200px}
+.card{position:relative;width:100%;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .7s}
+.card.flipped{transform:rotateY(180deg)}
+.face,.back{position:absolute;inset:0;backface-visibility:hidden;border:4px solid var(--navy);border-radius:24px;box-shadow:6px 6px 0 var(--navy);overflow:hidden}
+.back{background:repeating-linear-gradient(45deg,var(--pink) 0 18px,#ff5fa8 18px 36px);display:flex;align-items:center;justify-content:center}
+.back span{background:#fff;border:3px solid var(--navy);border-radius:50%;width:120px;height:120px;display:flex;align-items:center;justify-content:center;font-size:66px}
+.face{transform:rotateY(180deg);background:#fff;display:flex;flex-direction:column}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.chip{font-family:V;font-size:38px;border:3px solid var(--navy);background:#fff;border-radius:16px;padding:0 16px;cursor:pointer;box-shadow:3px 3px 0 var(--navy);color:var(--navy)}
+.chip[aria-pressed=true]{background:var(--lime)}
+.face svg{flex:1;width:100%;min-height:0}
+.cwords{text-align:center;font-size:24px;padding:4px 6px 2px;background:#fff;border-top:3px dashed #1d2b5333}
+.cname{text-align:center;font-size:22px;padding:4px 6px 8px;min-height:40px;border-top:3px dashed #1d2b5333;background:#fffbe6}
+.step{font-size:23px;margin:0 0 10px}
+.burst{display:inline-block;background:var(--yel);border:3px solid var(--navy);padding:3px 14px;border-radius:12px;transform:rotate(-2deg);font-size:18px;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{font-family:V;font-size:60px;border:4px solid var(--navy);background:#fff;border-radius:20px;padding:0 6px;cursor:pointer;box-shadow:4px 4px 0 var(--navy);color:var(--navy);line-height:1.5}
+.opt small{display:block;font-size:15px;line-height:1.2;padding-bottom:6px}
+.opt.hint{background:var(--yel)}
+.opt.ok{background:var(--lime)}
+.gest{background:#4cc9f01c;border:3px dashed var(--sky);border-radius:18px;padding:12px;font-size:24px;line-height:1.6}
+.gest b{color:var(--pink)}
+.sy{font-size:52px;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center}.sy span{background:#fffbe6;border:3px solid #1d2b5333;border-radius:14px;padding:0 14px}
+input.nm{font-family:V;font-size:26px;border:3px solid var(--navy);border-radius:14px;padding:6px 12px;width:100%;color:var(--navy)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sugg button{font-family:V;font-size:15px;border:2px solid var(--navy);border-radius:10px;background:#fff;padding:3px 10px;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pop{animation:pp .45s}@keyframes pp{50%{transform:scale(1.12)}}
+.pulse{animation:pu 1.2s infinite;transform-origin:center;transform-box:fill-box}@keyframes pu{50%{transform:scale(1.35)}}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mini{background:#fff;border:3px solid var(--navy);border-radius:16px;text-align:center;padding:4px 4px 8px;box-shadow:3px 3px 0 var(--navy)}
+.mini svg{width:100%;height:auto}
+.mini .n{font-size:18px;min-height:24px}
+.mini .k{font-size:15px;opacity:.8}
+.grp{margin:16px 0 6px;font-size:22px}
+.prog{font-size:17px;opacity:.85}
+.coach{margin-top:20px;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:8px 14px;font-family:Arial,sans-serif;font-size:15px;line-height:1.55}
+.coach summary{cursor:pointer;font-family:V;font-size:17px}
+@media (max-width:680px){.game{grid-template-columns:1fr}.cardbox{max-width:300px;margin:0 auto;width:100%}.opt{font-size:48px}h1{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header><h1>קְלָפֵי הַמִּפְלַצּוֹנִים הַמַּצְחִיקִים</h1><div class="stars">⭐ <b id="pts">0</b></div></header>
+ <div class="tabs">
+  <button class="tab" data-v="play" aria-pressed="true">מְשַׂחֲקִים</button>
+  <button class="tab" data-v="album" aria-pressed="false">אַלְבּוֹם הַמִּפְלַצּוֹנִים</button>
+  <button class="tab" data-v="map" aria-pressed="false">מַפַּת הַנִּקּוּד בַּפַּרְצוּף</button>
+ </div>
+ <main id="scr"></main>
+ <details class="coach">
+  <summary>למורה</summary>
+  <p><b>איך משחקים:</b> שולפים קלף. על המפלצון "מוסתר" ניקוד, במקום שלו בפרצוף הניקוד שלכם. התלמיד מזהה איזה ניקוד זה ובוחר אותו. אחר כך הוא עושה את תנועת הניקוד יחד עם הפרצוף המצחיק, נותן למפלצון שם, קורא 3 מילים עם אותו ניקוד (הן כתובות גם על הקלף) וממציא משפט בעל־פה עם המילים. על משפט עם 2 מילים הוא מקבל 2 כוכבים, ועם 3 מילים 3 כוכבים. אפשר לכתוב את המשפט שלו בתיבה, אבל זה לא חובה.</p>
+  <p><b>המקומות בפרצוף:</b> קמץ/פתח – יד ישרה מתחת לסנטר · צירה – שתי אצבעות על הגומות · סגול – שתי גומות + סנטר · חיריק – נקודה על הסנטר · חולם – נקודה על המצח · שורוק – נקודה על האף · קובוץ – בין הסנטר לכתף · שווא – שתי נקודות מתחת לסנטר, לאורך הצוואר.</p>
+  <p><b>החפיסה:</b> 20 קלפים, ויש בה יותר קלפים של צירה, חיריק, שורוק וקובוץ, שאיתם התלמיד מתקשה. סבב אחד הוא 10 קלפים.</p>
+  <p><b>השמות:</b> השם שהתלמיד נותן נשמר על הקלף (בדפדפן הזה, במכשיר הזה). כשהקלף חוזר, התלמיד יכול ללחוץ "רֶמֶז" ולראות את השם שנתן. כדאי שהשם יקשר לניקוד, למשל "אִיגִי הַסַּנְטֵר" לחיריק. באלבום אפשר לראות את כל הפרצופים לפי ניקוד ולשנות שמות.</p>
+  <p><b>טיפים:</b> המורה עושה את הפרצוף הראשון והתלמיד מחקה, ואז מתחלפים. אפשר לבקש ממנו לצייר את הפרצוף על דף ולסמן עליו את הניקוד. אחרי 2 טעויות התשובה הנכונה נצבעת בצהוב.</p>
+  <button class="btn sm" id="wipe">מחיקת כל השמות</button>
+ </details>
+</div>
+<script>
+const D={"nikud": {"kamatz": {"name": "קָמָץ", "syl": "מָ", "snd": "אָ", "where": "יָד יְשָׁרָה מִתַּחַת לַסַּנְטֵר", "partner": "patach", "gesture": "שִׂים יָד יְשָׁרָה מִתַּחַת לַסַּנְטֵר, וְתַגִּיד: אָ!", "read": ["בָּ", "לָ", "שָׁ", "רָ"], "sugg": ["מַדָּף הַסַּנְטֵר", "אָרִי הַשֻּׁלְחָן"]}, "patach": {"name": "פַּתָּח", "syl": "מַ", "snd": "אַ", "where": "יָד יְשָׁרָה מִתַּחַת לַסַּנְטֵר", "partner": "kamatz", "gesture": "שִׂים יָד יְשָׁרָה מִתַּחַת לַסַּנְטֵר, וְתַגִּיד: אַ!", "read": ["בַּ", "לַ", "שַׁ", "רַ"], "sugg": ["מַגָּשׁ הַסַּנְטֵר", "מַדָּף מַצְחִיק"]}, "tsere": {"name": "צֵירֶה", "syl": "מֵ", "snd": "אֵ", "where": "שְׁתֵּי נְקֻדּוֹת עַל הַגּוּמוֹת", "gesture": "שִׂים שְׁתֵּי אֶצְבָּעוֹת עַל הַגּוּמוֹת בַּלְּחָיַיִם, וְתַגִּיד: אֵ!", "read": ["בֵּ", "לֵ", "שֵׁ", "רֵ"], "sugg": ["אֵלִי גּוּמוֹת", "שְׁנֵי כַּפְתּוֹרִים"]}, "segol": {"name": "סֶגּוֹל", "syl": "מֶ", "snd": "אֶ", "where": "שְׁתֵּי גּוּמוֹת וְסַנְטֵר", "gesture": "שְׁתֵּי אֶצְבָּעוֹת עַל הַגּוּמוֹת וְעוֹד אֶצְבַּע עַל הַסַּנְטֵר, וְתַגִּיד: אֶ!", "read": ["בֶּ", "לֶ", "שֶׁ", "רֶ"], "sugg": ["מֶלֶךְ הַשְּׁלֹשָׁה", "שָׁלֹשׁ נְקֻדּוֹת"]}, "hiriq": {"name": "חִירִיק", "syl": "מִ", "snd": "אִ", "where": "נְקֻדָּה עַל הַסַּנְטֵר", "gesture": "שִׂים אֶצְבַּע עַל הַסַּנְטֵר, וְתַגִּיד: אִ!", "read": ["בִּי", "לִי", "שִׁי", "רִי"], "sugg": ["אִיגִי הַסַּנְטֵר", "נְקֻדַּת הַסַּנְטֵר"]}, "holam": {"name": "חוֹלָם", "syl": "מוֹ", "snd": "אוֹ", "where": "נְקֻדָּה עַל הַמֵּצַח", "gesture": "שִׂים אֶצְבַּע עַל הַמֵּצַח, וְתַגִּיד: אוֹ!", "read": ["בּוֹ", "לוֹ", "שׁוֹ", "רוֹ"], "sugg": ["מוֹשִׁיק הַמֵּצַח", "פַּנַּס רֹאשׁ"]}, "shuruk": {"name": "שׁוּרוּק", "syl": "מוּ", "snd": "אוּ", "where": "נְקֻדָּה עַל הָאַף", "gesture": "שִׂים אֶצְבַּע עַל הָאַף, וְתַגִּיד: אוּ!", "read": ["בּוּ", "לוּ", "שׁוּ", "רוּ"], "sugg": ["פּוּפּוּ הָאַף", "אַף כַּפְתּוֹר"]}, "kubutz": {"name": "קֻבּוּץ", "syl": "מֻ", "snd": "אוּ", "where": "מֵהַסַּנְטֵר אֶל הַכָּתֵף", "gesture": "הַחְלֵק יָד מֵהַסַּנְטֵר אֶל הַכָּתֵף, וְתַגִּיד: אוּ!", "read": ["בֻּ", "לֻ", "שֻׁ", "רֻ"], "sugg": ["מַגְלֵשַׁת הַכָּתֵף", "שְׁלוֹשָׁה בְּמַדְרֵגוֹת"]}, "shva": {"name": "שְׁוָא", "syl": "מְ", "snd": "צְלִיל קָצָר", "where": "שְׁתֵּי נְקֻדּוֹת לְאֹרֶךְ הַצַּוָּאר", "gesture": "שִׂים שְׁתֵּי אֶצְבָּעוֹת מִתַּחַת לַסַּנְטֵר, לְאֹרֶךְ הַצַּוָּאר, וְתַגִּיד צְלִיל קָצָר!", "read": ["בְּלִי", "שְׁתַּיִם", "גְּדִי"], "sugg": ["צַוַּאר הַזִּ'ירָפָה", "רַכֶּבֶת הַצַּוָּאר"]}}, "acts": {"tongue": "וְהוֹצֵא לָשׁוֹן! 😛", "cross": "וַעֲשֵׂה פְּזִילָה! 😵", "wink": "וּקְרֹץ בְּעַיִן אַחַת! 😉", "wow": "וּפְתַח פֶּה גָּדוֹל! 😮", "grin": "וְחַיֵּךְ חִיּוּךְ עֲנָק! 😁", "puff": "וְנַפֵּחַ לְחָיַיִם! 🐡", "sleepy": "וַעֲשֵׂה פַּרְצוּף עָיֵף! 😴", "monster": "וַעֲשֵׂה פַּרְצוּף מִפְלֶצֶת! 👹", "fish": "וַעֲשֵׂה פַּרְצוּף שֶׁל דָּג! 🐟"}, "cards": [{"id": "c1", "k": "tsere", "act": "tongue", "eyes": "normal", "mouth": "tongue", "c1": "#FFE45C", "c2": "#FF9F1C", "belly": "#5ED1E6", "top": "tuft", "tc": "#9B5DE5", "ears": "wings", "ec": "#00BBF9", "spiky": true, "extra": "", "words": ["עֵץ", "קֵן", "בֵּן"]}, {"id": "c2", "k": "tsere", "act": "cross", "eyes": "cross", "mouth": "wavy", "c1": "#FF8FB1", "c2": "#F25F8C", "belly": "#FFE0A3", "top": "horns", "tc": "#F15BB5", "ears": "nubs", "ec": "#9B5DE5", "spiky": false, "extra": "", "words": ["נֵר", "שֵׁן", "לֵב"]}, {"id": "c3", "k": "tsere", "act": "wink", "eyes": "wink", "mouth": "grin", "c1": "#C79BF2", "c2": "#8E4FD6", "belly": "#BDE0FE", "top": "", "tc": "#FEE440", "ears": "wings", "ec": "#F15BB5", "spiky": false, "extra": "", "words": ["עֵט", "חֵץ", "שֵׁם"]}, {"id": "c4", "k": "segol", "act": "wow", "eyes": "big", "mouth": "wow", "c1": "#7FE3D0", "c2": "#2EB8C9", "belly": "#C5F27A", "top": "antenna", "tc": "#FB8B24", "ears": "", "ec": "#FEE440", "spiky": true, "extra": "bow", "words": ["יֶלֶד", "כֶּלֶב", "לֶחֶם"]}, {"id": "c5", "k": "segol", "act": "grin", "eyes": "odd", "mouth": "grin", "c1": "#B5EF6A", "c2": "#5FBF3A", "belly": "#FFFFFF", "top": "onehorn", "tc": "#00BBF9", "ears": "", "ec": "#FB8B24", "spiky": false, "extra": "", "words": ["מֶלֶךְ", "כֶּתֶר", "גֶּשֶׁם"]}, {"id": "c6", "k": "hiriq", "act": "puff", "eyes": "normal", "mouth": "puff", "c1": "#8CD3FF", "c2": "#6A7CFF", "belly": "#FEE440", "top": "tuft", "tc": "#9B5DE5", "ears": "wings", "ec": "#00BBF9", "spiky": false, "extra": "", "words": ["פִּיל", "שִׁיר", "עִיר"]}, {"id": "c7", "k": "hiriq", "act": "sleepy", "eyes": "sleepy", "mouth": "wavy", "c1": "#FFB86B", "c2": "#F2545B", "belly": "#5ED1E6", "top": "horns", "tc": "#F15BB5", "ears": "nubs", "ec": "#9B5DE5", "spiky": true, "extra": "", "words": ["תִּיק", "גִּיר", "כִּיס"]}, {"id": "c8", "k": "hiriq", "act": "monster", "eyes": "angry", "mouth": "monster", "c1": "#F4A6FF", "c2": "#B85CFF", "belly": "#FFE0A3", "top": "tuft", "tc": "#FEE440", "ears": "wings", "ec": "#F15BB5", "spiky": false, "extra": "", "words": ["סִיר", "קִיר", "אִישׁ"]}, {"id": "c9", "k": "shuruk", "act": "fish", "eyes": "big", "mouth": "fish", "c1": "#9FF0E0", "c2": "#3FBFA0", "belly": "#BDE0FE", "top": "horns", "tc": "#FB8B24", "ears": "", "ec": "#FEE440", "spiky": false, "extra": "", "words": ["סוּס", "תּוּת", "שׁוּק"]}, {"id": "c10", "k": "shuruk", "act": "tongue", "eyes": "normal", "mouth": "tongue", "c1": "#FFD36E", "c2": "#F28AB2", "belly": "#C5F27A", "top": "", "tc": "#00BBF9", "ears": "", "ec": "#FB8B24", "spiky": true, "extra": "", "words": ["חוּט", "בּוּל", "גּוּר"]}, {"id": "c11", "k": "shuruk", "act": "cross", "eyes": "cross", "mouth": "wavy", "c1": "#FFE45C", "c2": "#FF9F1C", "belly": "#FFFFFF", "top": "antenna", "tc": "#9B5DE5", "ears": "wings", "ec": "#00BBF9", "spiky": false, "extra": "bow", "words": ["צוּק", "קוּם", "דּוּד"]}, {"id": "c12", "k": "kubutz", "act": "wink", "eyes": "wink", "mouth": "grin", "c1": "#FF8FB1", "c2": "#F25F8C", "belly": "#FEE440", "top": "onehorn", "tc": "#F15BB5", "ears": "nubs", "ec": "#9B5DE5", "spiky": false, "extra": "", "words": ["חֻלְצָה", "שֻׁלְחָן", "בֻּבָּה"]}, {"id": "c13", "k": "kubutz", "act": "wow", "eyes": "big", "mouth": "wow", "c1": "#C79BF2", "c2": "#8E4FD6", "belly": "#5ED1E6", "top": "tuft", "tc": "#FEE440", "ears": "wings", "ec": "#F15BB5", "spiky": true, "extra": "", "words": ["סֻכָּה", "סֻלָּם", "כֻּלָּם"]}, {"id": "c14", "k": "kubutz", "act": "grin", "eyes": "odd", "mouth": "grin", "c1": "#7FE3D0", "c2": "#2EB8C9", "belly": "#FFE0A3", "top": "horns", "tc": "#FB8B24", "ears": "", "ec": "#FEE440", "spiky": false, "extra": "", "words": ["קֻפְסָה", "גֻּלָּה", "תֻּכִּי"]}, {"id": "c15", "k": "kamatz", "act": "puff", "eyes": "normal", "mouth": "puff", "c1": "#B5EF6A", "c2": "#5FBF3A", "belly": "#BDE0FE", "top": "tuft", "tc": "#00BBF9", "ears": "", "ec": "#FB8B24", "spiky": false, "extra": "", "words": ["דָּג", "יָם", "שָׁם"]}, {"id": "c16", "k": "patach", "act": "sleepy", "eyes": "sleepy", "mouth": "wavy", "c1": "#8CD3FF", "c2": "#6A7CFF", "belly": "#C5F27A", "top": "horns", "tc": "#9B5DE5", "ears": "wings", "ec": "#00BBF9", "spiky": true, "extra": "", "words": ["גַּן", "חַם", "כַּף"]}, {"id": "c17", "k": "holam", "act": "monster", "eyes": "angry", "mouth": "monster", "c1": "#FFB86B", "c2": "#F2545B", "belly": "#FFFFFF", "top": "", "tc": "#F15BB5", "ears": "nubs", "ec": "#9B5DE5", "spiky": false, "extra": "", "words": ["דֹּב", "חוֹל", "יוֹם"]}, {"id": "c18", "k": "holam", "act": "fish", "eyes": "big", "mouth": "fish", "c1": "#F4A6FF", "c2": "#B85CFF", "belly": "#FEE440", "top": "antenna", "tc": "#FEE440", "ears": "wings", "ec": "#F15BB5", "spiky": false, "extra": "bow", "words": ["כּוֹס", "קוֹל", "טוֹב"]}, {"id": "c19", "k": "shva", "act": "tongue", "eyes": "normal", "mouth": "tongue", "c1": "#9FF0E0", "c2": "#3FBFA0", "belly": "#5ED1E6", "top": "onehorn", "tc": "#FB8B24", "ears": "", "ec": "#FEE440", "spiky": true, "extra": "", "words": ["גְּדִי", "דְּבַשׁ", "שְׁלוֹם"]}, {"id": "c20", "k": "shva", "act": "cross", "eyes": "cross", "mouth": "wavy", "c1": "#FFD36E", "c2": "#F28AB2", "belly": "#FFE0A3", "top": "tuft", "tc": "#00BBF9", "ears": "", "ec": "#FB8B24", "spiky": false, "extra": "", "words": ["נְמָלָה", "כְּבִישׁ", "סְפִינָה"]}]};
+const $=s=>document.querySelector(s);
+const scr=$("#scr");
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let pts=0;const addPts=n=>{pts+=n;const b=$("#pts");b.textContent=pts;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")};
+let NAMES={};try{NAMES=JSON.parse(localStorage.getItem("noamFaces")||"{}")}catch(e){}
+const saveNames=()=>{try{localStorage.setItem("noamFaces",JSON.stringify(NAMES))}catch(e){}};
+const NK=D.nikud;
+
+/* ---------- face drawing ---------- */
+function dot(x,y,r){r=r||9;return `<g class="pulse"><circle cx="${x}" cy="${y}" r="${r+3}" fill="#1D2B53"/><circle cx="${x}" cy="${y}" r="${r}" fill="#F72585" stroke="#fff" stroke-width="3"/></g>`}
+function marks(k){
+ switch(k){
+  case "kamatz":return `<g class="pulse"><rect x="112" y="276" width="76" height="11" rx="5" fill="#F72585" stroke="#1D2B53" stroke-width="3"/><rect x="144" y="283" width="12" height="22" rx="5" fill="#F72585" stroke="#1D2B53" stroke-width="3"/></g>`;
+  case "patach":return `<rect class="pulse" x="112" y="278" width="76" height="12" rx="5" fill="#F72585" stroke="#1D2B53" stroke-width="3"/>`;
+  case "tsere":return dot(100,214)+dot(200,214);
+  case "segol":return dot(100,214)+dot(200,214)+dot(150,258);
+  case "hiriq":return dot(150,258);
+  case "holam":return dot(150,98);
+  case "shuruk":return dot(150,182,10);
+  case "kubutz":return dot(160,284)+dot(186,304)+dot(212,324);
+  case "shva":return dot(150,284)+dot(150,308);
+ }return ""}
+const OL='stroke="#1D2B53" stroke-width="4"';
+function eyes(t){
+ const g=(x,y,r,px,py)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${OL}/><circle cx="${x+(px||0)}" cy="${y+(py||2)}" r="${r*.45}" fill="#1D2B53"/><circle cx="${x+(px||0)+r*.18}" cy="${y+(py||2)-r*.2}" r="${r*.15}" fill="#fff"/>`;
+ switch(t){
+  case "cross":return g(112,148,20,8)+g(188,148,20,-8);
+  case "wink":return g(112,146,22)+`<path d="M168 150 q20 -16 40 0" stroke="#1D2B53" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  case "big":return g(150,142,40,0,4);
+  case "sleepy":return `<path d="M92 150 q20 14 40 0" stroke="#1D2B53" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M168 150 q20 14 40 0" stroke="#1D2B53" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M92 146 q20 -6 40 0 M168 146 q20 -6 40 0" stroke="#1D2B53" stroke-width="3" fill="none"/>`;
+  case "angry":return g(112,152,18)+g(188,152,18)+`<path d="M88 124 l44 16 M212 124 l-44 16" stroke="#1D2B53" stroke-width="8" stroke-linecap="round"/>`;
+  case "odd":return g(110,146,26,4)+g(194,154,14,-3);
+  default:return g(112,148,22)+g(188,148,22);
+ }}
+function mouth(t){
+ switch(t){
+  case "tongue":return `<path d="M112 218 q38 30 76 0z" fill="#7a1f2b" ${OL}/><path d="M136 228 q14 28 28 0" fill="#FF7AA8" stroke="#1D2B53" stroke-width="3"/><path d="M122 220 l5 9 5 -8z M168 220 l5 8 5 -9z" fill="#fff" stroke="#1D2B53" stroke-width="2"/>`;
+  case "wow":return `<ellipse cx="150" cy="230" rx="17" ry="20" fill="#7a1f2b" ${OL}/><path d="M142 212 l4 8 4 -8z M150 212 l4 8 4 -8z" fill="#fff" stroke="#1D2B53" stroke-width="2"/>`;
+  case "grin":return `<path d="M104 214 q46 40 92 0z" fill="#fff" ${OL}/>`+[118,132,146,160,174].map(x=>`<path d="M${x} 216 v12" stroke="#1D2B53" stroke-width="2"/>`).join("");
+  case "puff":return `<path d="M136 230 q14 -10 28 0" stroke="#1D2B53" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  case "wavy":return `<path d="M120 230 q7 -9 15 0 t15 0 t15 0 t15 0" stroke="#1D2B53" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M128 233 l5 9 5 -9z" fill="#fff" stroke="#1D2B53" stroke-width="2"/>`;
+  case "monster":return `<path d="M104 214 q46 38 92 0z" fill="#7a1f2b" ${OL}/><path d="M116 217 l7 16 7 -14 M170 217 l7 14 7 -16" fill="#fff" stroke="#1D2B53" stroke-width="2"/><path d="M140 222 l5 8 5 -7 5 7 5 -8" fill="#fff" stroke="#1D2B53" stroke-width="2"/>`;
+  case "fish":return `<ellipse cx="150" cy="230" rx="14" ry="11" fill="#FF7AA8" ${OL}/><path d="M143 230 h14" stroke="#1D2B53" stroke-width="3"/>`;
+  default:return `<path d="M116 220 q34 26 68 0" stroke="#1D2B53" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+ }}
+function furPath(cx,cy,rx,ry,n,amp,spiky,seed){
+ let d="",pts=[];
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2;pts.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a),a])}
+ const rnd=k=>{const x=Math.sin(seed*99+k*12.9898)*43758.5453;return x-Math.floor(x)};
+ pts.forEach((p,i)=>{
+  const q=pts[(i+1)%n],am=(p[2]+q[2]+(i===n-1?Math.PI*2:0))/2,f=amp*(0.6+rnd(i)*0.8);
+  const ox=cx+(rx+f)*Math.cos(am),oy=cy+(ry+f)*Math.sin(am);
+  if(i===0)d+=`M${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  d+=spiky?` L${ox.toFixed(1)} ${oy.toFixed(1)} L${q[0].toFixed(1)} ${q[1].toFixed(1)}`:` Q${ox.toFixed(1)} ${oy.toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+ });
+ return d+"Z";
+}
+function sparkles(seed){
+ const rnd=k=>{const x=Math.sin(seed*77+k*7.31)*9999.1;return x-Math.floor(x)};
+ let s="";for(let i=0;i<34;i++){const x=50+rnd(i)*200,y=60+rnd(i+50)*300;s+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1+rnd(i+99)*1.6).toFixed(1)}" fill="#fff" opacity=".75"/>`}
+ return s}
+function confetti(seed){
+ const C=["#9B5DE5","#F15BB5","#00BBF9","#FEE440","#FB8B24","#8AC926"];
+ const P=[[22,30],[270,24],[28,120],[276,140],[18,230],[282,250],[60,20],[240,300],[30,330],[270,350]];
+ return P.map(([x,y],i)=>i%3===0?
+  `<g transform="translate(${x} ${y}) rotate(${i*40})"><rect x="-7" y="-5" width="14" height="10" rx="4" fill="${C[(i+seed)%6]}"/><path d="M-7 0 l-6 -5 v10z M7 0 l6 -5 v10z" fill="${C[(i+seed)%6]}"/></g>`:
+  `<path d="M${x} ${y} q5 -8 10 0 t10 0" stroke="${C[(i+seed)%6]}" stroke-width="3" fill="none" stroke-linecap="round" transform="rotate(${i*35} ${x} ${y})"/>`).join("")}
+function topper(t,c){
+ switch(t){
+  case "horns":return `<path d="M96 70 q-14 -34 4 -48 q4 26 20 36z M204 70 q14 -34 -4 -48 q-4 26 -20 36z" fill="${c}" ${OL}/>`;
+  case "tuft":return `<path d="M128 58 q-8 -34 10 -40 q-2 20 12 24 q-2 -26 18 -30 q-8 22 6 30 q8 -18 22 -14 q-16 14 -14 34z" fill="${c}" ${OL}/>`;
+  case "antenna":return `<path d="M124 56 q-10 -26 -26 -36 M176 56 q10 -26 26 -36" stroke="#1D2B53" stroke-width="4" fill="none"/><circle cx="96" cy="18" r="11" fill="${c}" ${OL}/><circle cx="204" cy="18" r="11" fill="${c}" ${OL}/>`;
+  case "onehorn":return `<path d="M138 56 q12 -56 24 0z" fill="${c}" ${OL}/>`;
+  default:return "";
+ }}
+function ears(t,c){
+ switch(t){
+  case "wings":return `<path d="M54 140 q-50 -30 -40 14 q14 -10 22 6 q8 -14 24 0z M246 140 q50 -30 40 14 q-14 -10 -22 6 q-8 -14 -24 0z" fill="${c}" ${OL}/>`;
+  case "nubs":return `<circle cx="48" cy="120" r="18" fill="${c}" ${OL}/><circle cx="252" cy="120" r="18" fill="${c}" ${OL}/>`;
+  default:return "";
+ }}
+function faceSVG(c,showMarks){
+ const g="g"+c.id+(showMarks?"m":""),n=+c.id.replace(/\D/g,"")||1;
+ const fill=`url(#${g})`;
+ const cheek=c.act==="puff"?`<circle cx="92" cy="208" r="28" fill="${fill}" ${OL}/><circle cx="208" cy="208" r="28" fill="${fill}" ${OL}/>`:"";
+ return `<svg viewBox="0 0 300 380" aria-label="מפלצון">
+ <defs><linearGradient id="${g}" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="${c.c1}"/><stop offset="1" stop-color="${c.c2}"/></linearGradient></defs>
+ <rect width="300" height="380" fill="#fff"/>
+ ${confetti(n)}
+ <path d="${furPath(150,345,104,80,30,14,c.spiky,n+3)}" fill="${fill}" ${OL} stroke-linejoin="round"/>
+ <ellipse cx="150" cy="344" rx="56" ry="46" fill="${c.belly}" stroke="#1D2B53" stroke-width="3"/>
+ ${ears(c.ears,c.ec)}
+ ${topper(c.top,c.tc)}
+ <path d="${furPath(150,160,104,106,26,c.spiky?18:11,c.spiky,n)}" fill="${fill}" ${OL} stroke-linejoin="round"/>
+ ${sparkles(n)}
+ ${cheek}
+ <ellipse cx="94" cy="206" rx="15" ry="9" fill="#FF7AA8" opacity=".6"/><ellipse cx="206" cy="206" rx="15" ry="9" fill="#FF7AA8" opacity=".6"/>
+ ${eyes(c.eyes)}
+ ${c.extra==="bow"?`<path d="M214 74 l-22 -14 v28z M214 74 l22 -14 v28z" fill="#FEE440" ${OL}/><circle cx="214" cy="74" r="6" fill="#00BBF9" ${OL}/>`:""}
+ <ellipse cx="150" cy="182" rx="10" ry="7" fill="#1D2B53" opacity=".85"/>
+ ${mouth(c.mouth)}
+ ${showMarks?marks(c.k):""}
+ </svg>`}
+
+/* ---------- views ---------- */
+let view="play";
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===b));({play:startScreen,album,map:mapView})[view]()});
+
+function startScreen(){
+ scr.innerHTML=`<div class="panel" style="text-align:center">
+  <div class="burst">אֵיךְ מְשַׂחֲקִים?</div>
+  <div class="step">1. שׁוֹלְפִים קְלָף 🃏 &nbsp; 2. מוֹצְאִים אֶת הַנִּקּוּד בַּפַּרְצוּף 🔍<br>3. עוֹשִׂים אֶת הַפַּרְצוּף 😜 &nbsp; 4. נוֹתְנִים לַמִּפְלַצּוֹן שֵׁם ✏️<br>5. קוֹרְאִים מִלִּים 📖 &nbsp; 6. מַמְצִיאִים מִשְׁפָּט 💬</div>
+  <div class="row" style="justify-content:center;margin:12px 0">${shuffle(D.cards).slice(0,3).map(c=>`<div style="width:110px;border:3px solid #1D2B53;border-radius:14px;overflow:hidden">${faceSVG(c,true)}</div>`).join("")}</div>
+  <button class="btn pk" id="go">מַתְחִילִים! (10 קְלָפִים)</button></div>`;
+ $("#go").onclick=()=>play();
+}
+
+let deck=[],idx=0;
+function play(){deck=shuffle(D.cards).slice(0,10);idx=0;show()}
+function show(){
+ const c=deck[idx],n=NK[c.k];let miss=0;
+ const same=n.partner||"";
+ const pool=shuffle(Object.keys(NK).filter(k=>k!==c.k&&k!==same)).slice(0,3);
+ const opts=shuffle([c.k,...pool]);
+ scr.innerHTML=`<div class="panel game">
+  <div class="cardbox"><div class="card" id="card">
+   <div class="back"><span>😜</span></div>
+   <div class="face">${faceSVG(c,true)}<div class="cwords">${c.words.join(" · ")}</div><div class="cname" id="cname">${NAMES[c.id]?NAMES[c.id]:"מִפְלַצּוֹן בְּלִי שֵׁם"}</div></div>
+  </div></div>
+  <div>
+   <div class="row" style="justify-content:space-between"><div class="burst" style="margin:0">קְלָף ${idx+1} מִתּוֹךְ ${deck.length}</div>
+    ${NAMES[c.id]?`<button class="btn sm sk" id="hintName">רֶמֶז 💡</button>`:""}</div>
+   <div id="stage" style="margin-top:10px"></div>
+  </div></div>`;
+ setTimeout(()=>$("#card").classList.add("flipped"),250);
+ if($("#hintName"))$("#hintName").onclick=()=>{$("#cname").classList.add("pop");$("#hintName").textContent="זֶה \""+NAMES[c.id]+"\"!"};
+ // step 1: identify
+ $("#stage").innerHTML=`<div class="step">🔍 אֵיזֶה נִקּוּד מִסְתַּתֵּר בַּפַּרְצוּף?</div>
+  <div class="opts">${opts.map(k=>`<button class="opt" data-k="${k}">${NK[k].syl}<small>${NK[k].name}</small></button>`).join("")}</div>`;
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  if(b.dataset.k===c.k){b.classList.add("ok","pop");addPts(miss?1:2);setTimeout(()=>step2(c),600)}
+  else{miss++;b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+   if(miss>=2)document.querySelector(`.opt[data-k="${c.k}"]`).classList.add("hint")}
+ });
+}
+function step2(c){
+ const n=NK[c.k],a=D.acts[c.act];
+ $("#stage").innerHTML=`<div class="burst">${n.name} – ${n.snd}</div>
+  <div class="step">😜 עֲשֵׂה אֶת הַפַּרְצוּף!</div>
+  <div class="gest">${n.gesture}<br><b>${a}</b></div>
+  <div class="row" style="margin-top:12px"><button class="btn lm" id="did">עָשִׂיתִי! ⭐</button></div>`;
+ $("#did").onclick=()=>{addPts(1);step3(c)};
+}
+function step3(c){
+ const n=NK[c.k];
+ $("#stage").innerHTML=`<div class="step">✏️ אֵיךְ קוֹרְאִים לַמִּפְלַצּוֹן הַזֶּה?</div>
+  <div style="font-size:16px;margin-bottom:6px">שֵׁם שֶׁיַּעֲזֹר לִזְכֹּר אֶת הַ${n.name} (${n.where})</div>
+  <input class="nm" id="nm" maxlength="30" value="${NAMES[c.id]||""}" placeholder="הַשֵּׁם שֶׁלִּי">
+  <div class="sugg">${n.sugg.map(s=>`<button>${s}</button>`).join("")}</div>
+  <div class="row" style="margin-top:12px"><button class="btn lm" id="saveN">שׁוֹמְרִים אֶת הַשֵּׁם ⭐</button><button class="btn sm" id="skipN">דִּלּוּג</button></div>`;
+ document.querySelectorAll(".sugg button").forEach(b=>b.onclick=()=>{$("#nm").value=b.textContent});
+ $("#saveN").onclick=()=>{const v=$("#nm").value.trim();if(!v){$("#nm").classList.add("shake");return}
+  NAMES[c.id]=v;saveNames();$("#cname").textContent=v;$("#cname").classList.add("pop");addPts(1);step4(c)};
+ $("#skipN").onclick=()=>step4(c);
+}
+function step4(c){
+ const n=NK[c.k];
+ $("#stage").innerHTML=`<div class="step">📖 קְרָא בְּקוֹל אֶת הַמִּלִּים עִם הַ${n.name}:</div>
+  <div class="sy">${c.words.map(x=>`<span>${x}</span>`).join("")}</div>
+  <div class="row" style="margin-top:12px"><button class="btn lm" id="rd">קָרָאתִי! ⭐</button></div>`;
+ $("#rd").onclick=()=>{addPts(1);step5(c)};
+}
+function step5(c){
+ $("#stage").innerHTML=`<div class="step">💬 מְשִׁימָה: הַמְצֵא מִשְׁפָּט עִם הַמִּלִּים!</div>
+  <div style="font-size:17px">לְחַץ עַל הַמִּלִּים שֶׁאַתָּה מַכְנִיס לַמִּשְׁפָּט. מִשְׁפָּט עִם 2 מִלִּים = ⭐⭐, עִם 3 מִלִּים = ⭐⭐⭐</div>
+  <div class="chips">${c.words.map(w=>`<button class="chip" aria-pressed="false">${w}</button>`).join("")}</div>
+  <input class="nm" id="sent" maxlength="80" placeholder="הַמִּשְׁפָּט שֶׁלִּי (לֹא חוֹבָה)" style="font-size:20px">
+  <div class="row" style="margin-top:12px"><button class="btn lm" id="said">אָמַרְתִּי מִשְׁפָּט! ⭐</button></div>`;
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true"));
+ $("#said").onclick=()=>{const used=document.querySelectorAll('.chip[aria-pressed=true]').length;addPts(Math.max(1,used));next()};
+}
+function next(){
+ idx++;
+ if(idx<deck.length){show();return}
+ scr.innerHTML=`<div class="panel" style="text-align:center"><div class="burst">סִיַּמְנוּ אֶת הַחֲפִיסָה!</div>
+  <div style="font-size:60px">🏆</div><div class="step">אָסַפְתָּ ${pts} כּוֹכָבִים!</div>
+  <div class="row" style="justify-content:center"><button class="btn pk" id="again">עוֹד סִבּוּב</button><button class="btn sk" id="toAlbum">לָאַלְבּוֹם</button></div></div>`;
+ $("#again").onclick=play;$("#toAlbum").onclick=()=>document.querySelector('.tab[data-v=album]').click();
+}
+function album(){
+ const order=Object.keys(NK);
+ scr.innerHTML=`<div class="panel"><div class="step">אַלְבּוֹם הַמִּפְלַצּוֹנִים: כָּל הַמִּפְלַצּוֹנִים לְפִי נִקּוּד. לוֹחֲצִים עַל שֵׁם כְּדֵי לְשַׁנּוֹת.</div>
+ ${order.map(k=>{const cs=D.cards.filter(c=>c.k===k);return `<div class="grp">${NK[k].syl} ${NK[k].name} – ${NK[k].where}</div>
+  <div class="album">${cs.map(c=>`<div class="mini">${faceSVG(c,true)}<div class="n" data-id="${c.id}" style="cursor:pointer">${NAMES[c.id]||"<span style='opacity:.5'>עוֹד אֵין שֵׁם</span>"}</div></div>`).join("")}</div>`}).join("")}</div>`;
+ document.querySelectorAll(".mini .n").forEach(e=>e.onclick=()=>{if(e.querySelector("input"))return;const id=e.dataset.id;
+  e.innerHTML=`<input class="nm" style="font-size:17px;padding:3px 6px" value="${NAMES[id]||""}"><button class="btn sm lm" style="margin-top:4px">שְׁמִירָה</button>`;
+  const inp=e.querySelector("input");inp.focus();e.querySelector("button").onclick=ev=>{ev.stopPropagation();const v=inp.value.trim();if(v)NAMES[id]=v;else delete NAMES[id];saveNames();album()}});
+}
+function mapView(){
+ const base={id:"base",c1:"#7FE3D0",c2:"#2EB8C9",belly:"#FEE440",top:"tuft",tc:"#9B5DE5",ears:"",ec:"",spiky:false,eyes:"normal",mouth:"smile",extra:"",act:"grin"};
+ scr.innerHTML=`<div class="panel"><div class="step">מַפַּת הַנִּקּוּד: אֵיפֹה כָּל נִקּוּד גָּר בַּפַּרְצוּף</div>
+  <div class="album">${Object.keys(NK).map(k=>`<div class="mini">${faceSVG(Object.assign({},base,{k,id:'b'+k}),true)}<div class="n" style="font-size:30px">${NK[k].syl}</div><div class="k">${NK[k].name}<br>${NK[k].where}</div></div>`).join("")}</div></div>`;
+}
+$("#wipe").onclick=()=>{const b=$("#wipe");if(b.dataset.sure){NAMES={};saveNames();b.textContent="השמות נמחקו";delete b.dataset.sure;({play:startScreen,album,map:mapView})[view]()}else{b.dataset.sure=1;b.textContent="בטוח? לחיצה נוספת מוחקת"}};
+startScreen();
+</script>
+<a href="../../" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin+'/')===0&&r.indexOf('/games/')<0){location.href=r;return false}" aria-label="חזרה לעולם המשחקים" style="position:fixed;bottom:16px;left:16px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#ffc93c;color:#1b2a5e;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 4px 0 #d89c12,0 6px 14px #0003">🏠</a>
+</body>
+</html>

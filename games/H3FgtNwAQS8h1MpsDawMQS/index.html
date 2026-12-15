@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משחק זיכרון שורשים – כיתה ג</title>
+<meta name="claude:search" content="משחק זיכרון דיגיטלי בעברית מנוקדת להתאמת שורש למילה. הופכים קלפים, מוצאים זוגות של שורש ומילה ורואים את משפחת המילים. מתאים ל-1 עד 4 שחקנים, בעיצוב צבעוני בסגנון ציורי עפרון.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#14183a);--ink:light-dark(#1d2a6b,#eef1ff);--card:light-dark(#ffffff,#222a5c);--pink:#ff8fb8;--yellow:#ffd84d;--sky:#7cc8ff;--lime:#b6e35a;--navy:#1d2a6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--yellow);color:var(--navy);padding:18px 16px 26px;position:relative;overflow:hidden}
+header .in{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between}
+h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:800}
+.grade{background:var(--navy);color:#fff;border-radius:999px;padding:6px 18px;font-weight:700;font-size:20px}
+header svg{position:absolute;inset:auto 0 -2px 0;width:100%;height:18px}
+</style>
+<header>
+  <div class="in">
+    <h1>מִשְׂחַק זִכָּרוֹן: שֹׁרָשִׁים וּמִלִּים</h1>
+    <span class="grade">כִּתָּה ג׳</span>
+  </div>
+  <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q5 2 10 6 T20 6 T30 6 T40 6 T50 6 T60 6 T70 6 T80 6 T90 6 T100 6 V10 H0Z" fill="var(--bg)"/></svg>
+</header>
+
+<style>
+.bar{max-width:1100px;margin:14px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.grp span{font-weight:600}
+.pill{min-height:44px;min-width:44px;border:2.5px solid var(--ink);background:var(--card);border-radius:14px;padding:4px 14px;font-weight:600}
+.pill[aria-pressed=true]{background:var(--sky);color:var(--navy);border-color:var(--navy)}
+.go{background:var(--pink);color:var(--navy);border-color:var(--navy)}
+.players{max-width:1100px;margin:14px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:10px}
+.pl{display:flex;align-items:center;gap:8px;border:2.5px dashed transparent;border-radius:999px;padding:4px 14px 4px 6px;background:var(--card);font-weight:600}
+.pl.on{border-color:var(--ink);border-style:solid;transform:scale(1.06)}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--navy);font-weight:800;border:2px solid var(--navy)}
+.pl b{font-size:22px}
+.msg{max-width:1100px;margin:10px auto 0;padding:0 16px;font-weight:600;min-height:1.6em}
+</style>
+<div class="bar">
+  <div class="grp" role="group" aria-label="מספר שחקנים"><span>מִסְפַּר שַׂחְקָנִים:</span><span id="pn"></span></div>
+  <div class="grp" id="modes" role="group" aria-label="סוג התאמה"></div>
+  <button class="pill go" id="newg">מִשְׂחָק חָדָשׁ</button>
+</div>
+<div class="players" id="players"></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+
+<style>
+.board{max-width:1100px;margin:12px auto 30px;padding:0 16px;display:grid;gap:10px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.c{aspect-ratio:4/3.2;perspective:900px;border:0;background:none;padding:0}
+.c .f{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.c.up .f,.c.done .f{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;display:grid;place-items:center;border:3px solid var(--navy);overflow:hidden}
+.back{background:var(--sky)}
+.back svg{width:70%;height:70%}
+.front{transform:rotateY(180deg);background:#fff;color:var(--navy);padding:6px;align-content:center;gap:2px}
+.front small{font-size:clamp(12px,1.6vw,15px);font-weight:600;background:var(--yellow);border-radius:999px;padding:0 10px;justify-self:center}
+.front.root small{background:var(--pink)}
+.front .w{font-size:clamp(20px,3.6vw,36px);font-weight:700;line-height:1.3;text-align:center}
+.front.root .w{letter-spacing:.06em}
+.c.done .front{background:#f3ffe0;border-color:#5a8f1a}
+.c.bad .front{animation:sh .4s}
+@keyframes sh{25%{transform:rotateY(180deg) translateX(6px)}75%{transform:rotateY(180deg) translateX(-6px)}}
+@media(max-width:600px){.board{--cols:4!important;gap:7px}.side{border-radius:12px;border-width:2.5px}}
+</style>
+<main class="board" id="board" aria-label="לוח קלפים"></main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(20,24,58,.55);display:none;place-items:center;padding:16px;z-index:5}
+.ov.show{display:grid}
+.box{background:var(--card);color:var(--ink);border:3px solid var(--navy);border-radius:24px;max-width:440px;width:100%;padding:22px;text-align:center;box-shadow:6px 6px 0 var(--pink)}
+.box h2{margin:0 0 4px;font-size:30px}
+.box .rt{font-size:22px;font-weight:700;letter-spacing:.08em}
+.fam{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.fam span{background:var(--lime);color:var(--navy);border-radius:12px;padding:4px 14px;font-size:24px;font-weight:600}
+.fam span.main{background:var(--yellow)}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh"><div class="box" id="box"></div></div>
+
+<script>
+{
+const GRADE=3;
+const DATA={
+3:[
+ ["כ-ת-ב","מִכְתָּב",["כּוֹתֵב","כְּתִיבָה","כְּתֹבֶת"]],
+ ["ל-מ-ד","תַּלְמִיד",["לוֹמֵד","מְלַמֶּדֶת","לִמּוּד"]],
+ ["ש-מ-ר","שׁוֹמֵר",["שְׁמִירָה","מִשְׁמֶרֶת","שָׁמוּר"]],
+ ["ס-פ-ר","סִפּוּר",["סֵפֶר","סִפְרִיָּה","מְסַפֵּר"]],
+ ["א-כ-ל","מַאֲכָל",["אוֹכֵל","אֹכֶל","אֲכִילָה"]],
+ ["ר-ק-ד","רַקְדָן",["רוֹקֵד","רִקּוּד","רַקְדָנִית"]],
+ ["ג-ד-ל","מִגְדָּל",["גָּדוֹל","גָּדַל","גֹּדֶל"]],
+ ["ל-ב-ש","לְבוּשׁ",["לוֹבֵשׁ","לָבַשׁ","מַלְבּוּשׁ"]],
+ ["ז-כ-ר","זִכָּרוֹן",["זוֹכֵר","מַזְכֶּרֶת","תִּזְכֹּרֶת"]],
+ ["צ-ב-ע","צִבְעוֹנִי",["צֶבַע","צוֹבֵעַ","צְבָעִים"]],
+ ["ש-ל-ח","מִשְׁלוֹחַ",["שׁוֹלֵחַ","שָׁלִיחַ","שְׁלִיחוּת"]],
+ ["ר-כ-ב","רַכֶּבֶת",["רוֹכֵב","רֶכֶב","מֶרְכָּבָה"]]
+],
+4:[
+ ["ח-ש-ב","מַחְשָׁבָה",["חוֹשֵׁב","מַחְשֵׁב","חֶשְׁבּוֹן"]],
+ ["ד-ב-ר","דִּבּוּר",["מְדַבֵּר","דָּבָר","דַּבְּרָן"]],
+ ["ע-ב-ד","מַעְבָּדָה",["עוֹבֵד","עֲבוֹדָה","עִבּוּד"]],
+ ["פ-ת-ח","מַפְתֵּחַ",["פּוֹתֵחַ","פֶּתַח","פְּתִיחָה"]],
+ ["ס-ג-ר","מִסְגֶּרֶת",["סוֹגֵר","סְגִירָה","סָגוּר"]],
+ ["ז-מ-ר","תִּזְמֹרֶת",["זַמֶּרֶת","זֶמֶר","מִזְמוֹר"]],
+ ["ב-ש-ל","תַּבְשִׁיל",["מְבַשֵּׁל","בִּשּׁוּל","בָּשֵׁל"]],
+ ["ש-ל-ט","שַׁלָּט",["שִׁלְטוֹן","שֶׁלֶט","שׁוֹלֵט"]],
+ ["ר-ש-ם","רְשִׁימָה",["רוֹשֵׁם","רִשּׁוּם","הַרְשָׁמָה"]],
+ ["צ-ל-ם","מַצְלֵמָה",["צַלָּם","תַּצְלוּם","צִלּוּם"]],
+ ["ח-ק-ר","מֶחְקָר",["חוֹקֵר","חֲקִירָה","חָקַר"]],
+ ["ס-ב-ל","סַבְלָנוּת",["סוֹבֵל","סַבָּל","סֵבֶל"]],
+ ["נ-ס-ע","מַסָּע",["נוֹסֵעַ","נְסִיעָה","נָסַע"]],
+ ["ש-פ-ט","מִשְׁפָּט",["שׁוֹפֵט","שִׁפּוּט","שָׁפַט"]]
+]};
+const PAIRS=GRADE===3?8:10, COLS=GRADE===3?4:5;
+const COLORS=["var(--sky)","var(--pink)","var(--yellow)","var(--lime)"];
+const $=id=>document.getElementById(id);
+let nP=1,mode="root",cards=[],open=[],lock=false,turn=0,score=[],found=0,tries=0;
+
+const back=`<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="22" fill="none" stroke="#1d2a6b" stroke-width="3" stroke-dasharray="5 4"/><path d="M30 14l4.5 10 11 1-8.3 7.3 2.5 10.7L30 37.4 20.3 43l2.5-10.7L14.5 25l11-1z" fill="#ffd84d" stroke="#1d2a6b" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function renderControls(){
+  $("pn").innerHTML=[1,2,3,4].map(n=>`<button class="pill" data-n="${n}" aria-pressed="${n===nP}">${n}</button>`).join("");
+  if(GRADE===4){
+    $("modes").innerHTML=`<span>הַתְאָמָה:</span>`+[["root","שֹׁרֶשׁ ↔ מִלָּה"],["fam","מִלָּה ↔ מִלָּה מֵאוֹתָהּ מִשְׁפָּחָה"]].map(([k,t])=>`<button class="pill" data-m="${k}" aria-pressed="${k===mode}">${t}</button>`).join("");
+  }
+}
+function renderPlayers(){
+  $("players").innerHTML=score.map((s,i)=>`<div class="pl ${i===turn?"on":""}"><span class="dot" style="background:${COLORS[i]}">${i+1}</span>${nP>1?"שַׂחְקָן "+(i+1)+":":"זוּגוֹת:"} <b>${s}</b></div>`).join("")+(nP===1?`<div class="pl">נִסְיוֹנוֹת: <b>${tries}</b></div>`:"");
+}
+function newGame(){
+  score=Array(nP).fill(0);turn=0;found=0;tries=0;open=[];lock=false;
+  const pick=shuffle(DATA[GRADE].slice()).slice(0,PAIRS);
+  cards=[];
+  pick.forEach((p,i)=>{
+    if(mode==="root"){cards.push({id:i,kind:"root",t:p[0],p});cards.push({id:i,kind:"word",t:p[1],p});}
+    else{cards.push({id:i,kind:"word",t:p[1],p});cards.push({id:i,kind:"word",t:p[2][0],p});}
+  });
+  shuffle(cards);
+  const b=$("board");b.style.setProperty("--cols",COLS);
+  b.innerHTML=cards.map((c,i)=>`<button class="c" data-i="${i}" aria-label="קלף ${i+1}"><div class="f"><div class="side back">${back}</div><div class="side front ${c.kind}"><small>${c.kind==="root"?"שֹׁרֶשׁ":"מִלָּה"}</small><div class="w">${c.t}</div></div></div></button>`).join("");
+  $("msg").textContent=nP>1?"תּוֹר שַׂחְקָן 1 — הַפְכוּ שְׁנֵי קְלָפִים!":"הַפְכוּ שְׁנֵי קְלָפִים וּמִצְאוּ זוּג!";
+  renderControls();renderPlayers();
+}
+function flip(i){
+  const el=$("board").children[i],c=cards[i];
+  if(lock||c.done||open.includes(i))return;
+  el.classList.add("up");open.push(i);
+  if(open.length<2)return;
+  lock=true;tries++;
+  const [a,bb]=open,A=cards[a],B=cards[bb];
+  if(A.id===B.id){
+    setTimeout(()=>{
+      [a,bb].forEach(k=>{cards[k].done=true;const e=$("board").children[k];e.classList.add("done");e.disabled=true});
+      score[turn]++;found++;open=[];lock=false;renderPlayers();
+      showFam(A.p);
+    },450);
+  }else{
+    setTimeout(()=>{[a,bb].forEach(k=>$("board").children[k].classList.add("bad"))},450);
+    setTimeout(()=>{
+      [a,bb].forEach(k=>{const e=$("board").children[k];e.classList.remove("up","bad")});
+      open=[];lock=false;
+      if(nP>1){turn=(turn+1)%nP;$("msg").textContent="תּוֹר שַׂחְקָן "+(turn+1);}
+      else $("msg").textContent="לֹא זוּג... נַסּוּ שׁוּב!";
+      renderPlayers();
+    },1500);
+  }
+}
+function showFam(p){
+  const all=[p[1],...p[2]];
+  $("box").innerHTML=`<h2 id="ovh">מָצָאתֶם זוּג!</h2><div>מִשְׁפַּחַת הַשֹּׁרֶשׁ <span class="rt">${p[0]}</span></div><div class="fam">${all.map((w,i)=>`<span class="${i===0?"main":""}">${w}</span>`).join("")}</div><p>קִרְאוּ אֶת הַמִּלִּים בְּקוֹל — וְהַמְצִיאוּ מִשְׁפָּט עִם אַחַת מֵהֶן!</p><button class="pill go" id="cont">${found===PAIRS?"לַסִּכּוּם":"מַמְשִׁיכִים"}</button>`;
+  $("ov").classList.add("show");$("cont").focus();
+}
+function endGame(){
+  let t;
+  if(nP===1)t=`<h2 id="ovh">כָּל הַכָּבוֹד!</h2><p style="font-size:22px">מְצָאתֶם אֶת כָּל ${PAIRS} הַזּוּגוֹת בְּ־${tries} נִסְיוֹנוֹת.</p>`;
+  else{const m=Math.max(...score),w=score.map((s,i)=>s===m?i+1:0).filter(Boolean);
+    t=`<h2 id="ovh">${w.length>1?"תֵּיקוּ!":"נִצָּחוֹן לְשַׂחְקָן "+w[0]+"!"}</h2><div class="fam">${score.map((s,i)=>`<span style="background:${COLORS[i]}">שַׂחְקָן ${i+1}: ${s}</span>`).join("")}</div>`;}
+  $("box").innerHTML=t+`<button class="pill go" id="again">מִשְׂחָק חָדָשׁ</button>`;
+  $("ov").classList.add("show");$("again").focus();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.i!==undefined)flip(+t.dataset.i);
+  else if(t.dataset.n){nP=+t.dataset.n;newGame();}
+  else if(t.dataset.m){mode=t.dataset.m;newGame();}
+  else if(t.id==="newg")newGame();
+  else if(t.id==="cont"){$("ov").classList.remove("show");if(found===PAIRS)endGame();}
+  else if(t.id==="again"){$("ov").classList.remove("show");newGame();}
+});
+newGame();
+}
+</script>
+<a href="../../" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin+'/')===0&&r.indexOf('/games/')<0){location.href=r;return false}" aria-label="חזרה לעולם המשחקים" style="position:fixed;bottom:16px;left:16px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#ffc93c;color:#1b2a5e;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 4px 0 #d89c12,0 6px 14px #0003">🏠</a>
+</body>
+</html>

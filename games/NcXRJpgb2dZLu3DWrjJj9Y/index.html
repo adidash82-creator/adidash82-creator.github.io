@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משחקי כתיבה חווייתית – כיתות ג-ד</title>
+<meta name="claude:search" content="משחק כתיבה חווייתית דיגיטלי בעברית מנוקדת לכיתות ג-ד. מטילים קובייה, מתקדמים במסלול או בוחרים דף משימה, וכותבים הוראות, סיפור, יומן, מכתב, מודעה או תיאור, עם רשימת בדיקה, מילים עוזרות ושעון עצר. עיצוב צבעוני בסגנון ציורי עפרון.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#14183a);--ink:light-dark(#1d2a6b,#eef1ff);--card:light-dark(#ffffff,#222a5c);--soft:light-dark(#f4f0ff,#2b3470);--pink:#ff8fb8;--yellow:#ffd84d;--sky:#7cc8ff;--lime:#b6e35a;--orange:#ffb066;--lilac:#c7a8ff;--navy:#1d2a6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.pill{min-height:44px;min-width:44px;border:2.5px solid var(--ink);background:var(--card);border-radius:14px;padding:4px 16px;font-weight:600}
+.pill[aria-pressed=true],.pill.hot{background:var(--pink);color:var(--navy);border-color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--lime);color:var(--navy);padding:18px 16px 30px;position:relative}
+header .in{max-width:1100px;margin:auto}
+h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:800}
+header p{margin:6px 0 0;font-size:18px;font-weight:500}
+header svg.w{position:absolute;inset:auto 0 -2px 0;width:100%;height:18px}
+nav{max-width:1100px;margin:-6px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;position:relative}
+nav .pill{font-size:18px}
+</style>
+<header>
+  <div class="in">
+    <h1>מִשְׂחֲקֵי כְּתִיבָה חֲוָיָתִית</h1>
+    <p>כִּתּוֹת ג׳–ד׳ · הוֹרָאוֹת, סִפּוּר, יוֹמָן, מִכְתָּב, מוֹדָעָה וְתֵאוּר</p>
+  </div>
+  <svg class="w" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q5 2 10 6 T20 6 T30 6 T40 6 T50 6 T60 6 T70 6 T80 6 T90 6 T100 6 V10 H0Z" fill="var(--bg)"/></svg>
+</header>
+<nav id="tabs" role="tablist">
+  <button class="pill" role="tab" data-tab="dice" aria-pressed="true">קֻבִּיַּת הַכְּתִיבָה</button>
+  <button class="pill" role="tab" data-tab="board" aria-pressed="false">מַסְלוּל הַכְּתִיבָה</button>
+  <button class="pill" role="tab" data-tab="pages" aria-pressed="false">דַּפֵּי מְשִׂימָה</button>
+</nav>
+
+<style>
+section.v{max-width:1100px;margin:18px auto 30px;padding:0 16px}
+section.v[hidden]{display:none}
+.dicewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px;align-items:center}
+@media(max-width:720px){.dicewrap{grid-template-columns:1fr}}
+.stage{background:var(--sky);border:3px solid var(--navy);border-radius:28px;padding:24px;display:grid;place-items:center;gap:16px;min-height:300px}
+.die{width:150px;height:150px;background:#fff;border:4px solid var(--navy);border-radius:28px;display:grid;place-items:center;box-shadow:6px 6px 0 var(--navy);color:var(--navy);text-align:center;font-weight:700;font-size:20px;padding:10px}
+.die svg{width:70px;height:70px}
+.die.roll{animation:roll .7s}
+@keyframes roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(.85)}100%{transform:rotate(360deg) scale(1)}}
+.big{font-size:22px;padding:8px 26px;background:var(--yellow);color:var(--navy);border-color:var(--navy);box-shadow:4px 4px 0 var(--navy)}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lg{display:flex;align-items:center;gap:8px;border-radius:14px;padding:8px 10px;color:var(--navy);font-weight:600;border:2.5px solid var(--navy)}
+.lg svg{width:30px;height:30px;flex:none}
+.hint{margin:10px 0 0;font-size:16px}
+@media(max-width:480px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="v" id="v-dice">
+  <div class="dicewrap">
+    <div class="stage">
+      <div class="die" id="die1" aria-live="polite"></div>
+      <button class="pill big" id="roll1">הַטִּילוּ אֶת הַקֻּבִּיָּה</button>
+    </div>
+    <div>
+      <h2 style="margin:0 0 10px;font-size:28px">כָּל צַד בַּקֻּבִּיָּה — סוּג כְּתִיבָה אַחֵר</h2>
+      <div class="legend" id="legend"></div>
+      <p class="hint">מְטִילִים, מְקַבְּלִים מְשִׂימָה, כּוֹתְבִים בַּמַּחְשֵׁב אוֹ עַל דַּף — וְאוֹסְפִים כּוֹכָבִים לְפִי רְשִׁימַת הַבְּדִיקָה.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.btop{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:14px}
+.btop .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pls{display:flex;flex-wrap:wrap;gap:8px}
+.pl{display:flex;align-items:center;gap:8px;background:var(--card);border:2.5px dashed transparent;border-radius:999px;padding:4px 14px 4px 6px;font-weight:600}
+.pl.on{border:2.5px solid var(--ink)}
+.tok{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--navy);display:grid;place-items:center;color:var(--navy);font-weight:800;font-size:15px}
+.bwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.bwrap{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;background:var(--soft);padding:10px;border-radius:22px;border:3px solid var(--navy)}
+.sq{position:relative;aspect-ratio:1;border:2.5px solid var(--navy);border-radius:14px;display:grid;place-items:center;align-content:center;color:var(--navy);font-size:clamp(10px,1.4vw,13px);font-weight:600;text-align:center;line-height:1.15;padding:3px}
+.sq svg{width:46%;height:auto}
+.sq .n{position:absolute;top:2px;inset-inline-start:6px;font-size:11px;opacity:.7}
+.sq .toks{position:absolute;bottom:2px;inset-inline:0;display:flex;justify-content:center;gap:1px}
+.sq .toks i{width:14px;height:14px;border-radius:50%;border:2px solid var(--navy)}
+@media(max-width:520px){.sq span.t{display:none}.sq svg{width:58%}}
+.side{display:grid;gap:12px;justify-items:center;background:var(--sky);border:3px solid var(--navy);border-radius:22px;padding:16px}
+.side .die{width:110px;height:110px;font-size:52px}
+.bmsg{font-weight:600;text-align:center;color:var(--navy)}
+</style>
+<section class="v" id="v-board" hidden>
+  <div class="btop">
+    <div class="grp" role="group" aria-label="מספר שחקנים"><b>מִסְפַּר שַׂחְקָנִים:</b><span id="bpn"></span></div>
+    <button class="pill" id="breset">מִשְׂחָק חָדָשׁ</button>
+  </div>
+  <div class="pls" id="bpls" style="margin-bottom:12px"></div>
+  <div class="bwrap">
+    <div class="grid" id="grid" aria-label="לוח המסלול"></div>
+    <div class="side">
+      <div class="die" id="die2" aria-live="polite">?</div>
+      <button class="pill big" id="roll2">הַטִּילוּ</button>
+      <div class="bmsg" id="bmsg"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:720px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gcard{border:3px solid var(--navy);border-radius:22px;padding:16px;color:var(--navy);text-align:start;display:grid;gap:6px;box-shadow:5px 5px 0 var(--navy)}
+.gcard svg{width:48px;height:48px}
+.gcard b{font-size:24px}
+.gcard span{font-size:15px}
+</style>
+<section class="v" id="v-pages" hidden>
+  <h2 style="margin:0 0 12px;font-size:28px">בַּחֲרוּ סוּג כְּתִיבָה — וּפִתְחוּ דַּף מְשִׂימָה מְסֻדָּר</h2>
+  <div class="pg" id="pg"></div>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(20,24,58,.6);display:none;padding:12px;z-index:9;overflow-y:auto}
+.ov.show{display:block}
+.panel{max-width:900px;margin:10px auto;background:var(--card);border:3px solid var(--navy);border-radius:26px;overflow:hidden}
+.ph{padding:16px 20px;color:var(--navy);display:flex;align-items:center;gap:14px}
+.ph svg{width:54px;height:54px;flex:none}
+.ph h2{margin:0;font-size:30px;line-height:1.1}
+.ph .x{margin-inline-start:auto;background:#fff;border-color:var(--navy);color:var(--navy)}
+.pb{padding:18px 20px 22px;display:grid;gap:16px}
+.task{font-size:23px;font-weight:600;line-height:1.5;background:var(--soft);border-radius:18px;padding:14px 18px;border:2.5px dashed var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rw{display:flex;flex-wrap:wrap;gap:8px}
+.rw b{background:var(--yellow);color:var(--navy);border-radius:12px;padding:4px 14px;font-size:22px;border:2px solid var(--navy)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px}
+@media(max-width:680px){.cols{grid-template-columns:1fr}}
+h3{margin:0 0 8px;font-size:19px}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:18px}
+.chk input{width:24px;height:24px;flex:none;accent-color:#ff5f9e;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:2px solid var(--navy);background:var(--lime);color:var(--navy);border-radius:999px;padding:4px 12px;min-height:40px;font-size:17px}
+textarea{width:100%;min-height:220px;border:3px solid var(--ink);border-radius:16px;padding:12px;font-size:20px;line-height:1.7;background:var(--bg);resize:vertical}
+.org{display:grid;gap:10px}
+.org label{font-weight:600}
+.org textarea{min-height:76px;font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-weight:600}
+.timer{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.clock{font-size:26px;font-weight:800;min-width:72px;text-align:center}
+.clock.end{color:#e0245e}
+.stars{display:flex;gap:4px;justify-content:center}
+.stars svg{width:46px;height:46px}
+.done{text-align:center;font-size:24px;font-weight:700}
+.fin{background:var(--yellow);color:var(--navy);border-color:var(--navy)}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ph"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const st=(d,f="none")=>`<svg viewBox="0 0 48 48" aria-hidden="true" fill="${f}" stroke="#1d2a6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC={
+ ins:st('<rect x="10" y="6" width="28" height="36" rx="4" fill="#fff"/><path d="M16 16h3M23 16h9M16 24h3M23 24h9M16 32h3M23 32h9"/>'),
+ story:st('<path d="M24 12c-5-4-12-4-17-2v28c5-2 12-2 17 2 5-4 12-4 17-2V10c-5-2-12-2-17 2zM24 12v28" fill="#fff"/>'),
+ diary:st('<rect x="10" y="6" width="28" height="36" rx="3" fill="#fff"/><path d="M15 6v36"/><path d="M27 30s-7-4-7-9a3.5 3.5 0 017-1 3.5 3.5 0 017 1c0 5-7 9-7 9z" fill="#ff8fb8"/>'),
+ letter:st('<rect x="6" y="12" width="36" height="25" rx="3" fill="#fff"/><path d="M6 14l18 13 18-13"/>'),
+ ad:st('<path d="M8 20v9h6l16 9V11L14 20z" fill="#fff"/><path d="M36 18c3 3 3 10 0 13M14 29l3 10h5l-2-9"/>'),
+ desc:st('<circle cx="21" cy="21" r="12" fill="#fff"/><path d="M30 30l11 11"/><path d="M15 19a6 6 0 016-5"/>'),
+ star:st('<path d="M24 6l5.4 11.6 12.6 1.4-9.4 8.6 2.6 12.4L24 33.8 12.8 40l2.6-12.4L6 19l12.6-1.4z" fill="#ffd84d"/>'),
+ pair:st('<circle cx="16" cy="16" r="6" fill="#fff"/><circle cx="32" cy="16" r="6" fill="#fff"/><path d="M5 40c0-8 5-13 11-13s11 5 11 13M21 40c0-8 5-13 11-13s11 5 11 13"/>'),
+ jump:st('<path d="M8 36c6-16 18-22 30-22"/><path d="M30 8l8 6-6 8"/>'),
+ clock:st('<circle cx="24" cy="26" r="15" fill="#fff"/><path d="M24 18v8l6 4M20 6h8M24 6v5"/>'),
+ flag:st('<path d="M12 42V6"/><path d="M12 8h24l-5 8 5 8H12" fill="#ff8fb8"/>'),
+ starE:st('<path d="M24 6l5.4 11.6 12.6 1.4-9.4 8.6 2.6 12.4L24 33.8 12.8 40l2.6-12.4L6 19l12.6-1.4z" fill="none" opacity=".35"/>')
+};
+const G=[
+ {k:"ins",n:"הוֹרָאוֹת",c:"var(--sky)",
+  chk:["כּוֹתֶרֶת: אֵיךְ...?","מָה צָרִיךְ? (רְשִׁימַת חֳמָרִים)","שְׁלַבִּים לְפִי הַסֵּדֶר, עִם מִסְפָּרִים","מִלּוֹת פְּעֻלָּה: קְחוּ, שִׂימוּ, עַרְבְּבוּ","עֵצָה לְסִיּוּם"],
+  w:["קֹדֶם כֹּל","אַחַר כָּךְ","לְאַחַר מִכֵּן","עַכְשָׁו","לְבַסּוֹף","זְהִירוּת!"],
+  t:["כִּתְבוּ הוֹרָאוֹת לְהָכָנַת הַכָּרִיךְ הָאָהוּב עֲלֵיכֶם.","הַמְצִיאוּ מִשְׂחָק חָדָשׁ לַהַפְסָקָה, וְכִתְבוּ אֶת הַחֻקִּים שֶׁלּוֹ.","חַיְזָר נָחַת בַּכִּתָּה! כִּתְבוּ לוֹ הוֹרָאוֹת: אֵיךְ מְצַחְצְחִים שִׁנַּיִם?","כִּתְבוּ הוֹרָאוֹת לְטִפּוּל בְּחַיַּת מַחְמָד.","כִּתְבוּ הוֹרָאוֹת לְקִפּוּל מָטוֹס מִנְּיָר — וּבִדְקוּ אִם חָבֵר מַצְלִיחַ לְקַפֵּל לְפִיהֶן!"]},
+ {k:"story",n:"סִפּוּר",c:"var(--pink)",
+  chk:["פְּתִיחָה: מִי? אֵיפֹה? מָתַי?","בְּעָיָה אוֹ הַפְתָּעָה","מָה עָשׂוּ כְּדֵי לִפְתֹּר?","סִיּוּם","שֵׁם לַסִּפּוּר"],
+  w:["פַּעַם אַחַת","יוֹם אֶחָד","פִּתְאוֹם","לְפֶתַע","בְּאוֹתוֹ רֶגַע","בַּסּוֹף"],
+  t:["יוֹם אֶחָד הַתִּיק שֶׁלָּכֶם הִתְחִיל לְדַבֵּר... מָה הוּא סִפֵּר?","כִּתְבוּ סִפּוּר שֶׁמַּתְחִיל בַּמִּשְׁפָּט: \"פִּתְאוֹם כָּבָה הָאוֹר...\"","הַמְצִיאוּ גִּבּוֹר־עַל עִם כֹּחַ מְשֻׁנֶּה, וְכִתְבוּ אֶת הַהַרְפַּתְקָה הָרִאשׁוֹנָה שֶׁלּוֹ.","חָתוּל סַקְרָן נִכְנַס לְבֵית הַסֵּפֶר. מָה קָרָה שָׁם?","הַגְרִילוּ שָׁלוֹשׁ מִלִּים, וְכִתְבוּ סִפּוּר שֶׁכָּל הַשָּׁלוֹשׁ מוֹפִיעוֹת בּוֹ."],rnd:4},
+ {k:"diary",n:"יוֹמָן",c:"var(--yellow)",
+  chk:["תַּאֲרִיךְ","פְּנִיָּה: יוֹמָנִי הַיָּקָר","מָה קָרָה הַיּוֹם?","מָה הִרְגַּשְׁתִּי?","מָה אֲנִי רוֹצֶה/רוֹצָה לִזְכֹּר?"],
+  w:["הַבֹּקֶר","הִרְגַּשְׁתִּי","שָׂמַחְתִּי","הִתְרַגַּשְׁתִּי","הִפְתִּיעַ אוֹתִי","מָחָר"],
+  t:["כִּתְבוּ דַּף יוֹמָן עַל הַיּוֹם הֲכִי מַצְחִיק שֶׁהָיָה לָכֶם.","כִּתְבוּ אֶת הַיּוֹמָן שֶׁל כֶּלֶב — יוֹם אֶחָד בְּחַיָּיו.","כִּתְבוּ אֶת הַיּוֹמָן שֶׁל עִפָּרוֹן בְּיוֹם לִמּוּדִים.","כִּתְבוּ דַּף יוֹמָן מִטִּיּוּל — אֲמִתִּי אוֹ דִּמְיוֹנִי.","כִּתְבוּ עַל רֶגַע שֶׁבּוֹ הִצְלַחְתֶּם בְּמַשֶּׁהוּ קָשֶׁה."]},
+ {k:"letter",n:"מִכְתָּב",c:"var(--lilac)",
+  chk:["מָקוֹם וְתַאֲרִיךְ","פְּנִיָּה: לְ... הַיָּקָר / הַיְּקָרָה","מָה רָצִיתִי לְסַפֵּר","שְׁאֵלָה אוֹ בַּקָּשָׁה","חֲתִימָה: בְּאַהֲבָה, ..."],
+  w:["שָׁלוֹם","מָה שְׁלוֹמְךָ?","רָצִיתִי לְסַפֵּר","בְּבַקָּשָׁה","תּוֹדָה רַבָּה","לְהִתְרָאוֹת"],
+  t:["כִּתְבוּ מִכְתָּב לְעַצְמְכֶם, שֶׁתִּקְרְאוּ בְּעוֹד עֶשֶׂר שָׁנִים.","כִּתְבוּ מִכְתָּב לַדְּמוּת הָאֲהוּבָה עֲלֵיכֶם מִסֵּפֶר.","כִּתְבוּ מִכְתָּב תּוֹדָה לְמִישֶׁהוּ שֶׁעָזַר לָכֶם.","כִּתְבוּ מִכְתָּב לְרֹאשׁ הָעִיר: מָה הֲיִיתֶם רוֹצִים לְשַׁפֵּר בַּשְּׁכוּנָה?","אַתֶּם פִּיל בְּגַן הַחַיּוֹת. כִּתְבוּ מִכְתָּב לַיְּלָדִים שֶׁבָּאִים לְבַקֵּר."]},
+ {k:"ad",n:"מוֹדָעָה",c:"var(--orange)",
+  chk:["כּוֹתֶרֶת גְּדוֹלָה וּמוֹשֶׁכֶת","מָה מוֹדִיעִים?","מָתַי וְאֵיפֹה?","לָמָּה כְּדַאי?","אֵיךְ יוֹצְרִים קֶשֶׁר?"],
+  w:["בּוֹאוּ!","מִהֲרוּ!","חָדָשׁ!","הִזְדַּמְּנוּת","מֻזְמָנִים","בְּחִנָּם"],
+  t:["הַכַּדּוּר הַקָּסוּם שֶׁלָּכֶם אָבַד! כִּתְבוּ מוֹדָעָה כְּדֵי לִמְצֹא אוֹתוֹ.","כִּתְבוּ מוֹדָעָה לִמְכִירַת מְכוֹנַת זְמַן.","הַזְמִינוּ אֶת הַכִּתָּה לִמְסִבָּה עַל הַיָּרֵחַ.","הַמְצִיאוּ מַמְתָּק חָדָשׁ, וְכִתְבוּ לוֹ פִּרְסֹמֶת.","דָּרוּשׁ שׁוֹמֵר לִדְרָקוֹן! כִּתְבוּ מוֹדָעַת דְּרוּשִׁים."]},
+ {k:"desc",n:"תֵּאוּר",c:"var(--lime)",
+  chk:["מָה רוֹאִים?","מָה שׁוֹמְעִים?","מָה מְרִיחִים אוֹ טוֹעֲמִים?","מָה מַרְגִּישִׁים בַּמַּגָּע?","מִלּוֹת תֵּאוּר"],
+  w:["עֲנָקִי","זָעִיר","רַךְ","מְחֻסְפָּס","נוֹצֵץ","רֵיחָנִי","שָׁקֵט","רוֹעֵשׁ"],
+  t:["תָּאֲרוּ אֶת הַחֶדֶר שֶׁלָּכֶם כְּאִלּוּ אַתֶּם נְמָלָה קְטַנְטַנָּה.","תָּאֲרוּ אֶת הָאֹכֶל הֲכִי טָעִים בָּעוֹלָם — בְּלִי לְגַלּוֹת מָה הוּא. חָבֵר יְנַחֵשׁ!","הִסְתַּכְּלוּ מֵהַחַלּוֹן דַּקָּה אַחַת, וְתָאֲרוּ כָּל מָה שֶׁקּוֹרֶה בַּחוּץ.","הַמְצִיאוּ יְצוּר דִּמְיוֹנִי, וְתָאֲרוּ אוֹתוֹ כָּךְ שֶׁחָבֵר יוּכַל לְצַיֵּר אוֹתוֹ.","תָּאֲרוּ יוֹם גָּשׁוּם בְּעֶזְרַת כָּל חֲמֵשֶׁת הַחוּשִׁים."]}
+];
+const RW=["מַפְתֵּחַ","דְּרָקוֹן","גֶּשֶׁם","בַּלּוֹן","מְעָרָה","כּוֹבַע","רוֹבּוֹט","עוּגָה","אוֹצָר","חֲלוֹם","סִירָה","צְפַרְדֵּעַ","מַפָּה","כּוֹכָב","עָנָן","שַׁרְבִיט"];
+const MIN=["הַיָּם","הַחֹרֶף","יוֹם הֻלֶּדֶת","הֶחָלָל","בֵּית הַסֵּפֶר","אֹכֶל","חַיּוֹת","הַחֻפְשָׁה"];
+const PC=["var(--sky)","var(--pink)","var(--yellow)","var(--lime)"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* tabs */
+function tab(t){document.querySelectorAll("#tabs .pill").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===t));["dice","board","pages"].forEach(v=>$("v-"+v).hidden=v!==t);}
+
+/* dice view */
+$("legend").innerHTML=G.map((g,i)=>`<div class="lg" style="background:${g.c}">${IC[g.k]}<span>${i+1} · ${g.n}</span></div>`).join("");
+function face(g){return `${IC[g.k]}<div>${g.n}</div>`}
+$("die1").innerHTML=face(G[1]);
+function rollAnim(el,show,done){
+  el.classList.remove("roll");void el.offsetWidth;el.classList.add("roll");
+  let n=0;const iv=setInterval(()=>{show(Math.floor(Math.random()*6));if(++n>6){clearInterval(iv);const r=Math.floor(Math.random()*6);show(r);setTimeout(()=>done(r),350)}},90);
+}
+
+/* writing panel */
+let P=null,tm=null,onDone=null;
+function openPanel(o){ // o:{g, task, mode:'free'|'org'|'minute'|'pair', title}
+  P=o;clearInterval(tm);
+  const g=G[o.g]||null;
+  const color=g?g.c:"var(--yellow)";
+  const icon=o.icon||IC[g.k];
+  const title=o.title||g.n;
+  let body=`<div class="task" id="task">${o.task}</div>`;
+  const tasks=g&&!o.fixed?`<button class="pill" id="other">מְשִׂימָה אַחֶרֶת</button>`:"";
+  const rnd=(g&&g.rnd!==undefined&&o.ti===g.rnd)?`<button class="pill hot" id="rnd">הַגְרִילוּ שָׁלוֹשׁ מִלִּים</button><div class="rw" id="rw"></div>`:"";
+  if(o.mode==="minute"){
+    body+=`<textarea id="txt" aria-label="כתיבה" placeholder="כִּתְבוּ כָּאן מִלִּים..."></textarea>`;
+  }else if(o.mode==="org"){
+    body+=`<div class="row">${tasks}${rnd}</div><div class="org">${g.chk.map((c,i)=>`<label for="o${i}">${i+1}. ${c}</label><textarea id="o${i}" class="ot"></textarea>`).join("")}
+      <label for="txt">✎ הַכְּתִיבָה הַסּוֹפִית — חַבְּרוּ הַכֹּל לְטֶקְסְט אֶחָד:</label><textarea id="txt"></textarea></div>
+      <div><h3>מִלִּים שֶׁעוֹזְרוֹת</h3><div class="chips">${g.w.map(w=>`<button data-w="${w}">${w}</button>`).join("")}</div></div>`;
+  }else{
+    body+=`<div class="row">${tasks}${rnd}</div><div class="cols"><div>
+      <h3>רְשִׁימַת בְּדִיקָה — סַמְּנוּ מָה כְּתַבְתֶּם</h3><div class="chk">${g.chk.map((c,i)=>`<label><input type="checkbox" class="ck">${c}</label>`).join("")}</div>
+      <h3 style="margin-top:12px">מִלִּים שֶׁעוֹזְרוֹת</h3><div class="chips">${g.w.map(w=>`<button data-w="${w}">${w}</button>`).join("")}</div>
+    </div><div><textarea id="txt" aria-label="כתיבה" placeholder="כִּתְבוּ כָּאן — אוֹ עַל דַּף בַּמַּחְבֶּרֶת"></textarea></div></div>`;
+  }
+  body+=`<div class="meta"><span>מִלִּים: <span id="wc">0</span></span>
+    <div class="timer">${o.mode==="minute"?"":`<button class="pill" data-t="180">3 דַּקּוֹת</button><button class="pill" data-t="300">5 דַּקּוֹת</button><button class="pill" data-t="600">10 דַּקּוֹת</button>`}<span class="clock" id="clk">${o.mode==="minute"?"1:00":""}</span></div>
+    <div class="row"><button class="pill" id="copy">הַעְתִּיקוּ</button><button class="pill fin" id="fin">סִיַּמְתִּי!</button></div></div>`;
+  $("panel").innerHTML=`<div class="ph" style="background:${color}">${icon}<h2 id="ph">${title}</h2><button class="pill x" id="close" aria-label="סגירה">✕</button></div><div class="pb" id="pb">${body}</div>`;
+  $("ov").classList.add("show");$("ov").scrollTop=0;
+  if(o.mode==="minute")startTimer(60);
+  $("txt").focus({preventScroll:true});
+}
+function startTimer(s){
+  clearInterval(tm);const c=$("clk");let left=s;c.classList.remove("end");
+  const f=()=>{c.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0")};f();
+  tm=setInterval(()=>{left--;f();if(left<=0){clearInterval(tm);c.textContent="הַזְּמַן נִגְמַר!";c.classList.add("end");}},1000);
+}
+function words(t){return (t.trim().match(/\S+/g)||[]).length}
+function finish(){
+  clearInterval(tm);
+  let n,lab;
+  if(P.mode==="minute"){n=words($("txt").value);const s=Math.min(5,Math.max(1,Math.ceil(n/5)));lab=`כְּתַבְתֶּם ${n} מִלִּים בְּדַקָּה!`;n=s;}
+  else if(P.mode==="org"){n=[...document.querySelectorAll(".ot")].filter(t=>t.value.trim()).length;lab="מִלֵּאתֶם "+n+" מִתּוֹךְ "+G[P.g].chk.length+" חֲלָקִים";n=Math.max(1,n);}
+  else{n=Math.max(1,document.querySelectorAll(".ck:checked").length);lab="כָּל הַכָּבוֹד עַל הַכְּתִיבָה!";}
+  $("pb").innerHTML=`<div class="done">${lab}</div><div class="stars">${[0,1,2,3,4].map(i=>i<n?IC.star:IC.starE).join("")}</div><div class="done">קִבַּלְתֶּם ${n} כּוֹכָבִים</div><div class="row" style="justify-content:center"><button class="pill fin" id="close2">${onDone?"הַתּוֹר הַבָּא":"סְגִירָה"}</button></div>`;
+  P.stars=n;
+}
+function closePanel(){clearInterval(tm);$("ov").classList.remove("show");const cb=onDone;onDone=null;if(cb)cb(P&&P.stars||0);}
+
+$("roll1").onclick=()=>rollAnim($("die1"),i=>$("die1").innerHTML=face(G[i]),r=>{const ti=Math.floor(Math.random()*5);openPanel({g:r,ti,task:G[r].t[ti],mode:"free"})});
+
+/* pages view */
+$("pg").innerHTML=G.map((g,i)=>`<button class="gcard" data-pg="${i}" style="background:${g.c}">${IC[g.k]}<b>${g.n}</b><span>${g.chk.length} חֲלָקִים · ${g.t.length} מְשִׂימוֹת</span></button>`).join("");
+
+/* board view */
+const SPEC={5:"star",9:"pair",13:"jump",17:"clock",21:"star"};
+const LAST=23;
+let nP=2,pos=[],sc=[],cur=0,busy=false;
+const SQ=[...Array(24)].map((_,i)=>i===0?{t:"start"}:i===LAST?{t:"end"}:SPEC[i]?{t:SPEC[i]}:{t:"g",g:(i-1)%6});
+const SPN={star:"בְּחִירָה חָפְשִׁית",pair:"כּוֹתְבִים בְּזוּג",jump:"קְפִיצָה!",clock:"אֶתְגַּר דַּקָּה",start:"הַתְחָלָה",end:"סִיּוּם"};
+function cellOrder(){const o=[];for(let r=0;r<4;r++){const row=[...Array(6)].map((_,c)=>r*6+c);o.push(...(r%2?row.reverse():row))}return o}
+function drawBoard(){
+  const ord=cellOrder();
+  $("grid").innerHTML=ord.map(i=>{const s=SQ[i];const bg=s.t==="g"?G[s.g].c:s.t==="start"||s.t==="end"?"#fff":"var(--yellow)";
+    const ic=s.t==="g"?IC[G[s.g].k]:s.t==="start"||s.t==="end"?IC.flag:IC[s.t];
+    const nm=s.t==="g"?G[s.g].n:SPN[s.t];
+    const tk=pos.map((p,j)=>p===i?`<i style="background:${PC[j]}"></i>`:"").join("");
+    return `<div class="sq" style="background:${bg}"><span class="n">${i+1}</span>${ic}<span class="t">${nm}</span><div class="toks">${tk}</div></div>`}).join("");
+  $("bpls").innerHTML=pos.map((p,j)=>`<div class="pl ${j===cur?"on":""}"><span class="tok" style="background:${PC[j]}">${j+1}</span>שַׂחְקָן ${j+1} · כּוֹכָבִים: <b>${sc[j]}</b></div>`).join("");
+  $("bpn").innerHTML=[1,2,3,4].map(n=>`<button class="pill" data-bn="${n}" aria-pressed="${n===nP}">${n}</button>`).join("");
+}
+function resetBoard(){pos=Array(nP).fill(0);sc=Array(nP).fill(0);cur=0;busy=false;$("die2").textContent="?";$("bmsg").textContent="תּוֹר שַׂחְקָן 1 — הַטִּילוּ!";drawBoard();}
+function nextTurn(stars){sc[cur]+=stars;if(pos[cur]>=LAST){win();return}cur=(cur+1)%nP;busy=false;$("bmsg").textContent="תּוֹר שַׂחְקָן "+(cur+1);drawBoard();}
+function win(){
+  drawBoard();const m=Math.max(...sc);
+  $("panel").innerHTML=`<div class="ph" style="background:var(--yellow)">${IC.flag}<h2 id="ph">שַׂחְקָן ${cur+1} הִגִּיעַ לַסִּיּוּם!</h2></div><div class="pb"><div class="stars">${IC.star}${IC.star}${IC.star}</div><div class="done">${sc.map((s,j)=>`שַׂחְקָן ${j+1}: ${s} כּוֹכָבִים`).join(" · ")}</div><div class="done">הֲכִי הַרְבֵּה כּוֹכָבִים: ${sc.map((s,j)=>s===m?"שַׂחְקָן "+(j+1):"").filter(Boolean).join(", ")}</div><div class="row" style="justify-content:center"><button class="pill fin" id="again">מִשְׂחָק חָדָשׁ</button></div></div>`;
+  $("ov").classList.add("show");
+}
+function land(){
+  const s=SQ[pos[cur]];onDone=nextTurn;
+  if(s.t==="end"){const g=Math.floor(Math.random()*6),ti=Math.floor(Math.random()*5);openPanel({g,ti,task:"מְשִׂימַת הַסִּיּוּם! "+G[g].t[ti],mode:"free"});return}
+  if(s.t==="g"){const ti=Math.floor(Math.random()*5);openPanel({g:s.g,ti,task:G[s.g].t[ti],mode:"free"});return}
+  if(s.t==="jump"){pos[cur]=Math.min(LAST,pos[cur]+2);drawBoard();$("bmsg").textContent="קְפִיצָה! מִתְקַדְּמִים 2 מִשְׁבָּצוֹת";setTimeout(land,900);return}
+  if(s.t==="clock"){openPanel({g:-1,icon:IC.clock,title:"אֶתְגַּר דַּקָּה",fixed:1,task:"כִּתְבוּ בְּדַקָּה אַחַת כַּמָּה שֶׁיּוֹתֵר מִלִּים עַל: "+pick(MIN),mode:"minute"});return}
+  if(s.t==="pair"){const ti=Math.floor(Math.random()*4);openPanel({g:1,ti,title:"כּוֹתְבִים בְּזוּג",icon:IC.pair,task:"כָּל אֶחָד כּוֹתֵב מִשְׁפָּט אֶחָד בְּתוֹר, עַד שֶׁהַסִּפּוּר נִגְמָר. "+G[1].t[ti],mode:"free"});return}
+  if(s.t==="star"){
+    $("panel").innerHTML=`<div class="ph" style="background:var(--yellow)">${IC.star}<h2 id="ph">בְּחִירָה חָפְשִׁית</h2></div><div class="pb"><div class="task">בַּחֲרוּ אֵיזֶה סוּג כְּתִיבָה בָּא לָכֶם:</div><div class="pg">${G.map((g,i)=>`<button class="gcard" data-free="${i}" style="background:${g.c}">${IC[g.k]}<b>${g.n}</b></button>`).join("")}</div></div>`;
+    $("ov").classList.add("show");
+  }
+}
+$("roll2").onclick=()=>{if(busy||pos[cur]>=LAST)return;busy=true;
+  rollAnim($("die2"),i=>$("die2").textContent=i+1,r=>{const step=r+1;pos[cur]=Math.min(LAST,pos[cur]+step);$("bmsg").textContent="שַׂחְקָן "+(cur+1)+" מִתְקַדֵּם "+step;drawBoard();setTimeout(land,700)})};
+
+/* events */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tab)tab(b.dataset.tab);
+  else if(b.dataset.pg!==undefined){onDone=null;const g=+b.dataset.pg;openPanel({g,ti:0,task:G[g].t[0],mode:"org"})}
+  else if(b.dataset.free!==undefined){const g=+b.dataset.free,ti=Math.floor(Math.random()*5);openPanel({g,ti,task:G[g].t[ti],mode:"free"})}
+  else if(b.dataset.bn){nP=+b.dataset.bn;resetBoard()}
+  else if(b.id==="breset")resetBoard();
+  else if(b.dataset.w){const t=$("txt");const s=t.selectionStart??t.value.length;const ins=(s&&!/\s$/.test(t.value.slice(0,s))?" ":"")+b.dataset.w+" ";t.value=t.value.slice(0,s)+ins+t.value.slice(s);t.focus();t.selectionStart=t.selectionEnd=s+ins.length;$("wc").textContent=words(t.value)}
+  else if(b.dataset.t)startTimer(+b.dataset.t);
+  else if(b.id==="other"){const g=G[P.g];let ti=(P.ti+1)%g.t.length;P.ti=ti;openPanel(Object.assign({},P,{task:g.t[ti]}))}
+  else if(b.id==="rnd"){$("rw").innerHTML=sh(RW).slice(0,3).map(w=>`<b>${w}</b>`).join("")}
+  else if(b.id==="copy"){const parts=[$("task").textContent,...[...document.querySelectorAll(".ot")].map(t=>t.value),$("txt").value].filter(Boolean).join("\n\n");try{navigator.clipboard.writeText(parts).then(()=>{b.textContent="הוּעְתַּק!"},()=>{b.textContent="לֹא הִצְלִיחַ"})}catch(_){b.textContent="לֹא הִצְלִיחַ"}}
+  else if(b.id==="fin")finish();
+  else if(b.id==="close"||b.id==="close2")closePanel();
+  else if(b.id==="again"){$("ov").classList.remove("show");resetBoard()}
+});
+document.addEventListener("input",e=>{if(e.target.id==="txt"&&$("wc"))$("wc").textContent=words(e.target.value)});
+resetBoard();
+}
+</script>
+<a href="../../" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin+'/')===0&&r.indexOf('/games/')<0){location.href=r;return false}" aria-label="חזרה לעולם המשחקים" style="position:fixed;bottom:16px;left:16px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#ffc93c;color:#1b2a5e;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 4px 0 #d89c12,0 6px 14px #0003">🏠</a>
+</body>
+</html>

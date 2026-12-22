@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מסלול המילים</title>
+<meta name="claude:search" content="Hebrew grammar board game for third grade, for two players on one screen. Players roll a die, move along a crayon-drawn path and answer vowelled questions on nouns, adjectives, verbs, and singular and plural, with movement challenges. It ends with a summary of what to practise. Also: משחק לשון, חלקי דיבור, שם עצם, שם תואר, פועל, יחיד ורבים.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;800&family=Playpen+Sans+Hebrew:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#17234a);--ink:light-dark(#1d2b5f,#fdf8e8);--card:light-dark(#fff,#223163);--path:light-dark(#e9e3d2,#34457d);--n:#7fcdf4;--a:#ff9fc4;--v:#b9e052;--p:#ffd84a;--m:#fff;--navy:#1d2b5f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans Hebrew",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playpen Sans Hebrew","Noto Sans Hebrew",Arial,sans-serif;font-weight:800;margin:0;line-height:1.2}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:46px;border:3px solid var(--navy);border-radius:18px 22px 17px 24px;background:#fff;color:var(--navy);font-weight:600;padding:6px 18px}
+button:focus-visible,input:focus-visible{outline:4px solid #f0568f;outline-offset:2px}
+.go{background:var(--p)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{max-width:920px;margin:auto;padding:14px 16px 32px;display:grid;gap:12px 28px;grid-template-columns:minmax(0,1fr)}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:clamp(30px,6vw,46px)}
+#board{width:100%;max-width:520px;margin:auto;display:block}
+#board text{font:800 19px "Noto Sans Hebrew",Arial,sans-serif;fill:var(--navy);text-anchor:middle}
+.pawn{transition:transform .28s ease-in-out}
+#players{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl{display:flex;align-items:center;gap:8px;padding:6px 10px;border:3px dashed transparent;border-radius:20px;opacity:.6}
+.pl.on{border-color:var(--ink);opacity:1}
+.pl svg{width:46px;height:46px;flex:none}.pl b{display:block;line-height:1.3;overflow-wrap:anywhere}
+.turn{display:flex;align-items:center;justify-content:center;gap:16px}
+#die{width:76px;height:76px;padding:0;border-width:4px;background:#fff;flex:none}
+#die svg{width:100%;height:100%;display:block}#die.r{animation:sp .5s}
+@keyframes sp{to{transform:rotate(360deg)}}
+#die:disabled{opacity:.6;cursor:default}
+#say{font-weight:600;font-size:18px;margin:0}
+.keys{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.keys li{border-radius:16px 20px 15px 22px;padding:8px 14px;color:var(--navy);line-height:1.5}
+@media(max-width:679px){#board{order:1}.keys{order:2}}
+@media(min-width:680px){main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}header{grid-column:1/-1}#board{grid-row:2/6;grid-column:1}#players,.turn,.keys{grid-column:2}}
+</style>
+<main>
+<header><h1>מסלול המילים</h1><button id="set">הגדרות</button></header>
+<div id="players"></div>
+<svg id="board" viewBox="0 0 400 600" role="img" aria-label="לוח המשחק"></svg>
+<div class="turn"><button id="die" aria-label="הטלת קובייה"></button><p id="say" aria-live="polite"></p></div>
+<ul class="keys" id="keys"></ul>
+</main>
+<style>
+.veil{position:fixed;inset:0;background:#0d163ab0;display:grid;place-items:center;padding:14px;overflow:auto;z-index:5}
+.card{background:var(--card);color:var(--ink);width:min(560px,100%);border-radius:28px 34px 26px 36px;border:4px solid var(--navy);overflow:hidden}
+.card>h2{color:var(--navy);padding:12px 22px;font-size:24px;outline:none}
+.in{padding:16px 22px 22px;display:grid;gap:14px}.in p{margin:0}
+.ask{font-size:20px;font-weight:600}.big{font-size:30px;font-weight:800;text-align:center;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.opts button{font-size:25px;font-weight:600;padding:8px 18px;flex:1 1 130px;line-height:1.6}
+.opts.sen button{flex:0 1 auto;padding:8px 13px}
+.opts .no{opacity:.4;text-decoration:line-through}.opts .ok{background:var(--v);opacity:1}
+.opts button:disabled{cursor:default}
+.fb{border-radius:16px;padding:10px 14px;color:var(--navy);background:#fff3c4}.fb.y{background:#e2f5b0}
+.bar{display:grid;grid-template-columns:100px 1fr max-content;gap:10px;align-items:center}
+.bar i{height:20px;border-radius:10px;background:var(--path);overflow:hidden;display:block}.bar i b{display:block;height:100%}
+.pick{display:flex;gap:6px;flex-wrap:wrap}.pick button{padding:2px;width:54px;height:54px;background:#fff}.pick [aria-pressed=true]{background:var(--p)}
+.pick svg{width:100%;height:100%}
+input[type=text]{width:100%;min-height:46px;border:3px solid var(--ink);border-radius:14px;background:transparent;padding:4px 12px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:800;padding:0}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:24px;height:24px;accent-color:#f0568f}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 16px}
+</style>
+<div class="veil" id="veil" hidden><section class="card" role="dialog" aria-modal="true" aria-labelledby="ct"><h2 id="ct" tabindex="-1"></h2><div class="in" id="cb"></div></section></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=n=>Math.floor(Math.random()*n),mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const CAT={
+ n:{t:'שֵׁם עֶצֶם',s:'עֶצֶם',c:'--n',h:'שֵׁם שֶׁל אָדָם, בַּעַל חַיִּים, חֵפֶץ אוֹ מָקוֹם. לְמָשָׁל: יַלְדָּה, כֶּלֶב, כַּדּוּר.'},
+ a:{t:'שֵׁם תֹּאַר',s:'תֹּאַר',c:'--a',h:'מְתָאֵר אֶת שֵׁם הָעֶצֶם: אֵיךְ הוּא? לְמָשָׁל: גָּדוֹל, יָפָה, רַךְ.'},
+ v:{t:'פֹּעַל',s:'פֹּעַל',c:'--v',h:'מְסַפֵּר מָה עוֹשִׂים. לְמָשָׁל: קָפַץ, כָּתְבָה, נֵלֵךְ.'},
+ p:{t:'יָחִיד וְרַבִּים',s:'רַבִּים',c:'--p',h:'יָחִיד: אֶחָד אוֹ אַחַת. רַבִּים: יוֹתֵר מֵאֶחָד. לְמָשָׁל: סֵפֶר, סְפָרִים.'},
+ m:{t:'מְשִׂימַת תְּנוּעָה',s:'זָזִים',c:'--m'}};
+// Word banks: add words here
+const W={
+ n:'כַּדּוּר תַּלְמִידָה שֻׁלְחָן עֵץ יַלְדָּה חָתוּל מַחְבֶּרֶת בַּיִת אוֹפַנַּיִם פֶּרַח כִּסֵּא עוּגָה סֵפֶר דֶּלֶת צִפּוֹר'.split(' '),
+ a:'גָּדוֹל יָפָה מָתוֹק אָדֹם קְטַנָּה מָהִיר עָצוּב חָדָשׁ רַךְ גָּבוֹהַּ עָגֹל אַמִּיץ טְעִימָה חָזָק נָקִי'.split(' '),
+ v:'קָפַץ רָקְדָה אָכַל כָּתְבָה צָחֲקוּ הָלַךְ מְצַיֶּרֶת נִרְדַּם שִׂחֲקוּ טִפֵּס זָרַק מַקְשִׁיב חִפְּשָׂה נָסַע שָׁתִינוּ'.split(' ')};
+// Sentences: [sentence, index of the right word]
+const SEN={
+ n:[['הַכַּדּוּר הִתְגַּלְגֵּל מַהֵר',0],['אָכַלְתִּי תַּפּוּחַ מָתוֹק',1],['הָאַרְנָב קָפַץ גָּבוֹהַּ',0],['קָנִינוּ מַחְבֶּרֶת חֲדָשָׁה',1],['הַתִּינוֹק כְּבָר נִרְדַּם',0],['רָאִיתִי פַּרְפַּר צִבְעוֹנִי',1],['הָעוּגָה הָיְתָה טְעִימָה',0]],
+ a:[['הַיֶּלֶד לָבַשׁ חֻלְצָה כְּחֻלָּה',3],['כֶּלֶב גָּדוֹל נָבַח בֶּחָצֵר',1],['אִמָּא הֵכִינָה מָרָק חַם',3],['הָאַרְיֵה הֶחָזָק שָׁאַג',1],['הַיַּלְדָּה קָרְאָה סֵפֶר מַצְחִיק',3],['צִפּוֹר קְטַנָּה עָמְדָה עַל הָעֵץ',1],['קִבַּלְתִּי מַתָּנָה יָפָה',2],['הַשְּׂמִיכָה הָרַכָּה נָפְלָה',1]],
+ v:[['הַיְלָדִים שִׂחֲקוּ בֶּחָצֵר',1],['דָּנָה כָּתְבָה מִכְתָּב אָרֹךְ',1],['אֶתְמוֹל נָסַעְנוּ לַיָּם',1],['הַקּוֹף הַשּׁוֹבָב טִפֵּס עַל הָעֵץ',2],['סָבָא מְסַפֵּר סִפּוּר מַצְחִיק',1],['בַּבֹּקֶר צִחְצַחְתִּי שִׁנַּיִם',1],['הַצָּב הָאִטִּי נִצֵּחַ בַּתַּחֲרוּת',2],['מָחָר נֵלֵךְ לַסִּפְרִיָּה',1]]};
+// [singular, plural, wrong plural]
+const PAIR=[['שֻׁלְחָן','שֻׁלְחָנוֹת','שֻׁלְחָנִים'],['חַלּוֹן','חַלּוֹנוֹת','חַלּוֹנִים'],['בֵּיצָה','בֵּיצִים','בֵּיצוֹת'],['דְּבוֹרָה','דְּבוֹרִים','דְּבוֹרוֹת'],['עִיר','עָרִים','עִירוֹת'],['כִּסֵּא','כִּסְאוֹת','כִּסְאִים'],['רְחוֹב','רְחוֹבוֹת','רְחוֹבִים'],['לַיְלָה','לֵילוֹת','לֵילִים'],['סֵפֶר','סְפָרִים','סְפָרוֹת'],['מַחְבֶּרֶת','מַחְבָּרוֹת','מַחְבָּרִים'],['נְמָלָה','נְמָלִים','נְמָלוֹת'],['אֶבֶן','אֲבָנִים','אֲבָנוֹת'],['מַפְתֵּחַ','מַפְתְּחוֹת','מַפְתְּחִים']];
+// [sentence, right, wrong, wrong, explanation]
+const FIT=[['הַפְּרָחִים ___','יָפִים','יָפֶה','יָפוֹת','פְּרָחִים הֵם רַבִּים, לָכֵן: יָפִים.'],['הַיְלָדוֹת ___ בֶּחָצֵר','רוֹקְדוֹת','רוֹקֶדֶת','רוֹקְדִים','יְלָדוֹת הֵן רַבּוֹת, לָכֵן: רוֹקְדוֹת.'],['הַכֶּלֶב ___ מַהֵר','רָץ','רָצִים','רָצוֹת','כֶּלֶב אֶחָד, לָכֵן: רָץ.'],['הָעוּגוֹת ___','טְעִימוֹת','טְעִימָה','טְעִימִים','עוּגוֹת הֵן רַבּוֹת, לָכֵן: טְעִימוֹת.'],['הַתַּלְמִיד ___ סֵפֶר','קוֹרֵא','קוֹרְאִים','קוֹרְאוֹת','תַּלְמִיד אֶחָד, לָכֵן: קוֹרֵא.'],['הַשֻּׁלְחָנוֹת ___','גְּדוֹלִים','גְּדוֹלוֹת','גָּדוֹל','שֻׁלְחָן אֶחָד הוּא גָּדוֹל, לָכֵן שֻׁלְחָנוֹת הֵם גְּדוֹלִים.'],['הַיַּלְדָּה ___ תְּמוּנָה','מְצַיֶּרֶת','מְצַיְּרִים','מְצַיְּרוֹת','יַלְדָּה אַחַת, לָכֵן: מְצַיֶּרֶת.']];
+const MOVE=[['n','מִצְאוּ בַּחֶדֶר שְׁלוֹשָׁה חֲפָצִים. גְּעוּ בָּהֶם וְאִמְרוּ אֶת הַשֵּׁם שֶׁלָּהֶם.'],['n','הַצִּיגוּ בַּעַל חַיִּים בְּלִי מִלִּים. הַשַּׂחְקָן הַשֵּׁנִי מְנַחֵשׁ אֶת שֵׁם הָעֶצֶם.'],['a','מִצְאוּ בַּחֶדֶר מַשֶּׁהוּ עָגֹל וּמַשֶּׁהוּ רַךְ.'],['a','בַּחֲרוּ חֵפֶץ בְּסוֹד. תָּאֲרוּ אוֹתוֹ בִּשְׁלוֹשָׁה שְׁמוֹת תֹּאַר. הַשַּׂחְקָן הַשֵּׁנִי מְנַחֵשׁ.'],['v','בַּחֲרוּ פֹּעַל בְּסוֹד וְהַצִּיגוּ אוֹתוֹ בְּלִי מִלִּים. הַשַּׂחְקָן הַשֵּׁנִי מְנַחֵשׁ.'],['v','עֲשׂוּ שָׁלוֹשׁ פְּעֻלּוֹת בְּרֶצֶף. אַחַר כָּךְ סַפְּרוּ בִּפְעָלִים מָה עֲשִׂיתֶם.'],['p','אִמְרוּ שֵׁם שֶׁל חֵפֶץ בְּיָחִיד וְקִפְצוּ פַּעַם אַחַת. אִמְרוּ אוֹתוֹ בְּרַבִּים וְקִפְצוּ שָׁלוֹשׁ פְּעָמִים.'],['p','הַשַּׂחְקָן הַשֵּׁנִי אוֹמֵר מִלָּה. בְּיָחִיד: עִמְדוּ עַל רֶגֶל אַחַת. בְּרַבִּים: עִמְדוּ עַל שְׁתַּיִם. שַׂחֲקוּ חָמֵשׁ פְּעָמִים.']];
+
+const face=(y=54)=>`<g fill="#1d2b5f"><circle cx="38" cy="${y}" r="4.5"/><circle cx="62" cy="${y}" r="4.5"/><circle cx="39.500" cy="${y-1.5}" r="1.500" fill="#fff"/><circle cx="63.500" cy="${y-1.5}" r="1.500" fill="#fff"/></g><path d="M41 ${y+15}q9 9 18 0" fill="none"/><g fill="#ff7fa8" stroke="none" opacity=".6"><circle cx="28" cy="${y+11}" r="5"/><circle cx="72" cy="${y+11}" r="5"/></g>`;
+const o='stroke="#1d2b5f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const CH=[
+ `<g ${o}><path d="M20 50 18 14 40 28h20l22-14-2 36q4 38-30 38T20 50z" fill="#ffab5c"/><path d="M50 29v9M41 31v6M59 31v6M10 58l12 3M9 70l13-2M90 58l-12 3M91 70l-13-2" fill="none" stroke-width="3"/>${face()}</g>`,
+ `<g ${o}><path d="M33 42C20 6 34 0 42 36M58 36C66 0 80 6 67 42" fill="#fff"/><ellipse cx="50" cy="62" rx="33" ry="29" fill="#fff"/>${face(58)}<path d="M46 77v8h8v-8" fill="#fff" stroke-width="3"/></g>`,
+ `<g ${o}><circle cx="23" cy="28" r="13" fill="#b67a4b"/><circle cx="77" cy="28" r="13" fill="#b67a4b"/><circle cx="50" cy="55" r="35" fill="#c98f5e"/><ellipse cx="50" cy="67" rx="16" ry="13" fill="#f6dfc0" stroke-width="3"/>${face(50)}</g>`,
+ `<g ${o}><circle cx="30" cy="28" r="15" fill="#8fd16a"/><circle cx="70" cy="28" r="15" fill="#8fd16a"/><ellipse cx="50" cy="60" rx="39" ry="29" fill="#8fd16a"/><circle cx="30" cy="28" r="5" fill="#1d2b5f"/><circle cx="70" cy="28" r="5" fill="#1d2b5f"/><path d="M30 62q20 18 40 0" fill="none"/></g>`];
+const CN=['חתול','ארנב','דוב','צפרדע'],pic=i=>`<svg viewBox="0 0 100 100" aria-hidden="true">${CH[i]}</svg>`;
+
+const END=23,KEY='maslul-1';
+const fresh=(k={})=>({p:[{name:'שַׂחְקָן 1',ch:0},{name:'עָדִי',ch:1}].map((d,i)=>({...d,...(k.p?{name:k.p[i].name,ch:k.p[i].ch}:{}),pos:0,stars:0})),on:k.on||['n','a','v','p'],turn:0,phase:'roll',die:1,q:null,stats:{n:[0,0],a:[0,0],v:[0,0],p:[0,0]},miss:[],used:[]});
+let S,shown=[0,0],busy=false,T=0;
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const cat=i=>i<1||i>=END?'':i%5==4?'m':S.on[(i-Math.floor(i/5))%S.on.length];
+const xy=i=>{const r=Math.floor(i/4),c=i%4;return[r%2?50+100*c:350-100*c,52+98*r+[0,7,-5,3][c]]};
+
+const scrib=(x,y,col,i)=>{let d='';for(let k=0;k<=9;k++){const t=-34+k*7.6,w=Math.sqrt(Math.max(0,1480-t*t)),j=((i*7+k*5)%7)-3;d+=`${k?'L':'M'}${x+(k%2?1:-1)*(w+j)} ${y+t+(k%2?3:-3)}`}
+ return `<circle cx="${x}" cy="${y}" r="36" fill="${col}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="${x}" cy="${y}" rx="${39+i%3}" ry="${40-i%2}" fill="none" stroke="#1d2b5f" stroke-width="2.500" transform="rotate(${i*37} ${x} ${y})"/>`};
+function board(){
+ const pts=[...Array(END+1).keys()].map(xy);
+ let h=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--path)" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>`;
+ pts.forEach(([x,y],i)=>{const c=cat(i);h+=scrib(x,y,c?`var(${CAT[c].c})`:'#ff8a5c',i)+`<text x="${x}" y="${y+7}">${c?CAT[c].s:i?'סִיּוּם':'הַתְחָלָה'}</text>`});
+ h+=S.p.map((p,i)=>`<g class="pawn" id="pw${i}"><ellipse cx="0" cy="24" rx="20" ry="5" fill="#0003"/><g transform="translate(-27 -30) scale(.54)">${CH[p.ch]}</g></g>`).join('');
+ $('board').innerHTML=h;place()}
+function place(){S.p.forEach((_,i)=>{const[x,y]=xy(shown[i]),same=shown[0]==shown[1];$('pw'+i).style.transform=`translate(${x+(same?(i?-22:22):0)}px,${y-24}px)`})}
+const PIP={1:[[50,50]],2:[[30,30],[70,70]],3:[[28,28],[50,50],[72,72]],4:[[30,30],[70,30],[30,70],[70,70]]};
+function ui(){
+ $('players').innerHTML=S.p.map((p,i)=>`<div class="pl${S.turn==i?' on':''}">${pic(p.ch)}<div><b>${esc(p.name)}</b>${p.stars} כּוֹכָבִים</div></div>`).join('');
+ $('die').innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${PIP[S.die].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#f0568f"/>`).join('')}</svg>`;
+ $('die').disabled=busy||S.phase!='roll';
+ $('say').textContent=S.phase=='roll'&&!busy?`הַתּוֹר שֶׁל ${S.p[S.turn].name}. לַחֲצוּ עַל הַקֻּבִּיָּה.`:`יָצָא ${S.die}`;
+ $('keys').innerHTML=S.on.map(c=>`<li style="background:var(${CAT[c].c})"><b>${CAT[c].t}</b><br>${CAT[c].h}</li>`).join('')}
+function open(t,col,h){$('ct').textContent=t;$('ct').style.background=col;$('cb').innerHTML=h;const was=$('veil').hidden;$('veil').hidden=false;document.querySelector('main').inert=true;if(was){$('veil').scrollTop=0;$('ct').focus()}}
+function shut(){$('veil').hidden=true;document.querySelector('main').inert=false}
+
+const fresh1=(list,key)=>{let l=list.filter(x=>!S.used.includes(key(x)));if(!l.length){const all=list.map(key);S.used=S.used.filter(u=>!all.includes(u));l=list}const x=l[rnd(l.length)];S.used.push(key(x));return x};
+function make(c){
+ if(c=='m'){const m=fresh1(MOVE.filter(x=>S.on.includes(x[0])),x=>x[1]);return{c,big:m[1]}}
+ if(c=='p'){const k=rnd(4);
+  if(k==0){const f=fresh1(FIT,x=>x[0]);return{c,ask:'אֵיזוֹ מִלָּה מַתְאִימָה לַמִּשְׁפָּט?',big:f[0].replace('___','_____'),o:mix(f.slice(1,4)),r:f[1],why:f[4],w:f[0].replace('___',f[1])}}
+  const f=fresh1(PAIR,x=>x[0]),why=`בְּיָחִיד: ${f[0]}. בְּרַבִּים: ${f[1]}.`;
+  if(k<3)return{c,ask:'אֵיךְ אוֹמְרִים בְּרַבִּים?',big:f[0],o:mix([f[1],f[2]]),r:f[1],why,w:f[0]+' / '+f[1]};
+  const two=mix(PAIR.filter(x=>x!=f)).slice(0,2),pl=rnd(2);
+  return{c,ask:pl?'אֵיזוֹ מִלָּה הִיא בְּרַבִּים?':'אֵיזוֹ מִלָּה הִיא בְּיָחִיד?',o:mix([f[pl],...two.map(x=>x[1-pl])]),r:f[pl],why,w:f[0]+' / '+f[1]}}
+ if(rnd(5)<3){const s=fresh1(SEN[c],x=>x[0]),o=s[0].split(' ');return{c,sen:1,ask:`לַחֲצוּ עַל ${{n:'שֵׁם הָעֶצֶם',a:'שֵׁם הַתֹּאַר',v:'הַפֹּעַל'}[c]} בַּמִּשְׁפָּט:`,o,r:o[s[1]],w:o[s[1]]}}
+ const w=fresh1(W[c],x=>x);return{c,ask:`אֵיזוֹ מִלָּה הִיא ${CAT[c].t}?`,o:mix([w,...['n','a','v'].filter(x=>x!=c).map(x=>W[x][rnd(W[x].length)])]),r:w,w}}
+
+function ask(){const q=S.q,C=CAT[q.c];q.bad=q.bad||[];
+ const name=esc(S.p[S.turn].name);
+ if(q.c=='m')return open(C.t,'#ff8a5c',`<p class="ask">${name}</p><p class="ask">${q.big}</p><button class="go" data-do="moved">עָשִׂינוּ! מַגִּיעַ כּוֹכָב</button><button data-do="next">מְדַלְּגִים</button>`);
+ let fb='';
+ if(q.done)fb=`<p class="fb${q.ok?' y':''}" role="status"><b>${q.ok?'נָכוֹן! כּוֹכָב אֶחָד.':`הַתְּשׁוּבָה: ${q.r}`}</b><br>${q.why||`${C.t}: ${C.h}`}</p><button class="go" data-do="next">מַמְשִׁיכִים</button>`;
+ else if(q.bad.length)fb=`<p class="fb" role="status"><b>כִּמְעַט. נַסּוּ שׁוּב.</b><br>${C.h}</p>`;
+ open(C.t,`var(${C.c})`,`<p class="ask">${name}, ${q.ask}</p>${q.big?`<p class="big">${q.big}</p>`:''}<div class="opts${q.sen?' sen':''}">${q.o.map((w,i)=>`<button data-o="${i}" class="${q.bad.includes(i)?'no':q.done&&w==q.r?'ok':''}" ${q.done||q.bad.includes(i)?'disabled':''}>${w}</button>`).join('')}</div>${fb}`);
+ if(q.done)$('cb').querySelector('.go').focus()}
+function answer(i){const q=S.q;if(q.done)return;const ok=q.o[i]==q.r,first=!q.bad.length;
+ if(first&&S.turn==0){const s=S.stats[q.c];s[1]++;ok?s[0]++:S.miss.push([q.c,q.w])}
+ if(ok){q.done=q.ok=true;S.p[S.turn].stars++}else{q.bad.push(i);if(q.bad.length>=Math.min(2,q.o.length-1))q.done=true}
+ keep();ui();ask()}
+function next(){shut();S.q=null;S.turn=1-S.turn;S.phase='roll';keep();ui();$('die').focus()}
+function roll(){if(busy||S.phase!='roll')return;busy=true;const id=++T,i=S.turn,p=S.p[i];S.die=1+rnd(4);
+ p.pos=Math.min(END,p.pos+S.die);S.phase=p.pos==END?'end':'ask';if(S.phase=='ask')S.q=make(cat(p.pos));keep();
+ $('die').classList.remove('r');void $('die').offsetWidth;$('die').classList.add('r');ui();
+ const step=()=>{if(id!=T)return;if(shown[i]<p.pos){shown[i]++;place();setTimeout(step,330)}else{busy=false;ui();S.phase=='end'?end():ask()}};setTimeout(step,560)}
+function end(){const [a,b]=S.p,rows=S.on.filter(c=>S.stats[c][1]);
+ open('הגעתם לסוף המסלול!','var(--p)',`<div class="two">${S.p.map(p=>`<div class="pl on">${pic(p.ch)}<div><b>${esc(p.name)}</b>${p.stars} כּוֹכָבִים</div></div>`).join('')}</div><p class="ask">בְּיַחַד אֲסַפְתֶּם ${a.stars+b.stars} כּוֹכָבִים.</p>
+ ${rows.length?`<div><b>למורה: תשובות נכונות של ${esc(a.name)} בניסיון ראשון</b></div>${rows.map(c=>{const[x,n]=S.stats[c];return`<div class="bar"><span>${CAT[c].t}</span><i><b style="width:${100*x/n}%;background:var(${CAT[c].c})"></b></i><span>${x} מתוך ${n}</span></div>`}).join('')}`:''}
+ ${S.miss.length?`<p><b>כדאי לחזור על:</b> ${S.miss.map(m=>m[1]).join(' · ')}</p>`:''}<button class="go" data-do="new">מִשְׂחָק חָדָשׁ</button>`)}
+let D;
+function settings(){D=D||{p:S.p.map(p=>({name:p.name,ch:p.ch})),on:[...S.on]};
+ open('הגדרות','var(--n)',D.p.map((p,i)=>`<fieldset><legend>שחקן ${i+1}</legend><input type="text" id="nm${i}" maxlength="14" aria-label="שם שחקן ${i+1}" value="${esc(p.name)}"><div class="pick">${CH.map((_,k)=>`<button data-ch="${i}${k}" aria-label="${CN[k]}" aria-pressed="${p.ch==k}">${pic(k)}</button>`).join('')}</div></fieldset>`).join('')+
+ `<fieldset><legend>מה מתרגלים?</legend><div class="two">${['n','a','v','p'].map(c=>`<label class="chk"><input type="checkbox" id="on-${c}" ${D.on.includes(c)?'checked':''}>${CAT[c].t}</label>`).join('')}</div></fieldset><button class="go" data-do="save">שמירה והמשך</button><button data-do="savenew">שמירה ומשחק חדש</button>`)}
+function pull(){D.p.forEach((p,i)=>p.name=$('nm'+i).value.trim()||'שחקן '+(i+1));D.on=['n','a','v','p'].filter(c=>$('on-'+c).checked)}
+function restart(k){T++;busy=false;S=fresh(k);shown=[0,0];shut();keep();board();ui()}
+$('die').onclick=roll;$('set').onclick=()=>{if(!busy){D=null;settings()}};
+$('cb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o)answer(+d.o);
+ else if(d.ch){pull();D.p[+d.ch[0]].ch=+d.ch[1];settings();document.querySelector(`[data-ch="${d.ch}"]`).focus()}
+ else if(d.do=='moved'){S.p[S.turn].stars++;next()}
+ else if(d.do=='next')next();
+ else if(d.do=='new')restart(S);
+ else if(d.do){pull();if(!D.on.length)D.on=['n','a','v','p'];if(d.do=='savenew')restart(D);else{D.p.forEach((p,i)=>Object.assign(S.p[i],p));S.on=D.on;shut();keep();board();ui()}}};
+function start(d){let s=d&&d.p?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+ S=s&&s.p&&s.stats?s:fresh();shown=S.p.map(p=>p.pos);board();ui();if(S.phase=='ask'&&S.q)ask();else if(S.phase=='end')end()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script><a href="../../" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin+'/')===0&&r.indexOf('/games/')<0){location.href=r;return false}" aria-label="חזרה לעולם המשחקים" style="position:fixed;bottom:16px;left:16px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#ffc93c;color:#1b2a5e;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 4px 0 #d89c12,0 6px 14px #0003">🏠</a>
+</body></html>

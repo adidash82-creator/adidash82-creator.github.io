@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ציידי המילים</title>
+<meta name="claude:search" content="משחק קלפים בעברית להבנת הנקרא ולשון לכיתות א עד ו. בוחרים כיתה וטקסט, הופכים קלף משימה ומסמנים את התשובה בצבע על הטקסט עצמו: אות, מילה, ביטוי זמן, שם תואר, שם עצם, פועל, דמויות, מקום וזמן. יש בדיקה, רמזים, ניקוד לעד ארבעה שחקנים, סימון חופשי ועורך טקסטים למורה. Hebrew reading comprehension and grammar card game with text highlighting.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700&family=Playpen+Sans+Hebrew:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#14204a);--ink:light-dark(#1b2a63,#f3f5ff);--paper:light-dark(#fff,#1f2d63);--line:light-dark(#cfe6fb,#2f4080);--soft:light-dark(#eaf5ff,#2a3a78);--btn:light-dark(#1b2a63,#ffd84d);--btnt:light-dark(#fff,#1b2a63);--bad:light-dark(#c81e4a,#ff8fa8);--hand:"Playpen Sans Hebrew","Varela Round",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Hebrew",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding:16px max(3vw,16px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:14px;padding:8px 16px;background:var(--soft);font-weight:600}
+button.go{background:var(--btn);color:var(--btnt);font-family:var(--hand);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ff5c93;outline-offset:2px}
+input,select,textarea{border:2px solid var(--ink);border-radius:12px;background:var(--paper);padding:8px 12px;min-height:44px;max-width:100%;font-size:16px}
+h1,h2,h3{font-family:var(--hand);line-height:1.1;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+[aria-pressed=true]{background:var(--btn);color:var(--btnt)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800;display:flex;align-items:center;gap:10px}
+header svg.pal{width:clamp(52px,8vw,84px);flex:none}
+.grades{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.grades button{position:relative;width:64px;height:64px;padding:0;background:none;color:#1b2a63;font:800 27px var(--hand);border-radius:50%}
+.grades svg{position:absolute;inset:0;width:100%;height:100%}
+.grades span{position:relative}
+@media(max-width:480px){.grades{gap:5px}.grades button{width:50px;height:50px;font-size:22px}}
+.grades [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:1px}
+.bar{margin-top:14px;justify-content:space-between}
+.bar select{max-width:min(340px,100%)}
+.players{margin-top:12px}
+.pl{display:flex;align-items:center;gap:6px;background:var(--paper);border-radius:14px;padding:4px 10px;border:3px solid transparent}
+.pl.now{border-color:#ff5c93}
+.pl input{border:0;width:92px;padding:4px;background:none;font-weight:600}
+.pl b{font:800 20px var(--hand)}
+</style>
+<div class="wrap">
+<header>
+ <h1><svg class="pal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="43" cy="42" r="33" fill="#9fdcff" stroke="#1b2a63" stroke-width="7"/><path d="M22 34q6-14 20-15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M67 66l22 23" stroke="#1b2a63" stroke-width="15" stroke-linecap="round"/><path d="M70 69l17 18" stroke="#ff5c93" stroke-width="7" stroke-linecap="round"/><circle cx="33" cy="41" r="4.5" fill="#1b2a63"/><circle cx="54" cy="41" r="4.5" fill="#1b2a63"/><path d="M33 53q10 10 21 0" fill="none" stroke="#1b2a63" stroke-width="4.5" stroke-linecap="round"/></svg>ציידי המילים</h1>
+ <button id="toEdit">עריכה למורה</button>
+ <div class="grades" id="grades" role="group" aria-label="בחירת כיתה"></div>
+</header>
+
+<section id="game">
+ <div class="row bar">
+  <label class="row">הטקסט: <select id="pick"></select></label>
+  <div class="row" role="group" aria-label="מצב משחק"><button id="mCards">קלפי משימה</button><button id="mFree">סימון חופשי</button></div>
+ </div>
+ <div class="row players" id="players"></div>
+
+<style>
+.board{display:grid;gap:16px;margin-top:14px}
+.task{background:var(--c,#9fdcff);color:#1b2a63;border-radius:22px;padding:16px 18px;box-shadow:0 5px 0 #1b2a6333}
+.task.flip{animation:flip .35s ease-out}
+@keyframes flip{from{transform:rotateY(80deg)}}
+.task h2{font-size:clamp(22px,3vw,29px);font-weight:800}
+.task p{margin:4px 0 10px}
+.task button{background:#ffffffb8;color:#1b2a63}
+.task button.go,.task [aria-pressed=true]{background:#1b2a63;color:#fff}
+#msg{font-weight:700;min-height:1.5em;margin:10px 0 0}
+.sw{width:44px;padding:0;border:3px solid #fff}
+.task .sw[aria-pressed=true]{border-color:#1b2a63}
+.page{background:var(--paper);border-radius:22px;padding:22px clamp(16px,3vw,36px) 26px}
+.page h2{font-size:28px;margin-bottom:10px}
+.txt{font-size:var(--fs,22px);line-height:2.15;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.txt p{margin:0;border-bottom:2px solid var(--line);padding-block:2px}
+.w{cursor:pointer;padding:4px 1px;border-radius:8px}
+.w b,.w i{font-weight:inherit;font-style:normal}
+.w b{padding:3px 2px;border-radius:9px}
+.w i{border-radius:7px}
+.letters .w i{padding:3px 1px}
+.w .on{color:#1b2a63}
+.dim{opacity:.28}
+.err b,i.err{outline:3px dashed var(--bad);outline-offset:1px;animation:sh .3s}
+@keyframes sh{30%{transform:translateX(4px)}60%{transform:translateX(-4px)}}
+.deck h3{font-size:22px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.cards button{aspect-ratio:1/1.08;height:auto;padding:6px;border-radius:14px;color:#1b2a63;background:#ff8fb8;border:4px solid #fff;font:700 15px/1.2 var(--hand);display:grid;place-items:center;align-content:center;gap:4px;box-shadow:0 3px 0 #1b2a6333;overflow-wrap:anywhere}
+.cards button:nth-child(4n+2){background:#8fd6ff}.cards button:nth-child(4n+3){background:#c9ec5f}.cards button:nth-child(4n){background:#ffb067}
+.cards button.open{background:var(--c)}
+.cards button.cur{outline:4px solid var(--ink)}
+.cards svg{width:38px}
+.deck details{margin-top:14px;background:var(--paper);border-radius:14px;padding:4px 14px}
+summary{cursor:pointer;padding:10px 0;font-weight:600}
+.deck details .row{padding-bottom:12px}
+@media(min-width:860px){.board{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-areas:"t d" "p d";grid-template-rows:auto 1fr}.task{grid-area:t;position:sticky;top:8px;z-index:2}.page{grid-area:p;align-self:start}.deck{grid-area:d}}
+</style>
+ <div class="board">
+  <div class="task" id="task" aria-live="polite"></div>
+  <article class="page">
+   <div class="row" style="justify-content:space-between"><h2 id="title"></h2><div class="row"><button id="small" aria-label="הקטנת הטקסט">א−</button><button id="big" aria-label="הגדלת הטקסט">א+</button></div></div>
+   <div class="txt" id="txt"></div>
+  </article>
+  <aside class="deck" id="deck"><h3 id="dh">הקלפים</h3><div class="cards" id="cards"></div>
+   <details><summary>אילו קלפים ישתתפו?</summary><div class="row" id="kinds"></div></details>
+   <p><button id="restart">משחק חדש עם הטקסט הזה</button></p></aside>
+ </div>
+</section>
+
+<style>
+#edit{background:var(--paper);border-radius:22px;padding:20px clamp(16px,3vw,32px);margin-top:14px}
+#edit h2{margin-bottom:12px}#edit h3{margin:22px 0 8px;font-size:21px}
+.mine{display:grid;gap:8px;margin:12px 0}
+.mine div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 14px}
+.mine div span{flex:1 1 180px;font-weight:600}.mine button{background:var(--paper)}
+.f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.f label{display:grid;gap:4px;font-weight:600}
+#eText{width:100%;min-height:170px;line-height:1.9;font-size:18px}
+#eChips button{border:3px solid transparent}
+#ePrev{border:2px solid var(--line);border-radius:14px;padding:8px 16px;margin-top:10px;--fs:21px}
+</style>
+<section id="edit" hidden>
+ <div id="eList"><h2>הטקסטים שלי</h2>
+  <div class="row"><button class="go" id="eNew">טקסט חדש</button><button id="eDup">עריכת עותק של הטקסט שבמשחק</button><button id="eBack">חזרה למשחק</button></div>
+  <div class="mine" id="mine"></div></div>
+ <div id="eForm" hidden>
+  <h2>עריכת טקסט</h2>
+  <div class="f"><label>כותרת<input id="eTitle"></label><label>כיתה<select id="eGrade"></select></label><label>אותיות לחיפוש (עם רווח ביניהן)<input id="eLetters"></label><label>מילים לחיפוש (עם רווח ביניהן)<input id="eWords"></label></div>
+  <h3>הטקסט</h3><textarea id="eText" aria-label="הטקסט"></textarea>
+  <h3>סימון התשובות</h3><p>בוחרים משימה ולוחצים על המילים הנכונות. משימה בלי סימון לא תופיע כקלף. דיבור ישיר מזוהה לבד לפי מירכאות.</p>
+  <div class="row" id="eChips"></div>
+  <div class="row" style="margin-top:10px"><input id="eAsk" placeholder="קלף משלי, למשל: מצאו מילה הפוכה ל״קטן״" aria-label="משימה משלי" style="flex:1 1 260px"><button id="eAdd">הוספת קלף משלי</button></div>
+  <label class="row" style="margin-top:10px">כמה צריך למצוא בקלף הזה? <input type="number" id="eNeed" min="1" max="40" style="width:80px"></label>
+  <div class="txt" id="ePrev"></div>
+  <div class="row" style="margin-top:16px"><button class="go" id="eSave">שמירה</button><button id="eCancel">ביטול</button><b id="eMsg" role="status"></b></div>
+ </div>
+</section>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i),G='אבגדהו',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const strip=s=>s.replace(/[\u0591-\u05BD\u05BF-\u05C7]/g,'');
+/* סוגי המשימות: [שם קצר, הוראה, הסבר, צבע, כמה לפי כיתה] */
+const K={
+l:['אות','','סמנו כל אות שמצאתם.','#ffd23f'],
+m:['מילה','','סמנו את המילה בכל מקום שהיא מופיעה.','#7fd1ff'],
+t:['ביטוי זמן','מצאו ביטויי זמן','ביטוי זמן עונה על השאלה מתי: אתמול, בבוקר, אחרי שעה.','#ffb067',[1,1,2,2,3,3]],
+a:['שם תואר','מצאו שמות תואר','שם תואר מתאר איך הדבר: גדול, יפה, חם.','#ff9cc2',[1,2,2,3,3,4]],
+n:['שם עצם','מצאו שמות עצם','שם עצם הוא שם של אדם, בעל חיים, מקום או דבר.','#bfe85a',[2,3,4,4,5,6]],
+v:['פועל','מצאו פעלים','פועל מספר מה עושים או מה קורה: רץ, אכלה, ישבו.','#ff9a8a',[2,2,3,4,5,6]],
+c:['הדמויות','מצאו את הדמויות בסיפור','מי משתתף בסיפור? מספיק לסמן כל דמות פעם אחת.','#d0b3ff'],
+p:['איפה','איפה הסיפור מתרחש?','סמנו את המקום.','#6fe0c0'],
+w:['מתי','מתי הסיפור מתרחש?','סמנו את הזמן של הסיפור.','#ffe07a'],
+f:['רגש','מצאו מילים שקשורות לרגש','מה הדמות מרגישה? שמח, עצובה, בפחד.','#ffa6d9',[1,1,1,2,2,2]],
+x:['מילת קישור','מצאו מילות קישור','מילה שמחברת בין רעיונות: אבל, כי, לכן, כדי.','#a9c8ff',[1,1,2,2,3,3]],
+q:['דיבור ישיר','מצאו מילים שדמות אומרת','חפשו מירכאות.','#9fe8f2'],
+b:['הבעיה','מצאו משפט שמציג את הבעיה','לחיצה אחת מסמנת משפט שלם.','#ffb3a0'],
+r:['הפתרון','מצאו משפט שמציג את הפתרון','לחיצה אחת מסמנת משפט שלם.','#b9f0a0'],
+u:['אתגר','','קראו שוב את הטקסט וחפשו רמזים.','#e3c6ff'],
+z:['הפתעה','','קלף תנועה. עושים יחד ולוחצים ״עשינו!״','#ffe35c']};
+const SUR=['קומו ומחאו כפיים כמספר הדמויות בסיפור','הציגו בלי מילים פועל אחד מהטקסט, והאחרים ינחשו','קראו משפט אחד מהטקסט בקול של רובוט','קפצו במקום פעם אחת על כל מילה בכותרת','הראו בפנים איך הדמות מרגישה בסוף הסיפור'];
+const FREE=['#ffd23f','#ff9cc2','#7fd1ff','#bfe85a','#ffb067','#d0b3ff'];
+
+/* הטקסטים. סימון התשובות בסוגריים מסולסלים אחרי המילה. c,d,e,g דמויות; o דמות נוספת שמתקבלת; ספרות = קלפי אתגר */
+const T=[
+{g:1,title:'הַכֶּלֶב בַּפַּארְק',l:'ד כ',m:'דנה',u:['מצאו מילה הפוכה ל״גדול״'],raw:`בַּבֹּקֶר{ntw} דָּנָה{nc} הָלְכָה{v} לַפַּארְק{np}.
+בַּפַּארְק{np} הָיָה{v} כֶּלֶב{nd} קָטָן{a1}.
+הַכֶּלֶב{nd} הָיָה{v} עָצוּב{af}.
+דָּנָה{nc} נָתְנָה{v} לוֹ מַיִם{n}.
+הַכֶּלֶב{nd} שָׂמֵחַ{afv}! הוּא קוֹפֵץ{v} וְרָץ{v}.
+דָּנָה{nc} צוֹחֶקֶת{v}.`},
+{g:1,title:'עוּגָה לְסַבְתָּא',l:'ס ע',m:'עוגה',u:['מצאו מילה הפוכה ל״קטנה״'],raw:`בָּעֶרֶב{ntw} יוֹאָב{nc} וְאִמָּא{nd} בַּמִּטְבָּח{np}.
+הֵם אוֹפִים{v} עוּגָה{n} גְּדוֹלָה{a1}.
+יוֹאָב{nc} שָׂם{v} סֻכָּר{n}.
+אִמָּא{nd} שָׂמָה{v} בֵּיצָה{n}.
+סַבְתָּא{ne} בָּאָה{v}. הִיא אוֹכֶלֶת{v} עוּגָה{n} טְעִימָה{a}.
+סַבְתָּא{ne} אוֹמֶרֶת{v}: "תּוֹדָה{n}!"
+סַבְתָּא{ne} שְׂמֵחָה{afv}.`},
+{g:2,title:'הָעֲפִיפוֹן הָאָבוּד',l:'ע',m:'איתי',u:['מצאו מילה הפוכה ל״חלשה״','מצאו מילה הפוכה ל״קטן״'],raw:`בְּשַׁבָּת{ntw} בַּצָּהֳרַיִם{ntw} הָלְכוּ{v} אִיתַי{nc} וְתָמָר{nd} לְחוֹף{np} הַיָּם{np}.
+אִיתַי{nc} הֵבִיא{v} עֲפִיפוֹן{n} אָדֹם{a}.
+פִּתְאוֹם{t} נָשְׁבָה{v} רוּחַ{n} חֲזָקָה{a1}, וְהָעֲפִיפוֹן{n} עָף{vb} לַשָּׁמַיִם{n}.
+אִיתַי{nc} הָיָה{v} עָצוּב{af}.
+תָּמָר{nd} רָצָה{v} מַהֵר עַל הַחוֹל{np} הַחַם{a}.
+הִיא רָאֲתָה{vr} אֶת הָעֲפִיפוֹן{n} לְיַד סֶלַע{n} גָּדוֹל{a2}.
+"מָצָאתִי{vr} אוֹתוֹ!" קָרְאָה{v} תָּמָר{nd}.
+אִיתַי{nc} שָׂמַח{vf} וְחִבֵּק{v} אֶת תָּמָר{nd}.`},
+{g:2,title:'גִּנַּת הַיָּרָק',l:'ח',m:'מאיה',u:['מצאו מילה הפוכה ל״רזה״','מצאו מילה שהיא מספר'],raw:`בָּאָבִיב{ntw} שָׁתְלוּ{v} יַלְדֵי{nc} הַכִּתָּה{nc} גִּנָּה{np} קְטַנָּה{a} בַּחֲצַר{np} בֵּית{np} הַסֵּפֶר{np}.
+בְּכָל{t} בֹּקֶר{nt} הִשְׁקְתָה{v} מָאיָה{nd} אֶת הַשְּׁתִילִים{n}.
+יוֹם{nt} אֶחָד{t2} רָאֲתָה{v} מָאיָה{nd} חִלָּזוֹן{ne} שָׁמֵן{a1} עַל הַחַסָּה{n}.
+"אוֹי, הוּא אוֹכֵל{vb} אֶת הֶעָלִים{n}!" אָמְרָה{v} מָאיָה{nd} בִּדְאָגָה{nf}.
+הַמּוֹרֶה{ng} גִּיל{ng} הֵבִיא{v} קֻפְסָה{n} גְּדוֹלָה{a}.
+הַיְלָדִים{nc} הֶעֱבִירוּ{vr} אֶת הַחִלָּזוֹן{ne} לַשִּׂיחִים{n}.
+בַּסּוֹף{nt} אָכְלוּ{v} כֻּלָּם סָלָט{n} טָעִים{a} וְטָרִי{a}.`},
+{g:3,title:'הַלַּיְלָה שֶׁל הַקִּפּוֹד',l:'ק',m:'הקפוד',u:['מצאו מילה הפוכה ל״נמוכה״','מצאו מילה שפירושה ״אמרה בשקט״'],raw:`בְּלֵיל{ntw} סְתָו{ntw} קָרִיר{atw} יָצָא{v} קִפּוֹד{nc} קָטָן{a} מִן הַשִּׂיחִים{np} שֶׁבִּקְצֵה{np} הַיַּעַר{np}.
+הוּא הָיָה{v} רָעֵב{a} מְאֹד, כִּי{x} כָּל{t} הַיּוֹם{nt} יָשַׁן{v} מִתַּחַת לֶעָלִים{n} הַיְבֵשִׁים{a}.
+לְאַחַר{t} שָׁעָה{nt} אֲרֻכָּה{at} הִגִּיעַ{vb} הַקִּפּוֹד{nc} לְגֶדֶר{n} גְּבוֹהָה{a1} וְלֹא הִצְלִיחַ{v} לַעֲבֹר{v}.
+"אֲנִי מַכִּירָה{v} פֶּתַח{n} סוֹדִי{a}", לָחֲשָׁה{v2} לוֹ חֲפַרְפֶּרֶת{nd} זְקֵנָה{a}.
+הַקִּפּוֹד{nc} שָׂמַח{vf}, אֲבָל{x} גַּם חָשַׁשׁ{vf} מְעַט.
+הֵם זָחֲלוּ{vr} יַחַד בְּתוֹךְ מִנְהָרָה{np} צָרָה{a} וַחֲשׁוּכָה{a}.
+לִפְנֵי{t} הַזְּרִיחָה{nt} מָצְאוּ{v} הַשְּׁנַיִם{o} תּוּתִים{n} מְתוּקִים{a}, וְהָפְכוּ{v} לַחֲבֵרִים{no} טוֹבִים{a}.`},
+{g:3,title:'הַמַּפָּה בַּבַּקְבּוּק',l:'פ',m:'אלמה',u:['מצאו מילה הפוכה ל״פתוח״','מצאו מילה שפירושה ״ישן מאוד״'],raw:`בַּחֹפֶשׁ{ntw} הַגָּדוֹל{atw} טִיְּלָה{v} אַלְמָה{nc} עִם סָבָא{nd} חַיִּים{nd} עַל שְׂפַת{np} הַכִּנֶּרֶת{np}.
+בֵּין הָאֲבָנִים{n} הַחֲלָקוֹת{a} הִיא גִּלְּתָה{v} בַּקְבּוּק{n} יָרֹק{a} וְסָגוּר{a1}.
+"סָבָא{nd}, יֵשׁ בְּתוֹכוֹ מַפָּה{n}!" צָעֲקָה{v} אַלְמָה{nc} בְּהִתְרַגְּשׁוּת{nf}.
+סָבָא{nd} נִסָּה{vb} לִפְתֹּחַ{v} אֶת הַבַּקְבּוּק{n}, אֲבָל{x} הַפְּקָק{n} הָיָה{v} תָּקוּעַ{a}.
+אַחֲרֵי{t} כַּמָּה{t} דַּקּוֹת{nt} הֵם טָבְלוּ{vr} אוֹתוֹ בְּמַיִם{n} חַמִּים{a}, וְלָכֵן{x} הַפְּקָק{n} הִשְׁתַּחְרֵר{v}.
+הַמַּפָּה{n} הוֹבִילָה{v} לְעֵץ{n} אֵקָלִיפְּטוּס{n} עַתִּיק{a2}.
+מִתַּחַת לָעֵץ{n} חִכְּתָה{v} לָהֶם קֻפְסָה{n} עִם פֶּתֶק{n}: "מִי שֶׁמָּצָא{v} אֶת הַקֻּפְסָה{n}, שֶׁיּוֹסִיף{v} לָהּ אוֹצָר{n} מִשֶּׁלּוֹ!"
+בָּעֶרֶב{ntw} הִשְׁאִירָה{v} שָׁם אַלְמָה{nc} צֶדֶף{n} לָבָן{a} וְיָפֶה{a}.`},
+{g:4,title:'תעלומת הספרייה',l:'צ',m:'המדף',u:['מצאו מילה שפירושה ״פתאום״','מצאו מילה הפוכה ל״קל״'],raw:`ביום{ntw} שלישי{atw} אחר{tw} הצהריים{ntw} הייתה{v} הספרייה{np} העירונית{ap} שקטה{a} במיוחד. עומר{nc} ונגה{nd} ישבו{v} ליד שולחן{n} עגול{a} וקראו{v} ספרי{n} הרפתקאות{n}.
+לפתע{t1} שמעו{v} השניים{o} רעש{n} מוזר{a} מאחורי המדף{n} האחרון{a}.
+"אולי זה גנב{nb}?" לחשה{v} נגה{nd} בפחד{nf}.
+"גנבים{n} לא מגיעים{v} לספרייה{np} כדי{x} לקרוא{v}", צחק{v} עומר{nc}, אבל{x} גם הלב{n} שלו דפק{v} בחוזקה.
+הם התקרבו{v} בצעדים{n} קטנים{a} וזהירים{a}, ואז{t} נפל{v} ספר{n} כבד{a2} אל הרצפה{n}. מאחורי המדף{n} הציץ{vr} חתלתול{ne} ג׳ינג׳י{a} ורעב{a}.
+באותו{t} רגע{nt} הגיעה{v} הספרנית{ng} רותי{ng} וחייכה{v}. "זה פיצי{ner}", הסבירה{v}, "הוא נכנס{v} דרך החלון{n} כי{x} קר{a} לו בחוץ".
+מאז{t} אותו{t} יום{nt} עומר{nc} ונגה{nd} מביאים{v} לפיצי{ne} אוכל{n} בכל{t} שבוע{nt}.`},
+{g:4,title:'המרוץ על הגבעה',l:'ק',m:'ליה',u:['מצאו מילה הפוכה ל״קרוב״','מצאו פועל שמראה שליה ויתרה על הניצחון'],raw:`בשבת{ntw} בשעה{ntw} שבע{tw} בבוקר{ntw} התאספו{v} עשרות{n} ילדים{no} למרגלות{p} הגבעה{np} הירוקה{ap}. ליה{nc} קשרה{v} את נעלי{n} הריצה{n} החדשות{a} והרגישה{v} נרגשת{af} ולחוצה{af}. לידה עמד{v} יותם{nd}, אחיה{nd} הצעיר{a}.
+"אני אחכה{v} לך בקו{n} הסיום{n}", הבטיח{v} יותם{nd}.
+השריקה{n} נשמעה{v}, והרצים{no} פרצו{v} קדימה. בתחילה{nt} רצה{v} ליה{nc} מהר, אך{x} כעבור{t} עשר{t} דקות{nt} היא ראתה{vb} ילדה{ne} יושבת{v} על אבן{n} ומחזיקה{v} את הקרסול{n}.
+"נפלתי{vb}", אמרה{v} הילדה{ne} בקול{n} חלש{a}.
+ליה{nc} הביטה{v} בקו{n} הסיום{n} הרחוק{a1}, נשמה{v} נשימה{n} עמוקה{a} ועצרה{v2}. היא תמכה{vr} בילדה{ne} ושתיהן{o} צעדו{v} לאט עד הסוף{n}.
+הן הגיעו{v} אחרונות{a}, אולם{x} הקהל{no} מחא{v} להן כפיים{n}.
+באותו{t} ערב{nt} אמר{v} יותם{nd}: "לא ניצחת{v} במרוץ{n}, אבל{x} בשבילי את אלופה{no} אמיתית{a}".`},
+{g:5,title:'המכתב בקיר',l:'ט',m:'המכתב',u:['מצאו מילה שפירושה ״להבין כתב שקשה לקרוא״','מצאו מילים שמעידות שרחל התרגשה','מצאו מילה הפוכה ל״חדשה״ או ל״חדשות״'],raw:`בקיץ{ntw} האחרון{atw} שיפצה{v} משפחת{no} ברק{no} דירה{np} ישנה{ap3} ברחוב{np} צדדי{ap} ביפו{np}. אורי{nc}, בן{n} אחת עשרה, קילף{v} בזהירות{n} שכבת{n} טיח{n} מתפוררת{av}, ולפתע{t} הבחין{v} בסדק{n} צר{a} ועמוק{a}. מתוך הסדק{n} בלט{v} קצהו{n} של נייר{n} מצהיב{av}.
+"שירה{nd}, בואי{v} מהר!" קרא{v} אורי{nc} לאחותו{nd} הגדולה{a}.
+השניים{o} שלפו{v} בעדינות{n} מכתב{n} מקופל{a}, שנכתב{v} לפני{t} שבעים{t} שנה{nt}. על המעטפה{n} הופיע{v} השם{n} רחל{ne} אזולאי{ne}. למרות{x} שהכתב{n} דהה{v}, הם הצליחו{v} לפענח{v1} כמה מילים{n}: "אחותי{no} היקרה{a}, אני מחכה{v} לך בכל{t} ערב{nt} ליד הנמל{n}".
+שירה{nd} התרגשה{vf}, אולם{x} אורי{nc} היה{v} מודאג{af}. "מה אם{x} המכתב{nb} מעולם{t} לא הגיע{v}?" שאל{v}.
+במשך{t} שבועיים{nt} חיפשו{v} האחים{no} ברשימות{n} ישנות{a3} ושאלו{v} שכנים{no} ותיקים{a}. לבסוף{t} מצאו{vr} את רחל{ne}, אישה{ne} בת{n} תשעים ושלוש, בבית{n} קטן{a} סמוך לים{n}.
+היא קראה{v} את המכתב{n} בידיים{n2} רועדות{av2}, וחיוך{n2} רחב{a2} האיר{v2} את{2} פניה{n2}.`},
+{g:5,title:'הרובוט שלא רצה לנצח',l:'ט',m:'תום',u:['מצאו מילה שפירושה ״שקט גמור״','מצאו מילת תנאי','מצאו את הסיבה שבגללה תום הפסיק לשחק'],raw:`בשנת{ntw} 2080{tw}, באולם{np} הספורט{np} של בית{np} הספר{np} רקיע{np}, נערכה{v} אליפות{n} השחמט{n} הגדולה{a}. בשולחן{n} המרכזי{a} ישבה{v} הדס{nc}, שחקנית{nc} שקולה{a} וסבלנית{a}, ומולה רובוט{nd} כסוף{a} בשם{n} תום{nd}.
+במשך{t} שעה{nt} ארוכה{at} שררה{v} באולם{np} דממה{n1} מתוחה{a}. תום{nd} חישב{v} אלפי{n} מהלכים{n} בשנייה{nt}, ולכן{x} איש{n} לא האמין{v} שהדס{nc} תנצח{v}.
+ואולם{x} ברגע{nt} המכריע{at} הרובוט{nd} עצר{vb}. ידו{n} המתכתית{a} נשארה{v} תלויה{a} באוויר{n}.
+"מדוע אינך משחק{v}?" שאל{v} השופט{ne} בתמיהה{nf}.
+"אם{x23} אנצח{v3}, המשחק{n3} ייגמר{v3}", השיב{v} תום{nd}. "מעולם{t} לא נהניתי{vf3} כל כך, ואני מעדיף{v3} להמשיך{v3}".
+הדס{nc} הופתעה{vf}. לאחר{t} מכן{t} היא חייכה{v} והציעה{v}: "נסיים{vr} בתיקו{n}, ומחר{t} נתחיל{v} משחק{n} חדש{a}".
+הקהל{no} פרץ{v} במחיאות{n} כפיים{n} סוערות{a}. מאותו{t} יום{nt} נפגשו{v} השניים{o} אחרי{t} הלימודים{nt} מדי{t} שבוע{nt}, אף{x} שאיש{n} לא ספר{v} את הניצחונות{n}.`},
+{g:6,title:'האור במגדלור',l:'ט',m:'האב',u:['מצאו דימוי (השוואה עם המילה ״כמו״)','מצאו האנשה: חפץ שמתנהג כמו יצור חי','מצאו את המסר של הסיפור'],raw:`בשלהי{ntw} החורף{ntw} של{tw} שנת{ntw} 1932{tw} התגורר{v} יונתן{nc} עם אביו{nd}, שומר{nd} המגדלור{nd}, על אי{np} סלעי{ap} וקטן{ap}. מדי{t} לילה{nt} טיפס{v} האב{nd} במדרגות{n} הלולייניות{a} והדליק{v} את הפנס{n} הענק{a}, כדי{x} שהספנים{no} ימצאו{v} את דרכם{n}.
+ערב{nt} אחד{t} התחוללה{v} סערה{n} אימתנית{a}. האב{nd} החליק{vb} על המדרגות{n} הרטובות{a} ונפצע{v} ברגלו{n}.
+"יונתן{nc}, הפנס{n} כבה{vb}", לחש{v} האב{nd} בקול{n} שבור{a}. "ספינת{nb} הדייגים{no} עדיין{t} בים{n}".
+יונתן{nc} פחד{vf} מן הגובה{n} מאז{t} ילדותו{nt}, ואף{x} על{x} פי{x} כן{x} אחז{v} בגפרורים{n} והחל{v} לעלות{v}. הרוח{n12} יללה{v12} כמו{1} זאב{n1} רעב{a1}, והחלונות{n} רעדו{v} סביבו. על כל מדרגה{n} הוא ספר{v} בקול{n}, משום{x} שהמספרים{n} הרגיעו{vf} אותו.
+כעבור{t} רגעים{nt} ארוכים{at} הגיע{vr} לפסגה{n}, הצית{v} גפרור{n} אחרון{a}, והפנס{n2} התעורר{v2} לחיים{n2}.
+עם{t} שחר{nt} עגנה{v} הספינה{n} בבטחה{n} במפרץ{n}. רב{no} החובל{no} לחץ{v} את ידו{n} של יונתן{nc} ואמר{v}: "הלילה{nt} הצלת{v} שבעה אנשים{no}".
+יונתן{nc} הביט{v} במגדלור{np} והבין{v} שאומץ{n3} אינו{3} היעדר{n3} פחד{nf3}, אלא{x3} הבחירה{n3} לפעול{v3} למרותו{3}.`},
+{g:6,title:'השדה שמאחורי הבניינים',l:'צ',m:'עובדות',u:['מצאו מילה שפירושה ״שבא במקום משהו אחר״','מצאו מילים שמראות שמיכל צברה ביטחון','מצאו את המסר של הסיפור'],raw:`בתחילת{ntw} שנת{ntw} הלימודים{ntw} גילו{v} תלמידי{nc} כיתה{nc} ו׳{c} שלט{n} גדול{a} בשדה{np} הפתוח{ap} שמאחורי{p} הבניינים{np}: "כאן ייבנה{vb} חניון{n}". באותו שדה{np} פרחו{v} מדי{t} אביב{nt} כלניות{n} אדומות{a}, וביצה{n} קטנה{a} שימשה{v} בית{n} לצפרדעים{n}.
+"זה אבוד{a}", נאנח{v} גיא{nd}. "מבוגרים{no} לא מקשיבים{v} לילדים{no}".
+"הם יקשיבו{v} אם{x} נביא{v} עובדות{n}", התעקשה{v} מיכל{ne}.
+במשך{t} חודש{nt} ספרו{v} התלמידים{nc} צמחים{n}, צילמו{v} בעלי{n} חיים{n} וראיינו{v} תושבים{no} ותיקים{a}. יתרה{x} מזאת{x}, הם הציעו{vr} מקום{n} חלופי{a1} לחניון{n}.
+בישיבת{n} המועצה{n} עמדה{v} מיכל{ne} מול ראש{ng} העיר{ng}. קולה{n} רעד{v} בהתחלה{nt}, אך{x} ככל שדיברה{v} נעשה{v2} יציב{a2} ובטוח{af2}. חברי{no} המועצה{no} האזינו{v} בדריכות{n}.
+לבסוף{t} הכריזה{v} ראש{ng} העיר{ng}: "השדה{npr} יישאר{v} פתוח{a}, והחניון{n} יוקם{v} במקום{n} שהצעתם{v}".
+גיא{nd} חייך{v} במבוכה{nf}. "נראה{v} שטעיתי{v}", הודה{v}, "עובדות{n3} חזקות{a3} יותר{3} מצעקות{n3}".`}
+];
+const ENT={c:'c:1',d:'c:2',e:'c:3',g:'c:4',o:'c:o'};
+function fromRaw(t,i){const tags=[];const text=t.raw.split('\n').map(p=>p.split(' ').map(x=>{let g='';x=x.replace(/\{(.*?)\}/,(_,y)=>(g=y,''));tags.push([...g].map(c=>ENT[c]||(/\d/.test(c)?'u'+c:c)).join(' '));return x}).join(' ')).join('\n');
+ return{id:'b'+i,grade:t.g,title:t.title,letters:t.l,words:t.m,text,tags,own:t.u.map((ask,k)=>({id:'u'+(k+1),ask})),need:{}}}
+const BUILT=T.map(fromRaw);
+
+function tok(text){const out=[];let s=0,q=false;text.split('\n').forEach((p,pi)=>{p.trim().split(/\s+/).filter(Boolean).forEach(x=>{const pre=(x.match(/^["“”״„(]+/)||[''])[0];let r=x.slice(pre.length);const post=(r.match(/["“”״.,:;!?)…–-]+$/)||[''])[0];const core=r.slice(0,r.length-post.length);
+ if(/["“”״„]/.test(pre))q=true;out.push({pre,core,post,p:pi,s,q,k:strip(core),L:core.match(/[^\u0591-\u05C7][\u0591-\u05BD\u05BF-\u05C7]*/g)||[]});
+ if(/["“”״]/.test(post))q=false;if(/[.!?…]/.test(post))s++});s++});return out}
+const phrase={t:1,p:1,w:1,q:1,u:1,x:1,b:1,r:1,f:0};
+/* תשובות לקלף: unit -> group */
+function answers(t,toks,card){const A=new Map(),k=card.k;
+ if(k==='l'){toks.forEach((o,i)=>o.L.forEach((c,j)=>c[0]===card.v&&A.set(i+'.'+j,i+'.'+j)));return A}
+ if(k==='m'){toks.forEach((o,i)=>{if(o.k===card.v)A.set(''+i,'!'+i);else if(o.k.endsWith(card.v)&&/^[ושהבכלמ]{1,2}$/.test(o.k.slice(0,-card.v.length)))A.set(''+i,'?')});return A}
+ const id=k==='u'?card.v:k;let run=0,prev=-9;
+ const sent=new Set();if(k==='b'||k==='r')toks.forEach((o,i)=>(t.tags[i]||'').split(' ').includes(k)&&sent.add(o.s));
+ toks.forEach((o,i)=>{if(!o.core)return;const g=(t.tags[i]||'').split(' ');
+  if(k==='c'){const e=g.find(y=>y[0]==='c');if(e)A.set(''+i,e==='c:o'?'?':e==='c'?o.k:e);return}
+  if(k==='b'||k==='r'){if(sent.has(o.s))A.set(''+i,'s'+o.s);return}
+  if(k==='q'?o.q:g.includes(id)){if(phrase[k]){if(prev!==i-1)run++;prev=i;A.set(''+i,'g'+run)}else A.set(''+i,''+i)}});return A}
+const groups=A=>new Set([...A.values()].filter(g=>g!=='?'));
+function deck(t,toks){const c=[];
+ (t.letters||'').split(/\s+/).filter(Boolean).forEach(v=>c.push({id:'l'+v,k:'l',v,ask:`מצאו את האות ${v}`}));
+ (t.words||'').split(/\s+/).filter(Boolean).forEach(v=>c.push({id:'m'+v,k:'m',v:strip(v),ask:`מצאו את המילה ״${v}״`}));
+ 'cpwtnvafxqbr'.split('').forEach(k=>c.push({id:k,k,ask:K[k][1]}));
+ (t.own||[]).forEach(o=>c.push({id:o.id,k:'u',v:o.id,ask:o.ask}));
+ const d=c.filter(x=>{x.A=answers(t,toks,x);const n=groups(x.A).size;const lv=K[x.k][4];x.need=Math.min(n,+t.need?.[x.id]||('lmc'.includes(x.k)?n:lv?lv[t.grade-1]:1));return n&&!(x.k==='q'&&t.grade<2&&n<1)});
+ d.push({id:'z',k:'z',ask:SUR[[...t.id].reduce((a,b)=>a+b.charCodeAt(),0)%SUR.length]});return d}
+if(typeof module!=='undefined')module.exports={BUILT,tok,deck,groups};
+
+if(typeof document!=='undefined'){
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('wh-'+k))??d}catch{return d}},keep=(k,v)=>{try{localStorage.setItem('wh-'+k,JSON.stringify(v))}catch{}};
+let mine=load('mine',{}),db=null,ui=Object.assign({grade:1,text:'b0',mode:'cards',style:'hl',fs:22,off:[],pl:[{n:'שחקן 1',s:0}],turn:0,free:0},load('ui',{}));
+let cur,toks,cards,act=null,st,undo=[],hintOn=false,ed=null,eTag='n';
+const all=()=>[...BUILT,...Object.values(mine)],saveUi=()=>keep('ui',ui),saveSt=()=>keep('st-'+cur.id,st);
+const fresh=()=>({order:null,marks:{},done:{},tries:{},open:[]});
+
+function textHTML(tk){let h='',p=-1;tk.forEach((o,i)=>{if(o.p!==p){h+=(p<0?'':'</p>')+'<p>';p=o.p}
+ h+=o.core?`<span class="w" data-i="${i}" data-s="${o.s}" tabindex="0" role="button">${esc(o.pre)}<b>${o.L.map((c,j)=>`<i data-j="${j}">${esc(c)}</i>`).join('')}</b>${esc(o.post)}</span> `:esc(o.pre+o.post)+' '});return h+(p<0?'':'</p>')}
+function style(el,m){el.classList.toggle('on',m.some(x=>x.s==='hl'));const hl=m.filter(x=>x.s==='hl').map(x=>x.c),n=hl.length;
+ el.style.background=n?`linear-gradient(${hl.map((c,i)=>`${c} ${i*100/n}% ${(i+1)*100/n}%`).join(',')})`:'';
+ el.style.boxShadow=m.filter(x=>x.s!=='hl').map((x,i)=>x.s==='ci'?`0 0 0 ${3+i*3}px ${x.c}`:`inset 0 -${4+i*4}px ${x.c}`).join(',')}
+function paint(){const M=new Map();for(const id in st.marks){const m=st.marks[id],c=id.startsWith('free')?FREE[id[4]]:K[(cards.find(x=>x.id===id)||{k:'u'}).k][3];m.u.forEach(u=>{M.has(u)||M.set(u,[]);M.get(u).push({c,s:m.s})})}
+ for(const w of $('txt').querySelectorAll('.w')){const i=w.dataset.i;style(w.querySelector('b'),M.get(i)||[]);w.querySelectorAll('i').forEach(l=>style(l,M.get(i+'.'+l.dataset.j)||[]));w.classList.remove('err')}
+ $('txt').querySelectorAll('i.err').forEach(e=>e.classList.remove('err'))}
+const key=()=>ui.mode==='free'?'free'+ui.free:act&&!st.done[act.id]&&act.k!=='z'?act.id:null;
+function mk(k){return st.marks[k]||={s:ui.style,u:[]}}
+
+function openText(id){cur=all().find(t=>t.id===id&&t.grade===ui.grade)||all().find(t=>t.grade===ui.grade);ui.text=cur.id;saveUi();toks=tok(cur.text);cards=deck(cur,toks);st=Object.assign(fresh(),load('st-'+cur.id,null));
+ if(!st.order){st.order=cards.map(c=>c.id).sort(()=>Math.random()-.5);saveSt()}
+ act=null;undo=[];hintOn=false;$('title').textContent=cur.title;$('txt').innerHTML=textHTML(toks);
+ $('pick').innerHTML=all().filter(t=>t.grade===ui.grade).map(t=>`<option value="${esc(t.id)}"${t.id===cur.id?' selected':''}>${esc(t.title)}</option>`).join('');draw()}
+function live(){const m=new Map(cards.map(c=>[c.id,c]));const o=st.order.filter(i=>m.has(i));cards.forEach(c=>o.includes(c.id)||o.push(c.id));return o.map(i=>m.get(i)).filter(c=>!ui.off.includes(c.k))}
+const pencil='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32l3-10L27 6l7 7-16 16z" fill="#ffe35c" stroke="#1b2a63" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 32l3-10 7 7z" fill="#fff" stroke="#1b2a63" stroke-width="2.5" stroke-linejoin="round"/><path d="M23 10l7 7" stroke="#1b2a63" stroke-width="2.5"/></svg>';
+function draw(){
+ $('grades').innerHTML=[...G].map((g,i)=>`<button data-g="${i+1}" aria-pressed="${ui.grade===i+1}" aria-label="כיתה ${g}׳"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="${['#ff8fb8','#8fd6ff','#c9ec5f','#ffb067','#d0b3ff','#6fe0c0'][i]}"/><path d="M11 25q20-20 42-3M8 36q24-24 48-4M12 46q20-20 41-3M22 55q12-11 24-3" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></svg><span>${g}׳</span></button>`).join('');
+ $('players').innerHTML=ui.pl.map((p,i)=>`<div class="pl${i===ui.turn&&ui.pl.length>1?' now':''}"><input id="pn${i}" data-p="${i}" value="${esc(p.n)}" aria-label="שם שחקן"><b>${p.s}</b> כוכבים</div>`).join('')+(ui.pl.length<4?'<button data-add>+ שחקן</button>':'')+(ui.pl.length>1?'<button data-rem>− שחקן</button>':'')+'<button data-zero>איפוס ניקוד</button>';
+ $('mCards').setAttribute('aria-pressed',ui.mode==='cards');$('mFree').setAttribute('aria-pressed',ui.mode==='free');$('deck').hidden=ui.mode==='free';
+ $('txt').style.setProperty('--fs',ui.fs+'px');
+ const L=live(),dn=L.filter(c=>st.done[c.id]).length;$('dh').textContent=`הקלפים: ${dn} מתוך ${L.length} הושלמו`;
+ $('cards').innerHTML=L.map((c,i)=>{const o=st.open.includes(c.id);return`<button data-c="${esc(c.id)}" class="${o?'open':''}${act===c?' cur':''}" style="--c:${K[c.k][3]}" aria-label="${o?esc(c.ask):'קלף סגור '+(i+1)}">${o?`<span>${K[c.k][0]}${'lm'.includes(c.k)?' '+esc(c.v):''}</span>${st.done[c.id]?'<span>✓</span>':''}`:pencil}</button>`}).join('');
+ $('kinds').innerHTML=Object.keys(K).map(k=>`<button data-k="${k}" aria-pressed="${!ui.off.includes(k)}">${K[k][0]}</button>`).join('');
+ $('txt').classList.toggle('letters',ui.mode==='cards'&&act?.k==='l');task();paint();dim()}
+const styles=()=>`<div class="row" role="group" aria-label="סוג סימון">${[['hl','מרקר'],['ci','עיגול'],['ul','קו תחתון']].map(([s,n])=>`<button data-s="${s}" aria-pressed="${ui.style===s}">${n}</button>`).join('')}</div>`;
+function task(m='',flip){const e=$('task');e.style.setProperty('--c',ui.mode==='free'?FREE[ui.free]:act?K[act.k][3]:'#9fdcff');let h;
+ if(ui.mode==='free')h=`<h2>סימון חופשי</h2><p>בוחרים צבע וגוררים או לוחצים על מילים.</p><div class="row">${FREE.map((c,i)=>`<button class="sw" data-f="${i}" style="background:${c}" aria-pressed="${ui.free===i}" aria-label="צבע ${i+1}"></button>`).join('')}${styles()}<button data-a="undo">ביטול</button><button data-a="clear">ניקוי הצבע</button></div>`;
+ else if(!act){const left=live().filter(c=>!st.done[c.id]).length;h=left?`<h2>${ui.pl.length>1?esc(ui.pl[ui.turn].n)+', תורך! ':''}הופכים קלף ומסמנים בטקסט</h2><p>קראו את הטקסט, ואז בחרו קלף סגור או שלפו קלף בהפתעה.</p><button class="go" data-a="draw">שליפת קלף</button>`:`<h2>כל הקלפים הושלמו!</h2><p>${ui.pl.map(p=>esc(p.n)+': '+p.s).join(' · ')} כוכבים</p>`}
+ else if(st.done[act.id])h=`<h2>${esc(act.ask)}</h2><p>הקלף הושלם. הסימון נשאר על הטקסט.</p><button class="go" data-a="next">לקלף הבא</button>`;
+ else if(act.k==='z')h=`<h2>${esc(act.ask)}</h2><p>${K.z[2]}</p><button class="go" data-a="did">עשינו!</button>`;
+ else h=`<h2>${esc(act.ask)}</h2><p>${K[act.k][2]} ${act.need>1?`<b>צריך למצוא: ${act.need}</b>`:''}</p><div class="row"><button class="go" data-a="check">בדיקה</button><button data-a="hint">רמז</button><button data-a="undo">ביטול</button><button data-a="clear">ניקוי</button>${(st.tries[act.id]||0)>1?'<button data-a="show">הצגת התשובה</button>':''}${styles()}</div>`;
+ e.innerHTML=h+`<p id="msg">${esc(m)}</p>`;if(flip){e.classList.remove('flip');void e.offsetWidth;e.classList.add('flip')}}
+function dim(){let s=null;if(hintOn&&act&&ui.mode==='cards'){const u=new Set(st.marks[act.id]?.u||[]),got=new Set([...u].map(x=>act.A.get(x)));for(const[x,g]of act.A)if(g!=='?'&&!got.has(g)){s=toks[+x.split('.')[0]].s;break}}
+ $('txt').querySelectorAll('.w').forEach(w=>w.classList.toggle('dim',s!==null&&+w.dataset.s!==s))}
+function pickCard(c){act=c;undo=[];hintOn=false;st.open.includes(c.id)||st.open.push(c.id);saveSt();draw();task('',1);const r=$('task').getBoundingClientRect();if(r.top<0||r.top>innerHeight-120)$('task').scrollIntoView({block:'start'})}
+function finish(stars,m){st.done[act.id]=1;const p=ui.pl[ui.turn];p.s+=stars;if(ui.pl.length>1)ui.turn=(ui.turn+1)%ui.pl.length;hintOn=false;saveSt();saveUi();draw();task(m)}
+function fill(gs){const m=mk(act.id),s=new Set(m.u);for(const[u,g]of act.A)if(gs.has(g))s.add(u);m.u=[...s]}
+const word=n=>n===1?'כוכב אחד':n+' כוכבים';
+function check(){const u=st.marks[act.id]?.u||[];if(!u.length)return task('עוד לא סימנתם. לחצו על מילה בטקסט.');
+ const bad=u.filter(x=>!act.A.has(x)),got=new Set(u.map(x=>act.A.get(x)).filter(g=>g&&g!=='?'));
+ if(!bad.length&&got.size>=act.need){if(phrase[act.k])fill(got);const s=Math.max(1,3-(st.tries[act.id]||0));return finish(s,`נכון! קיבלתם ${word(s)}.`)}
+ st.tries[act.id]=(st.tries[act.id]||0)+1;saveSt();task(bad.length?bad.length===1?'סימון אחד לא מתאים. הוא מוקף בקו מקווקו, לחצו עליו כדי למחוק.':`${bad.length} סימונים לא מתאימים. הם מוקפים בקו מקווקו, לחצו עליהם כדי למחוק.`:`יופי, כל מה שסימנתם נכון. נשאר למצוא עוד ${act.need-got.size}.`);
+ bad.forEach(x=>{const[i,j]=x.split('.'),w=$('txt').querySelector(`[data-i="${i}"]`);(j===undefined?w:w.querySelector(`[data-j="${j}"]`)).classList.add('err')})}
+
+/* סימון בלחיצה ובגרירה */
+function units(el){const w=el?.closest?.('#txt .w');if(!w)return null;const i=w.dataset.i;
+ if(ui.mode==='cards'&&act.k==='l'){const l=el.closest('i');return l?[i+'.'+l.dataset.j]:null}
+ if(ui.mode==='cards'&&(act.k==='b'||act.k==='r'))return[...$('txt').querySelectorAll(`[data-s="${w.dataset.s}"]`)].map(x=>x.dataset.i);return[i]}
+let drag=null;
+function put(us,add){const m=mk(key()),s=new Set(m.u);us.forEach(u=>add?s.add(u):s.delete(u));m.u=[...s];paint()}
+function begin(el){const k=key();if(!k){if(ui.mode==='cards'&&!act)task('קודם הופכים קלף.');return}const us=units(el);if(!us)return;
+ const m=mk(k);undo.push({k,u:[...m.u]});if(undo.length>60)undo.shift();const add=!m.u.includes(us[0]);drag={add,last:us[0]};put(us,add)}
+$('txt').addEventListener('pointerdown',e=>{if(e.button)return;begin(e.target)});
+$('txt').addEventListener('pointermove',e=>{if(!drag)return;const us=units(document.elementFromPoint(e.clientX,e.clientY));if(us&&us[0]!==drag.last){drag.last=us[0];put(us,drag.add)}});
+addEventListener('pointerup',()=>{if(drag){drag=null;saveSt()}});
+addEventListener('pointercancel',()=>{if(drag){drag=null;back()}});
+$('txt').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();const w=e.target;if(act?.k==='l'&&ui.mode==='cards'){const l=[...w.querySelectorAll('i')].find(x=>x.textContent[0]===act.v);begin(l||w.querySelector('i'))}else begin(w);drag=null;saveSt()}});
+function back(){const o=undo.pop();if(o){mk(o.k).u=o.u;saveSt();paint()}}
+
+$('task').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.s){ui.style=d.s;const k=key();if(k&&ui.mode==='cards'&&st.marks[k])st.marks[k].s=d.s;if(ui.mode==='free'&&k)mk(k).s=d.s;saveUi();saveSt();draw()}
+ else if(d.f){ui.free=+d.f;if(st.marks['free'+d.f]?.u.length)ui.style=st.marks['free'+d.f].s;else delete st.marks['free'+d.f];saveUi();draw()}
+ else({draw(){const L=live().filter(c=>!st.done[c.id]);L.length&&pickCard(L[Math.random()*L.length|0])},next(){act=null;draw()},did(){finish(1,'כל הכבוד! כוכב אחד.')},check,
+  hint(){hintOn=!hintOn;if(hintOn)st.tries[act.id]=Math.max(1,st.tries[act.id]||0);saveSt();draw();task(hintOn?'התשובה נמצאת במשפט המודגש.':'')},undo:back,
+  clear(){const k=key();if(st.marks[k]){undo.push({k,u:st.marks[k].u});st.marks[k].u=[];saveSt();paint()}},
+  show(){const m=mk(act.id);m.u=m.u.filter(x=>act.A.has(x));fill(groups(act.A));finish(0,'אלה כל התשובות האפשריות. קראו אותן שוב יחד.')}})[d.a]?.()};
+$('cards').onclick=e=>{const b=e.target.closest('button');if(b)pickCard(cards.find(c=>c.id===b.dataset.c))};
+$('kinds').onclick=e=>{const k=e.target.dataset.k;if(!k)return;ui.off=ui.off.includes(k)?ui.off.filter(x=>x!==k):[...ui.off,k];if(act&&ui.off.includes(act.k))act=null;saveUi();draw()};
+$('grades').onclick=e=>{const b=e.target.closest('button');if(!b)return;ui.grade=+b.dataset.g;openText('');showEdit(false)};
+$('pick').onchange=e=>openText(e.target.value);
+$('mCards').onclick=()=>{ui.mode='cards';undo=[];saveUi();draw()};$('mFree').onclick=()=>{ui.mode='free';undo=[];hintOn=false;saveUi();draw()};
+$('small').onclick=()=>{ui.fs=Math.max(18,ui.fs-3);saveUi();draw()};$('big').onclick=()=>{ui.fs=Math.min(42,ui.fs+3);saveUi();draw()};
+$('restart').onclick=()=>{keep('st-'+cur.id,null);openText(cur.id);$('task').scrollIntoView({block:'nearest'})};
+$('players').oninput=e=>{ui.pl[e.target.dataset.p].n=e.target.value;saveUi()};
+$('players').onclick=e=>{const d=e.target.dataset;if('add'in d)ui.pl.push({n:'שחקן '+(ui.pl.length+1),s:0});else if('rem'in d){ui.pl.pop();ui.turn=Math.min(ui.turn,ui.pl.length-1)}else if('zero'in d){ui.pl.forEach(p=>p.s=0);ui.turn=0}else return;saveUi();draw()};
+
+/* עורך למורה */
+$('eGrade').innerHTML=[...G].map((g,i)=>`<option value="${i+1}">כיתה ${g}׳</option>`).join('');
+function showEdit(on){$('edit').hidden=!on;$('game').hidden=on;$('toEdit').hidden=on;if(on)list()}
+function list(){const f=!!ed;$('eForm').hidden=!f;$('eList').hidden=f;
+ $('mine').innerHTML=Object.values(mine).map(t=>`<div><span>${esc(t.title)} (כיתה ${G[t.grade-1]}׳)</span><button data-play="${esc(t.id)}">למשחק</button><button data-ed="${esc(t.id)}">עריכה</button><button data-del="${esc(t.id)}">מחיקה</button></div>`).join('')||'<p>עדיין אין טקסטים משלך. אפשר להדביק טקסט חדש, או לערוך עותק של טקסט מהמשחק.</p>'}
+const copy=o=>JSON.parse(JSON.stringify(o));
+function edit(t){ed=copy(t);ed.own||=[];ed.need||={};eTag='c';$('eTitle').value=ed.title;$('eGrade').value=ed.grade;$('eLetters').value=ed.letters||'';$('eWords').value=ed.words||'';$('eText').value=ed.text;$('eMsg').textContent='';list();prev()}
+const eCards=()=>[...'cpwtnvafxbr'].map(k=>({id:k,k,n:K[k][0]})).concat(ed.own.map(o=>({id:o.id,k:'u',n:o.ask})));
+function prev(){const E=tok(ed.text),C=eCards(),c=C.find(x=>x.id===eTag);
+ $('eChips').innerHTML=C.map(x=>`<button data-t="${esc(x.id)}" aria-pressed="${x.id===eTag}" style="border-color:${K[x.k][3]}">${esc(x.n)}</button>`).join('')+(c.k==='u'?'<button data-x>מחיקת הקלף שלי</button>':'');
+ $('ePrev').innerHTML=textHTML(E);const card={id:c.id,k:c.k,v:c.id},A=answers(ed,E,card);
+ $('ePrev').querySelectorAll('.w').forEach(w=>A.has(w.dataset.i)&&style(w.querySelector('b'),[{s:'hl',c:K[c.k][3]}]));
+ const n=groups(A).size,lv=K[c.k][4];$('eNeed').value=ed.need[c.id]||Math.max(1,Math.min(n,c.k==='c'?n:lv?lv[$('eGrade').value-1]:1))}
+$('eText').oninput=()=>{const a=tok(ed.text).map(o=>o.k),b=tok($('eText').value).map(o=>o.k);let s=0,z=0;while(s<a.length&&s<b.length&&a[s]===b[s])s++;while(z<a.length-s&&z<b.length-s&&a[a.length-1-z]===b[b.length-1-z])z++;
+ ed.tags=[...ed.tags.slice(0,s),...Array(b.length-s-z).fill(''),...(z?ed.tags.slice(a.length-z,a.length):[])];ed.text=$('eText').value;prev()};
+$('ePrev').onclick=e=>{const w=e.target.closest('.w');if(!w)return;const i=+w.dataset.i,E=tok(ed.text);const has=x=>(ed.tags[x]||'').split(' ').some(y=>y===eTag||(eTag==='c'&&y[0]==='c'));
+ const set=(x,on)=>{let g=(ed.tags[x]||'').split(' ').filter(y=>y&&y!==eTag&&!(eTag==='c'&&y[0]==='c'));if(on)g.push(eTag);ed.tags[x]=g.join(' ')};
+ if('br'.includes(eTag)){const same=E.map((o,x)=>x).filter(x=>E[x].s===E[i].s),on=!same.some(has);same.forEach(x=>set(x,on))}else set(i,!has(i));prev()};
+$('ePrev').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();const i=e.target.dataset.i;e.target.click();$('ePrev').querySelector(`[data-i="${i}"]`)?.focus()}};
+$('eChips').onclick=e=>{const d=e.target.dataset;if('x'in d){ed.own=ed.own.filter(o=>o.id!==eTag);ed.tags=ed.tags.map(g=>g.split(' ').filter(y=>y!==eTag).join(' '));eTag='c'}else if(d.t)eTag=d.t;else return;prev()};
+$('eAdd').onclick=()=>{const v=$('eAsk').value.trim();if(!v)return;const id='u'+Date.now();ed.own.push({id,ask:v});eTag=id;$('eAsk').value='';prev()};
+$('eNeed').onchange=e=>{ed.need[eTag]=Math.max(1,+e.target.value||1)};
+$('eNew').onclick=()=>edit({id:'m'+Date.now(),grade:ui.grade,title:'',letters:'',words:'',text:'',tags:[],own:[],need:{}});
+$('eDup').onclick=()=>edit({...copy(cur),id:'m'+Date.now(),title:cur.title+' (עותק)'});
+$('eBack').onclick=()=>showEdit(false);$('toEdit').onclick=()=>{ed=null;showEdit(true)};$('eCancel').onclick=()=>{ed=null;list()};
+$('eSave').onclick=async()=>{ed.title=$('eTitle').value.trim();ed.grade=+$('eGrade').value;ed.letters=$('eLetters').value.trim();ed.words=$('eWords').value.trim();
+ if(!ed.title||!ed.text.trim())return $('eMsg').textContent='צריך כותרת וטקסט.';const n=tok(ed.text).length;ed.tags=Array.from({length:n},(_,i)=>ed.tags[i]||'');const t=copy(ed);$('eSave').disabled=true;$('eMsg').textContent='שומר...';
+ try{if(db)await db.doc('texts/'+t.id).set(t);mine[t.id]=t;keep('mine',mine);keep('st-'+t.id,null);ed=null;ui.grade=t.grade;openText(t.id);showEdit(false);task(db?'הטקסט נשמר.':'הטקסט נשמר במכשיר הזה בלבד.')}
+ catch{$('eMsg').textContent='השמירה לא הצליחה. רק מי שמורשה לערוך את המשחק יכול לשמור.'}$('eSave').disabled=false};
+$('mine').onclick=async e=>{const b=e.target,d=b.dataset;if(d.play){ui.grade=mine[d.play].grade;openText(d.play);showEdit(false)}else if(d.ed)edit(mine[d.ed]);
+ else if(d.del){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='למחוק לתמיד?';return}try{if(db)await db.doc('texts/'+d.del).delete();delete mine[d.del];keep('mine',mine);if(cur.id===d.del)openText('');list()}catch{b.textContent='המחיקה נכשלה'}}};
+
+window.claude?.hot?.snapshot?.(()=>({ed:ed&&{...ed,title:$('eTitle').value,letters:$('eLetters').value,words:$('eWords').value,grade:+$('eGrade').value},act:act?.id}));
+function start(d){openText(ui.text);if(d?.act){act=cards.find(c=>c.id===d.act)||null;draw()}if(d?.ed){showEdit(true);edit(d.ed)}}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+window.claude?.use?.('db').then(x=>{if(!x)return;db=x;db.collection('texts').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;const was=JSON.stringify(mine[cur?.id]);mine={};s.docs.forEach(o=>{const t=copy(o.data());if(t.text&&t.grade)mine[t.id]=t});keep('mine',mine);
+ if(!cur)return;if(cur.id[0]==='m'&&JSON.stringify(mine[cur.id])!==was)openText(cur.id);
+ else $('pick').innerHTML=all().filter(t=>t.grade===ui.grade).map(t=>`<option value="${esc(t.id)}"${t.id===cur.id?' selected':''}>${esc(t.title)}</option>`).join('');if(!$('edit').hidden)list()},()=>{})}).catch(()=>{});
+}
+}
+</script>
+<a href="../../" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin+'/')===0&&r.indexOf('/games/')<0){location.href=r;return false}" aria-label="חזרה לעולם המשחקים" style="position:fixed;bottom:16px;left:16px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#ffc93c;color:#1b2a5e;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 4px 0 #d89c12,0 6px 14px #0003">🏠</a>
+</body></html>

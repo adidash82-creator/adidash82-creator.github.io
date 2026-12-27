@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>מבצע מכתב</title>
+<meta name="claude:search" content="A Hebrew reading and writing game for fifth grade. The player flies a paper plane between four islands, reads a short informational text on each, answers comprehension and language questions, takes movement breaks, and builds an argumentative letter. Crayon-doodle map look. Also: משחק הבנת הנקרא, טקסט מידעי, כתיבה טיעונית.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@400;700;800&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#8ed8f8,#16305c);--sea2:light-dark(#6fc6ee,#1f3f74);--ink:light-dark(#1f2a5a,#f4f6ff);--card:light-dark(#fff,#22335f);--line:light-dark(#1f2a5a,#9fb4ea);--ok:light-dark(#17703c,#9be8b4);--no:light-dark(#a8234e,#ffb3cb);--navy:#1f2a5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--ink);font:18px/1.65 Rubik,Arial,sans-serif;overflow-x:clip;min-height:100vh}
+h1{font-family:"Playpen Sans Hebrew",Rubik,Arial,sans-serif}button{font-family:Rubik,Arial,sans-serif}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0}h2{font-size:clamp(25px,4vw,34px);line-height:1.2;margin:0 0 10px}h3{font-size:20px;margin:0}
+h1:focus,h2:focus{outline:0}p{margin:0 0 12px}
+button{font-size:18px;font-weight:700;color:var(--navy);background:#fff;border:3px solid var(--navy);border-radius:18px 14px 20px 12px;min-height:48px;padding:8px 18px;cursor:pointer;line-height:1.35}
+button:hover:not(:disabled){background:#fff3b8}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:4px solid #ff5c93;outline-offset:2px}
+button.go{background:#ffd23f}button.go:hover{background:#ffdf73}button:disabled{cursor:default}
+main{max-width:1060px;margin:auto;padding:22px 16px 56px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.card{background:var(--card);border:3px solid var(--line);border-radius:26px 20px 28px 18px;padding:clamp(16px,3vw,30px)}
+svg.d{fill:none;stroke:var(--navy);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}.km{font-weight:700;background:var(--card);border:3px solid var(--line);border-radius:99px;padding:4px 16px}
+.map{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,34px) clamp(10px,8vw,110px);margin-top:18px}
+.map>svg.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.isle{background:none!important;border:0;padding:0;color:var(--ink);position:relative;text-align:center}
+.isle .pic{width:min(100%,250px);margin:auto;transition:transform .2s}.isle:hover .pic{transform:rotate(-2deg) scale(1.03)}
+.isle b{display:block;font-size:clamp(18px,3vw,23px)}.isle small{font:400 15px Rubik,Arial;display:block}
+.stamps{display:flex;justify-content:center;gap:6px;margin-top:4px}.stamps i{width:20px;height:20px;border:2.5px dashed var(--line);border-radius:50%}.stamps i.on{border-style:solid;background:#ff5c93}
+.plane{position:absolute;width:74px;top:-8px;inset-inline-start:4px;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.head{display:flex;gap:16px;align-items:center;margin-bottom:16px}.head .pic{width:110px;flex:none}
+.stages{display:grid;gap:12px}.stages button{display:flex;justify-content:space-between;align-items:center;text-align:start;width:100%;font-size:20px;gap:10px}.stages small{font:400 16px Rubik,Arial}
+.para{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:12px}.para h3{margin-bottom:4px}.para p{margin:0;max-width:65ch}
+button.para{display:block;width:100%;text-align:start;color:var(--ink);font:400 17px/1.6 Rubik,Arial}button.para:hover:not(:disabled){background:var(--sea2)}button.para b{display:block}
+.play{display:grid;gap:18px}@media(min-width:900px){.play.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+details{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 18px}summary{cursor:pointer;font-weight:700;min-height:34px}details h3{font-size:17px;margin-top:10px}details p{font-size:17px;margin:0}
+.dots{display:flex;gap:6px;margin-bottom:14px}.dots i{flex:1;max-width:44px;height:10px;border-radius:9px;border:2px solid var(--line)}.dots i.on{background:#ff5c93}
+.tag{font-size:15px;margin:0 0 4px}.q{font-size:clamp(20px,2.6vw,24px);font-weight:500;line-height:1.45;margin-bottom:16px}
+.opts{display:grid;gap:10px}.opts button{text-align:start;font:500 18px/1.4 Rubik,Arial}.chips{display:flex;flex-wrap:wrap;gap:10px}
+.sel{background:#ffd23f!important}.good{background:#b9f0a6!important}.bad{background:#ffd0de!important;text-decoration:line-through}
+.big{font:700 clamp(24px,4vw,32px)/1.3 Rubik,Arial;text-align:center;border:3px dashed var(--line);border-radius:20px;padding:22px 14px;margin-bottom:14px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}.pairs>div{display:grid;gap:10px}
+.fb{min-height:58px;margin:14px 0 0;font-weight:500}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+textarea{width:100%;font:400 18px/1.7 Rubik,Arial;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:16px;padding:12px;resize:vertical}
+.sheet{background:#fffdf4;color:var(--navy);border:3px solid var(--navy);border-radius:6px;padding:clamp(18px,4vw,40px);line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px}
+.check{list-style:none;padding:0;margin:16px 0}.check li{padding:4px 0}.check li::before{content:"○ ";font-weight:700}.check li.y::before{content:"✓ "}.check li.y{color:var(--ok);font-weight:500}
+.center{text-align:center}.center .row{justify-content:center}.move .t{font-size:clamp(26px,5vw,40px);font-weight:800;line-height:1.35;margin:18px auto;max-width:18em}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="cr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="13"/></filter><filter id="hd"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs></svg>
+<main id="app"><h1>מבצע מכתב</h1><p>המשחק נטען…</p></main>
+<script src="data.js"></script>
+<script>
+{
+const app=document.getElementById('app'),KEY='mivtza-michtav-1';
+const fresh=()=>({km:0,pts:{},pos:{},done:{},read:{},let:{},v:['map']});
+let S=fresh(),mv=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const top_=id=>TOPICS.find(t=>t.id===id);
+const pic=t=>`<svg class="d pic" viewBox="0 0 180 180" aria-hidden="true"><g filter="url(#cr)"><circle cx="90" cy="92" r="78" fill="${t.color}" stroke="none"/><path d="M22 70q60-46 130 6M16 96q70-40 148 4M24 124q66-34 134 2M44 150q48-20 92 0" stroke="#fff" stroke-width="5" opacity=".38"/></g><g filter="url(#hd)">${ICON[t.icon]}</g></svg>`;
+const plane=`<svg class="d plane" viewBox="0 0 100 80" aria-hidden="true"><path d="M94 8L6 38l26 10zM94 8L32 48l4 24 14-17zM94 8L50 55l22 12z" fill="#fff"/></svg>`;
+const STG=[['read','מגלים','קוראים ועונים על שאלות הבנה'],['lang','מילים','משימות לשון קצרות'],['letter','מכתב','כותבים מכתב שמשכנע']];
+const isDone=(t,s)=>!!S.done[t+'-'+s];
+function go(...v){S.v=v;save();draw();const h=app.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}scrollTo(0,0)}
+const bar=(back,label)=>`<div class="top"><button data-go="${back}">${label}</button><span class="km">${S.km} ק"מ</span></div>`;
+const on=(sel,f)=>app.querySelectorAll(sel).forEach((e,i)=>e.onclick=()=>f(e,i));
+function wire(){on('[data-go]',e=>go(...e.dataset.go.split(',')))}
+
+function draw(){const [n,a,b]=S.v;({map,isle,text,play,letter,move,end}[n]||map)(a,b);wire()}
+
+function map(){
+  const all=TOPICS.every(t=>STG.every(s=>isDone(t.id,s[0])));
+  app.innerHTML=`<div class="top"><h1>מבצע מכתב</h1><span class="km">${S.km} ק"מ</span></div>
+  <p>בכל אי מחכה תעלומה קטנה: קוראים, משחקים וכותבים מכתב. בחרו אי והמריאו!</p>
+  <div class="map"><svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M75 22Q50 4 25 22M25 72Q50 92 75 72" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+  ${TOPICS.map(t=>`<button class="isle" data-go="isle,${t.id}">${pic(t)}${S.last===t.id||(!S.last&&t===TOPICS[0])?plane:''}<b>${t.name}</b><small>${t.title}</small><span class="stamps" aria-label="${STG.filter(s=>isDone(t.id,s[0])).length} חותמות מתוך 3">${STG.map(s=>`<i class="${isDone(t.id,s[0])?'on':''}"></i>`).join('')}</span></button>`).join('')}</div>
+  <div class="row" style="margin-top:26px">${all?'<button class="go" data-go="end">לתעודת הטייס</button>':''}<button id="rst">התחלה מחדש</button></div>`;
+  on('#rst',e=>{if(e.dataset.s){S=fresh();go('map')}else{e.dataset.s=1;e.textContent='למחוק הכול, גם את המכתבים? לחצו שוב'}});
+}
+function isle(id){const t=top_(id);S.last=id;save();
+  app.innerHTML=bar('map','חזרה למפה')+`<div class="head">${pic(t)}<div><h1>${t.name}</h1><p style="margin:6px 0 0">${t.title}</p></div></div><div class="stages">
+  ${STG.map(([s,n,d],i)=>`<button ${i==0?'class="go"':''} data-go="${s=='letter'?'letter,'+id:(s=='read'&&!S.read[id]?'text,'+id:(S.pos[id+'-'+s]||s=='read'?'play,':'move,')+id+(S.pos[id+'-'+s]||s=='read'?','+s:'.'+s))}"><span>${n}<br><small>${d}</small></span><span>${isDone(id,s)?'✓ חותמת':''}</span></button>`).join('')}
+  <button data-go="text,${id}"><span>לקרוא שוב את הטקסט</span></button></div>`;}
+function text(id){const t=top_(id);let n=1;
+  const f=()=>{app.innerHTML=bar('isle,'+id,'חזרה לאי')+`<h1 style="margin-bottom:14px">${t.title}</h1>`+t.text.slice(0,n).map(p=>`<section class="para"><h3>${p[0]}</h3><p>${p[1]}</p></section>`).join('')+`<button class="go" id="nx">${n<4?'לפסקה הבאה':'קראתי! לשאלות'}</button>`;wire();
+  on('#nx',()=>{if(n<4){n++;f();const l=app.querySelectorAll('.para');l[n-1].scrollIntoView({block:'center'});document.getElementById('nx').focus({preventScroll:true})}else{S.read[id]=1;go('move',id+'.read')}})};
+  if(S.read[id])n=4;f();}
+function move(a){const [id,s]=a.split('.');const m=MOVES[mv++%MOVES.length];
+  app.innerHTML=bar('isle,'+id,'חזרה לאי')+`<div class="card center move"><h2>הפסקת תנועה</h2><p class="t">${m}</p><div class="row"><button class="go" data-go="play,${id},${s}">עשיתי! ממשיכים</button><button id="ot">תנועה אחרת</button></div></div>`;
+  on('#ot',()=>draw());}
+function play(id,s){const t=top_(id),L=t[s],pk=id+'-'+s,i=S.pos[pk]||0;
+  if(i>=L.length)return won(id,s);
+  const q=L[i];let miss=0,over=false;
+  const peek=s=='read'&&q.k!='find';
+  app.innerHTML=bar('isle,'+id,'חזרה לאי')+`<div class="play ${peek?'two':''}"><div class="card"><div class="dots" aria-label="משימה ${i+1} מתוך ${L.length}">${L.map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')}</div><p class="tag">משימה ${i+1} מתוך ${L.length} · ${q.d}</p><h2 class="q">${q.q}</h2><div id="z"></div><p class="fb" id="fb" aria-live="polite"></p><div id="nx"></div></div>${peek?`<details ${innerWidth>=900?'open':''}><summary>הצצה לטקסט</summary>${t.text.map(p=>`<h3>${p[0]}</h3><p>${p[1]}</p>`).join('')}</details>`:''}</div>`;
+  const z=document.getElementById('z'),fb=document.getElementById('fb');
+  const say=(m,c)=>{fb.className='fb '+c;fb.textContent=m};
+  const no=()=>{miss++;say('עוד לא. רמז: '+q.h,'no')};
+  const yes=(m)=>{if(over)return;over=true;const k=pk+i,p=miss?5:10;if(!S.pts[k]){S.pts[k]=p;S.km+=p}
+    app.querySelector('.km').textContent=S.km+' ק"מ';say((m||(miss?'הצלחתם! התעקשתם וזה עבד.':'נכון מאוד!'))+` המטוס טס ${p} ק"מ.`,'ok');
+    S.pos[pk]=i+1;if(i+1==L.length)S.done[pk]=1;save();
+    const half=i+1==3;document.getElementById('nx').innerHTML=`<button class="go" data-go="${half?`move,${id}.${s}`:`play,${id},${s}`}">הלאה</button>`;wire();app.querySelector('#nx button').focus()};
+  const lock=()=>z.querySelectorAll('button').forEach(b=>b.disabled=true);
+  if(q.k=='mc'){z.innerHTML=`<div class="opts">${shuf(q.o.map((x,j)=>[x,j])).map(([x,j])=>`<button data-j="${j}">${x}</button>`).join('')}</div>`;
+    on('.opts button',e=>{if(e.dataset.j=='0'){e.classList.add('good');lock();yes()}else{e.classList.add('bad');e.disabled=true;no()}})}
+  if(q.k=='tf'){z.innerHTML='<p>קודם עם הגוף: נכון? קפצו! לא נכון? התכופפו! ואז לחצו.</p><div class="chips tf"><button data-a="1">נכון</button><button data-a="">לא נכון</button></div>';
+    on('.tf button',e=>{if(!!e.dataset.a===q.a){e.classList.add('good');lock();yes('בדיוק! '+q.e)}else{e.classList.add('bad');e.disabled=true;no()}})}
+  if(q.k=='find'){z.innerHTML=t.text.map((p,j)=>`<button class="para" data-j="${j}"><b>${p[0]}</b>${p[1]}</button>`).join('');
+    on('#z .para',e=>{if(+e.dataset.j===q.a){e.style.outline='5px solid #ff5c93';lock();yes('מצאתם את הפסקה!')}else{e.disabled=true;e.style.opacity=.5;no()}})}
+  if(q.k=='multi'){z.innerHTML=`<div class="chips ms">${shuf(q.o).map(o=>`<button data-r="${o[1]}" aria-pressed="false">${o[0]}</button>`).join('')}</div><p style="margin-top:14px"><button class="go" id="ck">בדיקה</button></p>`;
+    on('.ms button',e=>{e.classList.remove('bad');e.setAttribute('aria-pressed',e.classList.toggle('sel'))});
+    on('#ck',()=>{const B=[...z.querySelectorAll('.ms button')];const w=B.filter(b=>b.classList.contains('sel')&&b.dataset.r=='0');const m=B.some(b=>!b.classList.contains('sel')&&b.dataset.r=='1');
+      if(!w.length&&!m){B.forEach(b=>b.classList.contains('sel')&&b.classList.add('good'));lock();return yes()}
+      w.forEach(b=>{b.classList.remove('sel');b.classList.add('bad');b.setAttribute('aria-pressed',false)});if(!w.length){miss++;say('כל מה שסימנתם נכון, אבל חסרה עוד מילה.','no')}else no()})}
+  if(q.k=='sort'){const it=shuf(q.i);let n=0;const f=()=>{z.innerHTML=`<div class="big">${it[n][0]}</div><div class="chips bk">${q.b.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}</div><p style="margin:12px 0 0">${n+1} מתוך ${it.length}</p>`;
+    on('.bk button',e=>{if(+e.dataset.j===it[n][1]){n++;if(n<it.length){say('נכון!','ok');f();z.querySelector('.bk button').focus()}else{e.classList.add('good');lock();yes('הכול במקום!')}}else{e.classList.add('bad');e.disabled=true;no()}})};f()}
+  if(q.k=='match'){let c=null,n=0;const col=(c,s)=>`<div>${shuf(q.p.map((p,j)=>[p[s],j])).map(([w,j])=>`<button data-s="${s}" data-j="${j}">${w}</button>`).join('')}</div>`;
+    z.innerHTML=`<div class="pairs">${col(0,0)}${col(0,1)}</div>`;
+    on('.pairs button',e=>{if(!c||c.dataset.s==e.dataset.s){c&&c.classList.remove('sel');c=e;e.classList.add('sel');return}
+      if(c.dataset.j==e.dataset.j){[c,e].forEach(b=>{b.classList.remove('sel');b.classList.add('good');b.disabled=true});c=null;if(++n==q.p.length)yes();else say('זוג מצוין!','ok')}else{c.classList.remove('sel');c=null;no()}})}
+  if(q.k=='open'){const k='open-'+id;z.innerHTML=`<label for="op">כתבו משפט או שניים, או ענו בעל פה:</label><textarea id="op" rows="4"></textarea><p style="margin-top:12px"><button class="go" id="ck">השוואה לתשובה לדוגמה</button></p>`;
+    const x=document.getElementById('op');x.value=S.let[k]||'';x.oninput=()=>{S.let[k]=x.value;save()};
+    on('#ck',e=>{e.remove();yes(q.a+' יש כמה תשובות טובות; העיקר לנמק.')})}
+}
+function won(id,s){const n=STG.find(x=>x[0]==s)[1];S.done[id+'-'+s]=1;save();
+  const nx=s=='read'?`<button class="go" data-go="move,${id}.lang">למשימות המילים</button>`:`<button class="go" data-go="letter,${id}">לכתיבת המכתב</button>`;
+  app.innerHTML=bar('isle,'+id,'חזרה לאי')+`<div class="card center"><div style="width:180px;margin:auto">${pic(top_(id))}</div><h2>קיבלתם חותמת "${n}"</h2><p>סיימתם את כל המשימות בשלב הזה.</p><div class="row">${nx}<button id="ag">לשחק שוב בשלב</button></div></div>`;
+  on('#ag',()=>{S.pos[id+'-'+s]=0;go('play',id,s)});}
+
+const CONN=['כי','לכן','אבל','אולם','לעומת זאת','נוסף','ראשית','שנית','לסיכום','למשל','למרות','כדי','מפני','אומנם'];
+const words=x=>(x||'').trim().split(/\s+/).filter(Boolean);
+function letter(id){const t=top_(id),l=t.letter,D=S.let[id]||(S.let[id]={st:0,r:[],w:{}});
+  const nav=(b,n,dis)=>`<div class="row" style="margin-top:18px">${n?`<button class="go" id="n" ${dis?'disabled':''}>${n}</button>`:''}${b?'<button id="b">שלב אחורה</button>':''}</div>`;
+  const step=d=>{D.st+=d;go('letter',id)};
+  let h=bar('isle,'+id,'חזרה לאי');
+  if(D.st==0){app.innerHTML=h+`<div class="card"><p class="tag">מכתב אל ${l.to}</p><h2>${l.q}</h2><p>קומו! לכו לצד ימין של החדר אם אתם בעד, ולצד שמאל אם אתם נגד. עכשיו סמנו את הצד שבחרתם:</p><div class="opts">${l.sides.map((s,i)=>`<button data-i="${i}" class="${D.side===i?'sel':''}">${s}</button>`).join('')}</div></div>`;
+    on('.opts button',e=>{const i=+e.dataset.i;if(D.side!==i){D.side=i;D.r=[]}step(1)});return}
+  if(D.st==1){app.innerHTML=h+`<div class="card"><h2>אילו שני נימוקים תומכים בטענה שלכם?</h2><p>הטענה: ${l.sides[D.side]}</p><div class="opts">${l.r.map((r,i)=>`<button data-i="${i}" class="${D.r.includes(i)?'good':''}">${r[0]}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p>${nav(1,'לכתיבה',D.r.length<2)}</div>`;
+    const fb=document.getElementById('fb');
+    on('.opts button',e=>{const i=+e.dataset.i,k=l.r[i][1];if(k===D.side){if(!D.r.includes(i))D.r.push(i);e.classList.add('good');fb.className='fb ok';fb.textContent=D.r.length<2?'נימוק מתאים. מצאו עוד אחד.':'שני נימוקים מצוינים!';document.getElementById('n').disabled=D.r.length<2;save()}
+      else{e.classList.add('bad');fb.className='fb no';fb.textContent=k==2?'זה נכון, אבל לא קשור לטענה.':'הנימוק הזה עוזר דווקא לצד השני. שמרו אותו לחלק על המתנגדים!'}})}
+  else if(D.st<=1+PARTS.length){const j=D.st-2,p=PARTS[j];
+    const other=l.r.filter(r=>r[1]===1-D.side).map(r=>r[0]);
+    const help={claim:'הטענה שלכם: '+l.sides[D.side],r1:'הנימוק: '+l.r[D.r[0]][0],r2:'הנימוק: '+l.r[D.r[1]][0],con:'מה הצד השני יכול לומר: '+other.join(' / ')}[p.id]||'';
+    app.innerHTML=h+`<div class="card"><div class="dots">${PARTS.map((_,x)=>`<i class="${x<j?'on':''}"></i>`).join('')}</div><h2>${p.n}</h2><p>${p.tip}</p>${help?`<p><b>${help}</b></p>`:''}<p class="tag">לחצו על פתיח כדי להוסיף אותו:</p><div class="chips" style="margin-bottom:12px">${p.s.map(s=>`<button class="st">${s}</button>`).join('')}</div><label for="w" class="tag">${p.n}</label><textarea id="w" rows="4"></textarea>${nav(1,j<PARTS.length-1?'לחלק הבא':'לקריאת המכתב')}</div>`;
+    const w=document.getElementById('w');w.value=D.w[p.id]||'';w.oninput=()=>{D.w[p.id]=w.value;save()};
+    on('.st',e=>{const v=w.value;w.value=v+(v&&!/\s$/.test(v)?' ':'')+e.textContent+(/ ש$/.test(e.textContent)?'':' ');w.oninput();w.focus()})}
+  else{const W=D.w,txt=`לכבוד ${l.to},\nשלום רב,\n\n`+PARTS.map(p=>(W[p.id]||'').trim()).filter(Boolean).join('\n\n');
+    const all=PARTS.map(p=>W[p.id]||'').join(' '),cn=CONN.filter(c=>new RegExp('(^|[\\s,.])[ו]?'+c+'(?=[\\s,.]|$)').test(all)).length;
+    const ck=[[words(W.claim).length>4,'כתבתי טענה ברורה'],[words(W.r1).length>4&&words(W.r2).length>4,'כתבתי שני נימוקים מוסברים'],[cn>=3,`השתמשתי בשלוש מילות קישור לפחות (מצאנו ${cn})`],[words(W.con).length>4,'התייחסתי לדעה של המתנגדים'],[words(W.end).length>3,'סיימתי בבקשה ברורה'],[words(W.sign).length>1,'חתמתי בשם']];
+    const ok=ck.every(c=>c[0]);if(ok&&!S.done[id+'-letter']){S.done[id+'-letter']=1;S.km+=50;save()}
+    app.innerHTML=bar('isle,'+id,'חזרה לאי')+`<h2>המכתב שלכם</h2><div class="sheet">${esc(txt)}</div><ul class="check">${ck.map(c=>`<li class="${c[0]?'y':''}">${c[1]}</li>`).join('')}</ul><p>${ok?'כל החלקים במקום! קיבלתם חותמת "מכתב". קראו אותו בקול ובדקו שהוא משכנע.':'עוד קצת! חזרו לחלק שלא סומן והשלימו אותו.'}</p><div class="chips" style="margin-bottom:14px">${PARTS.map((p,i)=>`<button class="ed" data-i="${i}">תיקון: ${p.n}</button>`).join('')}</div><div class="row"><button class="go" id="cp">העתקת המכתב</button><button data-go="map">למפה</button></div>`;
+    on('.ed',e=>{D.st=2+ +e.dataset.i;go('letter',id)});
+    on('#cp',e=>{const f=()=>{e.textContent='סמנו את המכתב והעתיקו ידנית'};try{navigator.clipboard.writeText(txt).then(()=>e.textContent='הועתק!',f)}catch(x){f()}})}
+  on('#n',()=>step(1));on('#b',()=>step(-1));
+}
+function end(){app.innerHTML=bar('map','חזרה למפה')+`<div class="card center"><div style="width:120px;height:100px;margin:auto;position:relative">${plane}</div><h1>טייסי דואר מוסמכים!</h1><p style="margin-top:14px">קראתם ארבעה טקסטים, כתבתם ארבעה מכתבים וטסתם ${S.km} ק"מ.</p><div class="row">${TOPICS.map(t=>`<div style="width:110px">${pic(t)}</div>`).join('')}</div></div>`}
+
+function start(d){try{const x=(d&&d.S)||JSON.parse(localStorage.getItem(KEY));if(x&&x.v)S=Object.assign(fresh(),x)}catch(e){}draw()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script><a href="../../" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin+'/')===0&&r.indexOf('/games/')<0){location.href=r;return false}" aria-label="חזרה לעולם המשחקים" style="position:fixed;bottom:16px;left:16px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#ffc93c;color:#1b2a5e;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 4px 0 #d89c12,0 6px 14px #0003">🏠</a>
+</body></html>
